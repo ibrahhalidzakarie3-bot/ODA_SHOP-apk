@@ -1310,7 +1310,7 @@ html[data-theme=dark] .vsg button .ic{color:#ddd}
 .vfe span{display:flex;flex-direction:column;align-items:center;gap:4px}
 #tff button{display:flex;align-items:center;justify-content:center}
 .rm{display:flex;align-items:center;justify-content:center}
-#offb{position:fixed;top:0;left:0;right:0;z-index:200;background:#161616;color:#f5b800;text-align:center;font-size:12.5px;font-weight:700;padding:calc(5px + env(safe-area-inset-top)) 10px 5px}#offb[hidden]{display:none}
+#offb{position:fixed;top:0;left:0;right:0;z-index:200;background:#161616;color:#f5b800;text-align:center;font-size:12.5px;font-weight:700;padding:calc(5px + env(safe-area-inset-top)) 10px 5px}#offb[hidden]{display:none}#offb{display:none!important}
 #pset .prow div{flex:1;text-align:left}#pset .prow small{display:block;color:#888;font-size:12.5px;font-weight:600}
 
 /* clavier : le panneau des commentaires reste au-dessus du clavier, sur tous les téléphones */
@@ -1318,6 +1318,13 @@ html[data-theme=dark] .vsg button .ic{color:#ddd}
 #vcm .cs{max-height:min(72vh,calc(var(--vvh,100dvh) - 24px));padding-bottom:env(safe-area-inset-bottom)}
 @supports (height:100dvh){#vcm .cs{max-height:min(72dvh,calc(var(--vvh,100dvh) - 24px))}}
 body.kbd #v-video .vnav,body.kbd .nav{transition:none}
+
+/* fluidité : moins de calculs graphiques sur les téléphones modestes */
+.nav,body.onvid .nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nav{background:#fff!important}body.onvid .nav{background:#0d0d0d!important}
+.pk:nth-child(n+7),.pc:nth-child(n+7){animation:none!important}
+button,a,[data-cmd],[data-vlike],.vs{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#vf{overscroll-behavior:contain}
 </style>
 </head>
 <body class="lock">
@@ -1355,13 +1362,7 @@ body.kbd #v-video .vnav,body.kbd .nav{transition:none}
   <div class="vf" id="vf" hidden></div>
   <div class="vacc" id="vacc" hidden></div>
   <div id="vnofol" hidden><b>Aucune vidéo ici</b><span></span></div>
-  <div class="vsoon" id="vsoon">
-    <div class="vsb"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm3.2 5.2v7.6a.6.6 0 0 0 .9.5l6-3.8a.6.6 0 0 0 0-1l-6-3.8a.6.6 0 0 0-.9.5z"/></svg></div>
-    <h1>Vidéos ODA SHOP</h1>
-    <span class="vpill">Bientôt disponible</span>
-    <p>Découvre bientôt nos produits en vidéo : fais défiler, aime, partage et commande en un geste.</p>
-    <div class="vfe"><span><svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.7 6.8 4.7c2 0 3.6 1 5.2 2.9 1.6-1.9 3.2-2.9 5.2-2.9 3.5 0 5.5 3.5 4.1 6.8-2 4.5-9.3 9-9.3 9z"/></svg><small>J'aime</small></span><span><svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-4.7 0-8.5 3.3-8.5 7.5 0 2.1 1 4 2.6 5.3L5.5 20.5l4-2c.8.2 1.6.3 2.5.3 4.7 0 8.5-3.3 8.5-7.5S16.7 3.5 12 3.5z"/></svg><small>Commenter</small></span><span><svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.5v4.2C8.6 9 5 12.3 4 18c2.2-2.6 5.1-3.8 10-3.9v4.3l7-7.2-7-6.7z"/></svg><small>Partager</small></span><span><svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.500 4-6.500 8-6.500s7 2 8 6.500"/></svg><small>Profil</small></span></div>
-  </div>
+  <div class="vsoon" id="vsoon"><p>Aucune vidéo pour le moment.<br>Reviens dans un instant.</p></div>
 </div>
 <div id="v-panier" hidden>
   <h1>Mon panier</h1>
@@ -1670,10 +1671,16 @@ async function chargerBoutique(){
   if($('q').value.trim())chercher();
 }
 // ===== Produits ajoutés depuis la page de gestion (admin.html) : base Supabase, lecture seule =====
-const DB_URL='https://bjapfgvqkuoaqsjtzqbz.supabase.co';
-const DB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJqYXBmZ3Zxa3VvYXFzanR6cWJ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2MTU0NjUsImV4cCI6MjEwODE5MTQ2NX0.u4c3TFvk46nXXn4fQf2sUG-ZejAQHefXH1UmQ38ZJTI'; // clé publique (anon)
+const DB_URL='https://svnpllwupkfxgmxvankl.supabase.co';
+const DB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN2bnBsbHd1cGtmeGdteHZhbmtsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMDMwMDEsImV4cCI6MjExMTU3OTAwMX0.sn5zTg881E5sjMYU-pvnXWV24-ZTSfsUd3vhI2rhzWs'; // clé publique (anon)
 const DB_SEC={boutique:[NEUFS,'🛍️'],marketplace:[OCCAS,'♻️'],automobile:[AUTOS,'🚗'],vivrier:[VIVRIERS,'🌾'],immobilier:[IMMO,'🏢'],travaux:[TRAVAUX,'🛠️'],colis:[COLIS,'📦'],longrich:[LONGRICH,'🌿'],annonce:[ANNONCES,'📢'],video:[VIDEOS,'🎬'],vendeur:[VENDEURS,'🏪'],gaz:[GAZ,'🔥'],patisserie:[PATIS,'🎂'],transport:[TRANSP,'🚚']};
 const DEFB={};
+/* Vidéos et photos : servies par Cloudflare (rien ne passe par le quota Supabase). Si le service ne répond pas, on garde l'ancienne adresse. */
+const VID_BASE='https://oda-video.ibrahhalidzakarie3.workers.dev';
+let VIDOK=(()=>{try{return localStorage.getItem('oda_vidok')==='1'}catch(e){return false}})();
+const TGRE=/^https:\/\/[a-z0-9]+\.supabase\.co\/functions\/v1\/tg-video\?f=([\w-]{20,250})$/;
+const cdn=u=>{if(!VIDOK||typeof u!=='string')return u;const m=TGRE.exec(u);return m?VID_BASE+'/?f='+m[1]:u};
+async function pingVid(){try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),2500);const r=await fetch(VID_BASE+'/?ping=1',{signal:ac.signal,cache:'no-store'});clearTimeout(to);const j=await r.json();VIDOK=!!(r.ok&&j&&j.ok)}catch(e){VIDOK=false}try{localStorage.setItem('oda_vidok',VIDOK?'1':'0')}catch(e){}}
 function appliquerBase(rows,info){
   if(info&&info.whatsapp){const d=String(info.whatsapp).replace(/\D/g,'');if(d.length>=8)NUM=d}
   const indispo=REGION==='agadez'?!!(info&&info.active===false):(rows.length===0||!!(info&&info.active===false));
@@ -1681,9 +1688,9 @@ function appliquerBase(rows,info){
   if(REGION!=='agadez'){TRAVAUX.length=0;TRANSP.length=0}
   const par={};
   rows.forEach(r=>{if(!DB_SEC[r.section])return;if(r.status&&r.status!=='En stock')return;
-    const im=(Array.isArray(r.photos)&&r.photos.length?r.photos:[r.photo||r.image_url]).filter(Boolean);
+    const im=(Array.isArray(r.photos)&&r.photos.length?r.photos:[r.photo||r.image_url]).filter(Boolean).map(cdn);
     (par[r.section]=par[r.section]||[]).push({n:r.name,p:Number(r.sell_price||r.price)||0,img:im[0]||'',imgs:im,d:r.description||'',
-      au:r.auteur||'',cid:r.client_id||'',vw:Number(r.vues)||0,nc:Number(r.nb_comm)||0,nl:Number(r.nb_likes)||0,ai:r.auteur_img||'',cz:r.auteur_cert?1:0,ep:r.epingle?1:0,i:'db'+r.id,e:DB_SEC[r.section][1],code:r.code||'',sc:r.seller_code||'',abo:r.abonnement_fin||'',sec:r.section,sub:r.sous_categorie||(r.section==='transport'?'camion':(r.section==='longrich'?'longrich':(r.section==='gaz'||r.section==='patisserie'?r.section:''))),vid:r.video_url||'',devis:(Number(r.sell_price||r.price)||0)>0?0:1,v:(r.section==='vivrier'||r.section==='longrich'||r.section==='gaz'||r.section==='patisserie')?1:0})});
+      au:r.auteur||'',cid:r.client_id||'',vw:Number(r.vues)||0,nc:Number(r.nb_comm)||0,nl:Number(r.nb_likes)||0,ai:cdn(r.auteur_img||''),cz:r.auteur_cert?1:0,ep:r.epingle?1:0,i:'db'+r.id,e:DB_SEC[r.section][1],code:r.code||'',sc:r.seller_code||'',abo:r.abonnement_fin||'',sec:r.section,sub:r.sous_categorie||(r.section==='transport'?'camion':(r.section==='longrich'?'longrich':(r.section==='gaz'||r.section==='patisserie'?r.section:''))),vid:cdn(r.video_url||''),devis:(Number(r.sell_price||r.price)||0)>0?0:1,v:(r.section==='vivrier'||r.section==='longrich'||r.section==='gaz'||r.section==='patisserie')?1:0})});
   Object.keys(dbSeen).forEach(k=>{if(!par[k]&&DB_SEC[k]&&!(REGION==='agadez'&&(k==='travaux'||k==='transport')))DB_SEC[k][0].length=0});
   Object.keys(par).forEach(k=>dbSeen[k]=1);
   Object.keys(par).forEach(k=>{const a=DB_SEC[k][0];
@@ -1697,7 +1704,15 @@ function appliquerBase(rows,info){
   if(window.majVideos)majVideos();
 }
 let lastSig='',dbSeen={};
+/* hors ligne : on garde les photos des produits sur le téléphone, en tâche de fond (si le réseau le permet) */
+function prechauffer(rows){
+  try{if(ECO()||navigator.onLine===false)return;const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return}catch(e){}
+  const us=[];(rows||[]).forEach(r=>{[r.photo,r.image_url].concat(Array.isArray(r.photos)?r.photos.slice(0,1):[]).forEach(u=>{u=cdn(u);if(typeof u==='string'&&/^https?:/.test(u)&&us.length<60&&!us.includes(u))us.push(u)})});
+  let k=0;const next=()=>{if(k>=us.length||navigator.onLine===false)return;const im=new Image();im.decoding='async';im.src=us[k++];setTimeout(()=>(window.requestIdleCallback?requestIdleCallback(next,{timeout:2500}):next()),350)};
+  setTimeout(next,6000)}
+let pingFait=false;
 async function chargerBase(){
+  if(!pingFait){pingFait=true;if(!VIDOK)await pingVid();else pingVid()}
   try{
     const hd={cache:'no-cache',headers:{apikey:DB_KEY,Authorization:'Bearer '+DB_KEY}};
     const [r,ri]=await Promise.all([fetch(DB_URL+'/rest/v1/products?select=id,name,description,price,sell_price,photo,image_url,section,code,status,video_url,photos,sous_categorie,seller_code,abonnement_fin,auteur,client_id,vues,nb_comm,nb_likes,epingle,auteur_img,auteur_cert&region=eq.'+REGION+'&order=created_at.desc&limit=500',hd),
@@ -1706,6 +1721,7 @@ async function chargerBase(){
     const rows=await r.json();let info=null;try{if(ri&&ri.ok){const a=await ri.json();info=a[0]||null}}catch(e){}
     const sig=JSON.stringify([rows,info]);if(sig===lastSig)return; // rien n'a changé : on ne redessine pas
     lastSig=sig;try{localStorage.setItem('oda_db_'+REGION,JSON.stringify({rows,info}))}catch(e){}
+    prechauffer(rows);
     appliquerBase(rows,info);
   }catch(e){let c=null;try{c=JSON.parse(localStorage.getItem('oda_db_'+REGION)||'null')}catch(x){}
     if(c)appliquerBase(c.rows||[],c.info||null);else appliquerBase([],null)}   // hors ligne : derniers produits connus   // hors ligne : derniers produits connus
@@ -2282,22 +2298,23 @@ const ECO=()=>{try{return localStorage.getItem('oda_eco')==='1'}catch(e){return 
 (function(){const b=document.createElement('div');b.id='offb';b.textContent='Hors connexion : tu vois les dernières données enregistrées';b.hidden=navigator.onLine!==false;document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(b));
   const m=()=>{b.hidden=navigator.onLine!==false};window.addEventListener('online',m);window.addEventListener('offline',m)})();
 /* ===== Hors ligne façon WhatsApp : file d'attente des j'aime + vidéos gardées ===== */
+const jeton=()=>{try{return localStorage.getItem('oda_ct')||''}catch(e){return''}};
 const OBX={get(){try{return JSON.parse(localStorage.getItem('oda_obx')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('oda_obx',JSON.stringify(o))}catch(e){}}};
-async function postLike(id,on){const r=await fetch(DB_URL+'/functions/v1/client-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'like',t:tk(),id:id,on:on})});if(r.status>=400&&r.status<500)return true;return r.ok}
+async function postLike(id,on){const r=await fetch(DB_URL+'/functions/v1/client-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'like',t:jeton(),id:id,on:on})});if(r.status>=400&&r.status<500)return true;return r.ok}
 async function envoiLike(id,on){
   const o=OBX.get();
   if(navigator.onLine===false){o[id]=on;OBX.set(o);toast('Pas de réseau : ton j’aime sera envoyé dès que tu auras du réseau',2600);return}
   try{if(!(await postLike(id,on))){o[id]=on;OBX.set(o)}}catch(e){o[id]=on;OBX.set(o)}}
 let obxEnCours=false;
 async function viderObx(){
-  if(obxEnCours||!tk()||navigator.onLine===false)return;const o=OBX.get(),ks=Object.keys(o);if(!ks.length)return;obxEnCours=true;
+  if(obxEnCours||!jeton()||navigator.onLine===false)return;const o=OBX.get(),ks=Object.keys(o);if(!ks.length)return;obxEnCours=true;
   for(const id of ks){try{if(await postLike(id,o[id])){const n=OBX.get();delete n[id];OBX.set(n)}}catch(e){break}}
   obxEnCours=false}
 window.addEventListener('online',()=>setTimeout(viderObx,800));setTimeout(viderObx,4000);
 const GARDE=()=>{try{return localStorage.getItem('oda_garde')!=='0'}catch(e){return true}};
 const GV=new Set();
 document.addEventListener('timeupdate',e=>{const v=e.target;if(!v||v.tagName!=='VIDEO'||v.currentTime<3)return;const u=v.currentSrc||v.src||'';
-  if(!u||GV.has(u)||!/tg-video\?f=/.test(u)||!GARDE()||ECO()||navigator.onLine===false)return;GV.add(u);
+  if(!u||GV.has(u)||!/tg-video\?f=|workers\.dev\/\?f=/.test(u)||!GARDE()||ECO()||navigator.onLine===false)return;GV.add(u);
   try{navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage({cacheVideo:u}))}catch(x){}},true);
 /* ===== Télécharger l'application ===== */
 (function(){let dp=null;const inst=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/^android-app:/.test(document.referrer||'');
@@ -2317,7 +2334,7 @@ document.addEventListener('timeupdate',e=>{const v=e.target;if(!v||v.tagName!=='
  const m=()=>{const kb=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));R.style.setProperty('--kb',kb+'px');R.style.setProperty('--vvh',Math.round(vv.height)+'px');document.body&&document.body.classList.toggle('kbd',kb>80)};
  vv.addEventListener('resize',m);vv.addEventListener('scroll',m);m();
  document.addEventListener('focusin',e=>{const t=e.target;if(t&&/^(INPUT|TEXTAREA)$/.test(t.tagName)&&t.closest('#vcm')){setTimeout(()=>{m();try{t.scrollIntoView({block:'nearest'})}catch(x){}},250)}})})();
-const VAPID='BNMyZnbu-dyO8o9feTo0mttYXzAC-oTUS_bJ3lmUkyZsWGg_uTnKmtMz4Hs7FWiOglScDlWmtq-L3cdoCgwINvA';
+const VAPID='BPdHGZ5vVOq4VDK--ZYYXxznDvWZG_VUl8x-syITWglXCXKnwxWjaAvNFOmSWMwEx1_4VHvSGhZ_ieC4S-SvPBU';
 const u8=b=>{const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
 const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&/^https?:/.test(location.protocol);
 async function lierPush(){
@@ -2707,7 +2724,7 @@ document.documentElement.classList.remove('boot');
   const CAPI=DB_URL+'/functions/v1/client-api';
   const tk=()=>getL('oda_ct')||'';
   const sTk=(t,n)=>{try{if(t){localStorage.setItem('oda_ct',t);localStorage.setItem('oda_cn',n||'')}else{localStorage.removeItem('oda_ct');localStorage.removeItem('oda_cn')}}catch(e){}};
-  async function capi(b){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);try{const r=await fetch(CAPI,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});clearTimeout(to);const j=await r.json().catch(()=>({}));if(!r.ok){if(j.code==='auth')sTk('');return{error:j.error||'Erreur, réessaie.',code:j.code}}return j}catch(e){clearTimeout(to);return{error:e&&e.name==='AbortError'?'Connexion trop lente. Réessaie.':'Pas de connexion. Réessaie.'}}}
+  async function capi(b,fn){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);try{const r=await fetch(fn?DB_URL+'/functions/v1/'+fn:CAPI,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});clearTimeout(to);const j=await r.json().catch(()=>({}));if(!r.ok){if(j.code==='auth')sTk('');return{error:j.error||'Erreur, réessaie.',code:j.code}}return j}catch(e){clearTimeout(to);return{error:e&&e.name==='AbortError'?'Connexion trop lente. Réessaie.':'Pas de connexion. Réessaie.'}}}
   async function chargerMyV(){if(!tk()){MYV=null;return}const j=await capi({a:'mine',t:tk()});MYV=j.error?null:(j.videos||[]);if(!$('v-profil').hidden)profilVue()}
   window.__supVid=id=>supprimerVideo(id);
   async function supprimerVideo(id){if(!confirm('Supprimer cette vidéo ?'))return;const j=await capi({a:'delete',t:tk(),id:id});if(j.error){alert(j.error);return}await chargerMyV();if(window.chargerBase)chargerBase()}
@@ -2753,7 +2770,9 @@ document.documentElement.classList.remove('boot');
     ME.following=FOL.size;STAT[id]=Object.assign(STAT[id]||{},{followers:j.followers,suivi:j.suivi});
     majBadges();if(!$('vacc').hidden)compte();if(!$('v-profil').hidden)profilVue();
     toast(j.suivi?'Tu suis ce compte':'Tu ne suis plus ce compte',1600)}
-  window.__avUp=async function(d){if(!tk()||!d)return;const j=await capi({a:'photo',t:tk(),img:d});if(j.error||!j.url)return;
+  window.__avUp=async function(d){if(!tk()||!d)return;let j=null;
+    if(VIDOK){try{const b=await (await fetch(d)).blob();const id=await envoyerCF(b,'image/jpeg');j={url:DB_URL+'/functions/v1/tg-video?f='+id}}catch(e){j=null}}
+    if(!j)j=await capi({a:'photo',t:tk(),img:d});if(j.error||!j.url)return;
     try{const r=await fetch(DB_URL+'/functions/v1/client-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'set_avatar',t:tk(),url:j.url})});const k=await r.json();if(r.ok&&k.ok){try{localStorage.setItem('oda_avup',d.length+'')}catch(e){}LV.forEach(v=>{if(v.cid&&v.cid===ME.id)v.ai=j.url});rendre(true)}}catch(e){}};
   async function bioDe(id){if(!id)return;try{const r=await fetch(DB_URL+'/functions/v1/client-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'get',id:id})});const j=await r.json();if(r.ok&&typeof j.bio==='string'&&(BIO[id]!==j.bio||LIKES[id]!==j.likes)){BIO[id]=j.bio;LIKES[id]=Number(j.likes)||0;if(!$('vacc').hidden)compte();if(!$('v-profil').hidden)profilVue()}}catch(e){}}
   async function statsDe(id){bioDe(id);const j=await capi({a:'stats',id:id,t:tk()});if(!j.error){STAT[id]=j;if(j.suivi)FOL.add(id);if(!$('vacc').hidden)compte();majBadges()}}
@@ -2853,7 +2872,7 @@ document.documentElement.classList.remove('boot');
       const d=v.duration;if(!isFinite(d)||d<=0)return fin(new Error('lecture'));
       const r=Math.min(1,720/Math.max(v.videoWidth,v.videoHeight)),w=Math.max(2,Math.round(v.videoWidth*r/2)*2),h=Math.max(2,Math.round(v.videoHeight*r/2)*2);
       const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
-      const vb=Math.max(350000,Math.min(1400000,Math.floor(22*1048576*8/d)-80000));
+      const vb=Math.max(350000,Math.min(1400000,Math.floor(14*1048576*8/d)-80000));
       const st=c.captureStream(30);
       try{ac=new (window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaElementSource(v),dest=ac.createMediaStreamDestination();src.connect(dest);dest.stream.getAudioTracks().forEach(t=>st.addTrack(t))}catch(e){ac=null}
       const ch=[];try{rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:vb,audioBitsPerSecond:64000})}catch(e){return fin(new Error('nosupport'))}
@@ -2864,7 +2883,18 @@ document.documentElement.classList.remove('boot');
       garde=setTimeout(()=>fin(new Error('trop long')),d*1000*1.6+20000);
       v.play().then(()=>{rec.start(500);boucle()}).catch(()=>fin(new Error('lecture')))};
   })}
-  async function envoyerVideo(f,titre,desc,prix,photo){for(let i=1;;i++){try{return await envoyerVideo1(f,titre,desc,prix,photo)}catch(e){if(!/Connexion coupée/.test(e.message))throw e;if(i>=3)throw new Error('Connexion coupée pendant l’envoi. Vérifie ton réseau (Wi-Fi si possible) et réessaie.');const m=$('pb-msg');if(m)m.textContent='Connexion instable, nouvel essai '+(i+1)+'/3…';await new Promise(r=>setTimeout(r,1500*i))}}}
+  /* Envoi direct vers Cloudflare (le fichier ne passe plus par Supabase), puis petite requête pour publier */
+  function envoyerCF(f,type,onp){return new Promise((ok,ko)=>{const x=new XMLHttpRequest();x.open('POST',VID_BASE+'/up');x.setRequestHeader('Content-Type',type);x.setRequestHeader('x-token',tk());x.setRequestHeader('x-kind',type==='image/jpeg'?'photo':'video');
+    if(onp)x.upload.onprogress=e=>{if(e.lengthComputable)onp(Math.round(e.loaded/e.total*100))};
+    x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}if(x.status===200&&j.ok&&j.id)ok(j.id);else{if(j.code==='auth')sTk('');ko(new Error(j.error||'Envoi impossible, réessaie.'))}};
+    x.onerror=()=>ko(new Error('Connexion coupée'));x.send(f)})}
+  async function envoyerVideoCF(f,titre,desc,prix,photo){
+    const id=await envoyerCF(f,/webm/i.test(f.type||'')?'video/webm':'video/mp4',p=>{const b=$('pb-bi');if(b)b.style.width=p+'%';const m=$('pb-msg');if(m)m.textContent=p<100?'Envoi… '+p+'%':'Traitement…'});
+    const pid=(photo&&/f=([\w-]{20,250})$/.exec(photo)||[])[1]||'';
+    const j=await capi({a:'publish',t:tk(),titre,desc,prix,vid:id,photo:pid},'video-publish');
+    if(j.error){if(j.code==='auth')sTk('');throw new Error(j.error)}return j}
+  async function envoyerVideo(f,titre,desc,prix,photo){if(VIDOK){try{return await envoyerVideoCF(f,titre,desc,prix,photo)}catch(e){if(!/Connexion coupée/.test(e.message))throw e}}return envoyerVideoLegacy(f,titre,desc,prix,photo)}
+  async function envoyerVideoLegacy(f,titre,desc,prix,photo){for(let i=1;;i++){try{return await envoyerVideo1(f,titre,desc,prix,photo)}catch(e){if(!/Connexion coupée/.test(e.message))throw e;if(i>=3)throw new Error('Connexion coupée pendant l’envoi. Vérifie ton réseau (Wi-Fi si possible) et réessaie.');const m=$('pb-msg');if(m)m.textContent='Connexion instable, nouvel essai '+(i+1)+'/3…';await new Promise(r=>setTimeout(r,1500*i))}}}
   function envoyerVideo1(f,titre,desc,prix,photo){return new Promise((ok,ko)=>{const x=new XMLHttpRequest();x.open('POST',CAPI);x.setRequestHeader('Content-Type',/webm/i.test(f.type||'')?'video/webm':'video/mp4');x.setRequestHeader('x-token',tk());x.setRequestHeader('x-titre',encodeURIComponent(titre));x.setRequestHeader('x-desc',encodeURIComponent(desc));x.setRequestHeader('x-prix',String(prix||0));x.setRequestHeader('x-photo',photo||'');
     x.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.round(e.loaded/e.total*100);$('pb-bi').style.width=p+'%';$('pb-msg').textContent=p<100?'Envoi… '+p+'%':'Traitement…'}};
     x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}if(x.status===200&&j.ok)ok(j);else{if(j.code==='auth')sTk('');ko(new Error(j.error||'Envoi impossible, réessaie.'))}};
@@ -2904,10 +2934,10 @@ document.documentElement.classList.remove('boot');
     if(!PF)return msg('Choisis une vidéo.');if(desc.length<3)return msg('Ajoute une description (3 lettres minimum).');
     pst='send';formPub();const info=t=>{const m=$('pb-msg');if(m)m.textContent=t};
     try{let fic=PF;
-      if(PF.size>24*1024*1024&&!PF.cam){info('Allègement de la vidéo… 0%');
+      if(PF.size>15*1024*1024&&!PF.cam){info('Allègement de la vidéo… 0%');
         try{fic=await compresser(PF,p=>{info('Allègement de la vidéo… '+Math.round(p*100)+'%');const b=$('pb-bi');if(b)b.style.width=Math.round(p*100)+'%'})}
         catch(e){throw new Error('Impossible d’alléger cette vidéo sur ce téléphone. Choisis une vidéo plus courte ou plus légère (40 Mo maximum).')}}
-      if(fic.size>40*1024*1024)throw new Error('Vidéo trop lourde même allégée (40 Mo maximum). Choisis une vidéo plus courte.');
+      if(fic.size>20*1024*1024)throw new Error('Vidéo trop lourde (20 Mo maximum). Choisis une vidéo plus courte.');
       info('Envoi de la vidéo…');const b0=$('pb-bi');if(b0)b0.style.width='0';
       const r=await envoyerVideo(fic,titre,desc,0,'');libPU();PF=null;PT='';PD='';PX='';PP='';pst='done';formPub();MYV=null;chargerMyV();chargerMoi();if(window.chargerBase)chargerBase();
       if(r.publie===false)alert('Ta vidéo est en attente de validation par ODA SHOP.')}
