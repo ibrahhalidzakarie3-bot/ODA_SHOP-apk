@@ -1106,6 +1106,65 @@ html[data-theme=dark] #pset .wf label{color:#aaa}html[data-theme=dark] #pset .wi
 html[data-theme=dark] #pset,html[data-theme=dark] #pset .vabar{background:#0b0b0b}
 html[data-theme=dark] .ptop button{background:rgba(255,255,255,.12)}
 #vsel,#vpub{z-index:70}
+.vpay .vbig{font-size:54px;text-align:center;margin-top:10px}
+.vpay select,.vpay input[type=text],.vpay input[type=tel]{width:100%;border:1.5px solid #e3e3e3;border-radius:12px;padding:12px 13px;font-size:15px;background:#fff;color:#161616;outline:0;box-sizing:border-box}
+.vpay .pmont{display:flex;justify-content:space-between;align-items:center;background:#161616;color:#fff;border-radius:16px;padding:14px 16px}.vpay .pmont b{color:#ffd24a;font-size:20px}
+.vpay .pnom{font-size:13.5px;color:#555}
+.vpay .pop{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid #f1dc9a;background:#fff8e1;border-radius:14px;padding:11px 14px}
+.vpay .pop small{display:block;font-size:12px;font-weight:800;color:#8a6d1f}.vpay .pop strong{font-size:20px;letter-spacing:.5px;color:#161616}
+.vpay .pop button{border:0;border-radius:12px;background:linear-gradient(135deg,#ffd24a,#e5a100);color:#161616;font-weight:900;padding:10px 16px;font-size:14px}
+.vpay .pcons{font-size:13px;color:#555}
+.vpay .pph{display:flex;align-items:center;justify-content:center;min-height:84px;border:2px dashed #d9c27a;border-radius:16px;background:#fffdf5;color:#6a5a2a;font-weight:800;overflow:hidden;position:relative}
+.vpay .pph.has{border-style:solid;border-color:#e5a100;min-height:0}.vpay .pph img{width:100%;max-height:340px;object-fit:contain;display:block}
+.vpay .vmsg{min-height:18px;color:#c0392b;font-size:13.5px;font-weight:700;text-align:center}
+.vpay .go{background:linear-gradient(135deg,#ffd24a,#e5a100);color:#161616}
+.vpay .vref{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700}
+
+/* ===== Connexion vendeur (style ODA : or et noir) ===== */
+#vsel .vau{position:relative;min-height:100vh;box-sizing:border-box;width:100%;display:flex;flex-direction:column;align-items:center;padding:calc(28px + env(safe-area-inset-top)) 22px calc(30px + env(safe-area-inset-bottom));overflow:hidden;
+ background:radial-gradient(120% 60% at 50% 0%,#ffe9a8 0%,rgba(255,233,168,0) 60%),radial-gradient(90% 50% at 50% 100%,#ffd86b55 0%,rgba(255,216,107,0) 70%),#fffaf0}
+#vsel .vau .in{position:relative;z-index:2;width:100%;max-width:420px}
+#vsel .vau .fl{position:absolute;color:#D9A21A;opacity:.35;animation:fl 6s ease-in-out infinite}
+#vsel .vau .fl svg{display:block;width:100%;height:100%;fill:currentColor}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(6deg)}}
+#vsel .vau .hal{position:relative;width:190px;height:190px;margin:6px auto 0;display:flex;align-items:center;justify-content:center}
+#vsel .vau .hal:before{content:"";position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#fff 40%,rgba(255,255,255,0) 70%);filter:blur(2px)}
+#vsel .vau .hal:after{content:"";position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,rgba(245,184,0,.45),rgba(245,184,0,0) 68%);animation:pu 3.4s ease-in-out infinite}
+@keyframes pu{0%,100%{transform:scale(.92);opacity:.7}50%{transform:scale(1.06);opacity:1}}
+#vsel .vau .hal img{position:relative;z-index:2;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(120,80,0,.25))}
+#vsel .vau .tag{text-align:center;font-weight:800;font-size:14px;letter-spacing:.4px;color:#5b4a1a;margin:10px 0 18px}
+#vsel .vau .tag i{font-style:normal;color:#D9A21A;margin:0 4px}
+#vsel .vau .seg{display:flex;padding:5px;border-radius:20px;background:#161616;box-shadow:0 8px 22px rgba(0,0,0,.18);margin-bottom:18px}
+#vsel .vau .seg button{flex:1;border:0;background:none;height:46px;border-radius:15px;font-size:16px;font-weight:800;color:#bdbdbd;font-family:inherit;transition:.2s}
+#vsel .vau .seg button.on{background:linear-gradient(135deg,#ffd24a,#e5a100);color:#161616;box-shadow:0 4px 14px rgba(229,161,0,.5)}
+#vsel .vau label{font-size:13px;letter-spacing:.3px;text-transform:none;font-weight:800;color:#5b4a1a;margin:14px 4px 7px}
+#vsel .vau input,#vsel .vau select{height:54px;border-radius:18px;border:1.5px solid #ecd9a0;background:rgba(255,255,255,.92);font-size:16px;padding:0 18px;box-shadow:0 2px 8px rgba(160,110,0,.06)}
+#vsel .vau input:focus,#vsel .vau select:focus{border-color:#e5a100;box-shadow:0 0 0 4px rgba(245,184,0,.22)}
+#vsel .vau .pw{position:relative}#vsel .vau .pw input{padding-right:52px}
+#vsel .vau .eye{position:absolute;right:6px;top:5px;width:44px;height:44px;border:0;background:none;color:#8a6d1f;display:flex;align-items:center;justify-content:center}
+#vsel .vau .eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#vsel .vau .amsg{min-height:20px;margin:12px 4px 4px;font-size:14px;font-weight:700;color:#c0392b;text-align:center}
+#vsel .vau .amsg.ok{color:#2c7a3f}
+#vsel .vau .ago{position:relative;overflow:hidden;width:100%;height:58px;border:0;border-radius:20px;font-size:18px;font-weight:900;color:#161616;font-family:inherit;
+ background:linear-gradient(135deg,#ffd24a,#e5a100);box-shadow:0 10px 26px rgba(229,161,0,.5),0 0 0 1px rgba(255,255,255,.4) inset}
+#vsel .vau .ago:disabled{opacity:.65}
+#vsel .vau .ago:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:sh 3s ease-in-out infinite}
+@keyframes sh{0%{left:-60%}60%,100%{left:130%}}
+#vsel .vau .anote{text-align:center;font-size:13px;line-height:1.5;color:#7a6830;margin:16px 8px 0}
+#vsel .vau .lnk{display:block;margin:14px auto 0;border:0;background:none;color:#8a6d1f;font-weight:800;font-size:14px;text-decoration:underline;font-family:inherit}
+#vsel .vau .code{letter-spacing:12px;text-align:center;font-size:28px;font-weight:900;padding-left:12px}
+#vsel .vau .mail{width:68px;height:68px;border-radius:22px;margin:6px auto 10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffd24a,#e5a100);box-shadow:0 8px 20px rgba(229,161,0,.45)}
+#vsel .vau .mail svg{width:34px;height:34px;fill:none;stroke:#161616;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#vsel .vau h2.ct{text-align:center;font-size:22px;font-weight:900;color:#161616;margin:0 0 8px;letter-spacing:0;text-transform:none}
+#vsel .vau p.cp{text-align:center;color:#6a5a2a;font-size:14.5px;line-height:1.5;margin:0 6px 4px}
+#vsel .vau .vaback{position:absolute;z-index:5;top:calc(14px + env(safe-area-inset-top));left:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#161616;font-size:22px;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#vsel .vau,#vsel .vau *{color-scheme:light}
+.vsf .vhd{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#666}.vsf .vhd button{border:0;background:none;color:#8a6d1f;font-weight:800;text-decoration:underline;font-size:13px}
+#vsel .vau input,#vsel .vau select{color:#161616;width:100%;appearance:none;-webkit-appearance:none}
+#vsel .vau .seg,#vsel .vau label{display:flex}
+#vsel .vau label{display:block}
+.vsf .vhd{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#666}.vsf .vhd button{border:0;background:none;color:#8a6d1f;font-weight:800;text-decoration:underline;font-size:13px}
+
 #vplus{display:none;position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:45;width:44px;height:44px;border:0;border-radius:50%;background:linear-gradient(180deg,var(--y2),var(--y));color:#161616;font-size:28px;font-weight:900;line-height:1;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.4)}
 body.onvid #vplus{display:flex}
 .vsf .lnk{background:none;border:0;color:#0b6bcb;font-weight:800;font-size:14px;padding:6px 0;text-align:left;text-decoration:underline}
@@ -2631,22 +2690,162 @@ document.documentElement.classList.remove('boot');
       '<div class="vtabs"><button type="button" data-vtab="v" class="on"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" style="vertical-align:-3px;margin-right:5px"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M16.5 10.2 22 7v10l-5.5-3.2z"/></svg>Vidéos</button></div>'+
       '<div class="vgrid">'+grid+'</div>';
   }
-  function formVendeur(){
+  const VAPI=DB_URL+'/functions/v1/vendeur-api';
+  const VTK={get:()=>getL('oda_vt'),set:t=>{try{t?localStorage.setItem('oda_vt',t):localStorage.removeItem('oda_vt')}catch(e){}}};
+  async function vapi(b){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+    try{const r=await fetch(VAPI,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',apikey:DB_KEY,Authorization:'Bearer '+DB_KEY},body:JSON.stringify(b)});clearTimeout(to);
+      const j=await r.json().catch(()=>({}));if(!r.ok)return{error:j.error||'Erreur, réessaie.',code:j.code};return j}
+    catch(e){clearTimeout(to);return{error:navigator.onLine===false?'Pas de réseau. Réessaie quand tu auras du réseau.':'Connexion trop lente. Réessaie.'}}}
+  const VAHTML=`<div class="in">
+  <div class="hal"><img src="logo-oda.png" alt="ODA SHOP"></div>
+  <div class="tag">Boutique<i>•</i>Vidéos<i>•</i>Livraison</div>
+  <div id="vaa-main">
+   <div class="seg" id="vaaseg"><button type="button" data-m="login" class="on">Connexion</button><button type="button" data-m="reg">Inscription</button></div>
+   <div id="vaa-reg" hidden>
+     <label for="varn">Nom de la boutique ou du vendeur</label><input id="varn" maxlength="60" autocomplete="organization">
+   </div>
+   <label for="vare">E-mail</label><input id="vare" type="email" inputmode="email" autocomplete="email" autocapitalize="off" maxlength="200">
+   <div id="vaa-reg2" hidden>
+     <label for="vart">Numéro de téléphone</label><input id="vart" type="tel" inputmode="tel" autocomplete="tel" maxlength="20">
+     <label for="varv">Ville</label><select id="varv"></select>
+   </div>
+   <label for="varp">Mot de passe</label>
+   <div class="pw"><input id="varp" type="password" maxlength="64" autocomplete="current-password"><button class="eye" type="button" id="vareye" aria-label="Afficher le mot de passe"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+   <div class="amsg" id="vaamsg"></div>
+   <button class="ago" id="vaago" type="button">Se connecter</button>
+   <div class="anote" id="vaanote">Pas encore de compte ? Touche « Inscription » : un code de vérification sera envoyé à ton e-mail.</div>
+  </div>
+  <div id="vaa-code" hidden>
+   <div class="mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></div>
+   <h2 class="ct">Vérifie ton e-mail</h2>
+   <p class="cp">Nous avons envoyé un code à 6 chiffres à<br><b id="vacmail"></b></p>
+   <label for="varc">Code</label><input id="varc" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······">
+   <div class="amsg" id="vacmsg"></div>
+   <button class="ago" id="vacgo" type="button">Valider</button>
+   <button class="lnk" id="vacre" type="button">Renvoyer le code</button>
+   <button class="lnk" id="vacback" type="button">Changer d'e-mail</button>
+  </div>
+ </div>`;
+  let VAMAIL='',VAMODE='login',VACT=0;
+  function authVendeur(){
+    $('vsel').innerHTML='<div class="vau"><button type="button" class="vaback" data-vsback aria-label="Retour">‹</button>'+VAHTML+'</div>';
+    const g=i=>$('va'+i),vl=(typeof VILLES_NE!=='undefined'&&VILLES_NE.length)?VILLES_NE:['Agadez','Arlit','Tchirozérine','Bilma','Aderbissinat','Diffa','Dosso','Maradi','Niamey','Tahoua','Tillabéri','Zinder'];
+    g('rv').innerHTML=vl.map(v=>'<option>'+esc(v)+'</option>').join('');g('rv').value='Agadez';
+    const msg=(m,ok)=>{g('amsg').className='amsg'+(ok?' ok':'');g('amsg').textContent=m};
+    const mode=m=>{VAMODE=m;document.querySelectorAll('#vaaseg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+      const reg=m==='reg';g('a-reg').hidden=!reg;g('a-reg2').hidden=!reg;g('rp').autocomplete=reg?'new-password':'current-password';
+      g('ago').textContent=reg?'Créer mon compte':'Se connecter';msg('');
+      g('anote').textContent=reg?'Ton mot de passe : 6 caractères minimum. Un code de vérification sera envoyé à ton e-mail.':'Pas encore de compte ? Touche « Inscription » : un code de vérification sera envoyé à ton e-mail.'};
+    document.querySelectorAll('#vaaseg button').forEach(b=>b.onclick=()=>mode(b.dataset.m));
+    g('reye').onclick=()=>{const p=g('rp');p.type=p.type==='password'?'text':'password'};
+    const cool=()=>{clearInterval(VACT);let n=60;const t=()=>{g('cre').textContent=n>0?'Renvoyer le code ('+n+' s)':'Renvoyer le code';g('cre').disabled=n>0;if(n--<=0)clearInterval(VACT)};t();VACT=setInterval(t,1000)};
+    const code=email=>{VAMAIL=email;g('cmail').textContent=email;g('a-main').hidden=true;g('a-code').hidden=false;g('rc').value='';g('cmsg').textContent='';setTimeout(()=>g('rc').focus(),50);cool()};
+    g('ago').onclick=async()=>{
+      const email=g('re').value.trim().toLowerCase(),pw=g('rp').value;
+      if(!/^\S+@\S+\.\S{2,}$/.test(email)){msg('Écris une adresse e-mail valide.');return}
+      if(VAMODE==='reg'){
+        const nom=g('rn').value.trim(),tl=g('rt').value.replace(/\D/g,''),ville=g('rv').value;
+        if(nom.length<2){msg('Écris le nom de ta boutique ou ton nom.');return}
+        if(tl.length<8||tl.length>15){msg('Numéro de téléphone invalide.');return}
+        if(pw.length<6){msg('Le mot de passe doit avoir au moins 6 caractères.');return}
+        g('ago').disabled=true;msg('');
+        const j=await vapi({a:'register',nom,email,phone:tl,ville,region:regionDe(ville),password:pw});
+        g('ago').disabled=false;if(j.error){msg(j.error);return}code(email);return}
+      if(!pw){msg('Écris ton mot de passe.');return}
+      g('ago').disabled=true;msg('');
+      const j=await vapi({a:'login',email,password:pw});g('ago').disabled=false;
+      if(j.code==='non_verifie'){code(email);g('cmsg').textContent=j.error;return}
+      if(j.error){msg(j.error);return}
+      VTK.set(j.token);VAMAIL=email;ecranVendeur(j.vendeur)};
+    g('cgo').onclick=async()=>{
+      const c=g('rc').value.replace(/\D/g,'');if(c.length!==6){g('cmsg').className='amsg';g('cmsg').textContent='Écris le code à 6 chiffres.';return}
+      g('cgo').disabled=true;const j=await vapi({a:'verify',email:VAMAIL,code:c});g('cgo').disabled=false;
+      if(j.error){g('cmsg').className='amsg';g('cmsg').textContent=j.error;return}
+      VTK.set(j.token);ecranVendeur(j.vendeur)};
+    g('rc').oninput=()=>{if(g('rc').value.replace(/\D/g,'').length===6)g('cgo').click()};
+    g('cre').onclick=async()=>{g('cre').disabled=true;const j=await vapi({a:'resend',email:VAMAIL});
+      g('cmsg').className='amsg'+(j.error?'':' ok');g('cmsg').textContent=j.error||'Un nouveau code a été envoyé.';if(!j.error)cool();else g('cre').disabled=false};
+    g('cback').onclick=()=>{clearInterval(VACT);g('a-code').hidden=true;g('a-main').hidden=false};
+    ['re','rp','rn','rt'].forEach(i=>g(i).addEventListener('keydown',e=>{if(e.key==='Enter')g('ago').click()}));
+  }
+  function entete(titre){return '<div class="vabar"><button type="button" data-vsback aria-label="Retour">‹</button><b>'+titre+'</b></div>'}
+  function ecranVendeur(v){
+    v=v||{};
+    if(v.paiement==='valide'){ecranActif(v);return}
+    if(v.paiement==='en_attente'){ecranAttente(v);return}
+    ecranPaiement(v)}
+  const fcfa=n=>String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' FCFA';
+  function ecranAttente(v){
+    $('vsel').innerHTML=entete('Compte vendeur')+'<div class="vsf vpay"><div class="vhd"><span>Compte : <b>'+esc(v.nom||'')+'</b></span><button type="button" id="vs-out">Déconnexion</button></div>'+
+      '<div class="vbig">⏳</div><h2 style="text-align:center">Paiement en cours de vérification</h2>'+
+      '<p style="text-align:center">Nous avons bien reçu ta preuve de paiement. ODA SHOP la vérifie, puis ouvre ton compte vendeur. Reviens ici dans un moment.</p>'+
+      '<button class="go" type="button" id="vp-refresh">Actualiser</button><div class="vmsg" id="vp-msg"></div></div>';$('vsel').scrollTop=0}
+  function ecranActif(v){
+    $('vsel').innerHTML=entete('Compte vendeur')+'<div class="vsf vpay"><div class="vhd"><span>Compte : <b>'+esc(v.nom||'')+'</b></span><button type="button" id="vs-out">Déconnexion</button></div>'+
+      '<div class="vbig">✅</div><h2 style="text-align:center">Compte vendeur activé</h2>'+
+      '<p style="text-align:center">Ton paiement est validé. Bienvenue chez ODA SHOP, '+esc(v.nom||'')+' !</p></div>';$('vsel').scrollTop=0}
+  let PAYRECU='';
+  async function ecranPaiement(v){
+    $('vsel').innerHTML=entete('Activer mon compte')+'<div class="vsf"><p>Chargement…</p></div>';
+    const j=await vapi({a:'pay_info',t:VTK.get()});
+    if(j.code==='auth'){VTK.set('');authVendeur();return}
+    if(j.error){$('vsel').innerHTML=entete('Activer mon compte')+'<div class="vsf vpay"><p>'+esc(j.error)+'</p><button class="go" type="button" id="vp-refresh">Réessayer</button></div>';return}
+    v=j.vendeur||v;if(v.paiement==='valide'){ecranActif(v);return}if(v.paiement==='en_attente'){ecranAttente(v);return}
+    const c=j.config||{},ops=[['wave','Wave',c.num_wave],['mynita','MyNITA',c.num_mynita],['amanata','AMANATA',c.num_amanata]].filter(o=>o[2]);
+    PAYRECU='';
+    const pret=!!(c.montant&&ops.length);
+    $('vsel').innerHTML=entete('Activer mon compte')+'<div class="vsf vpay"><div class="vhd"><span>Compte : <b>'+esc(v.nom||'')+'</b></span><button type="button" id="vs-out">Déconnexion</button></div>'+
+      (v.note?'<div class="vref">Paiement refusé : '+esc(v.note)+'. Tu peux renvoyer une preuve.</div>':'')+
+      '<h2>Ton e-mail est vérifié ✓</h2><p>Le compte vendeur est payant. Fais un dépôt ou un transfert vers le numéro ODA SHOP, puis envoie la photo du reçu. ODA SHOP vérifie avant d’ouvrir ton compte.</p>'+
+      (pret?'<div class="pmont"><span>Montant à payer</span><b>'+fcfa(c.montant)+'</b></div>'+
+      (c.nom_compte?'<div class="pnom">Au nom de : <b>'+esc(c.nom_compte)+'</b></div>':'')+
+      ops.map(o=>'<div class="pop"><div><small>'+o[1]+'</small><strong>'+esc(o[2])+'</strong></div><button type="button" data-copy="'+esc(o[2])+'">Copier</button></div>').join('')+
+      (c.consigne?'<p class="pcons">'+esc(c.consigne)+'</p>':'')+
+      '<label>Tu as payé avec *</label><select id="vp-op">'+ops.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select>'+
+      '<label>Numéro avec lequel tu as payé *</label><input type="tel" id="vp-tel" inputmode="tel" maxlength="20" value="'+esc(v.phone||'')+'">'+
+      '<label>Référence de la transaction (facultatif)</label><input type="text" id="vp-ref" maxlength="60">'+
+      '<label>Photo du reçu *</label><label class="pph" id="vp-ph"><span id="vp-pht">📷 Ajouter la photo du reçu</span><img id="vp-img" alt="" hidden><input type="file" id="vp-file" accept="image/*" hidden></label>'+
+      '<div class="vmsg" id="vp-msg"></div><button class="go" type="button" id="vp-send">Envoyer ma preuve de paiement</button>'
+      :'<p>Les informations de paiement ne sont pas encore disponibles. Contacte ODA SHOP sur WhatsApp.</p><button class="go" type="button" id="vp-refresh">Actualiser</button><div class="vmsg" id="vp-msg"></div>')+
+      '</div>';
+    $('vsel').scrollTop=0}
+  function reduire(file){return new Promise((ok,ko)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{
+    try{let w=im.naturalWidth,h=im.naturalHeight;const m=1100,k=Math.min(1,m/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
+      const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);
+      let q=.72,d=cv.toDataURL('image/jpeg',q);while(d.length>800000&&q>.3){q-=.1;d=cv.toDataURL('image/jpeg',q)}
+      URL.revokeObjectURL(u);d.length>880000?ko(new Error('big')):ok(d)}catch(e){ko(e)}};im.onerror=()=>{URL.revokeObjectURL(u);ko(new Error('img'))};im.src=u})}
+  async function envoyerPaiement(){
+    const g=i=>$(i),m=g('vp-msg'),say=t=>{m.textContent=t};
+    const tl=g('vp-tel').value.replace(/\D/g,'');
+    if(tl.length<8){say('Écris le numéro avec lequel tu as payé.');return}
+    if(!PAYRECU){say('Ajoute la photo du reçu.');return}
+    const bt=g('vp-send');bt.disabled=true;say('Envoi en cours…');
+    const j=await vapi({a:'pay_send',t:VTK.get(),operateur:g('vp-op').value,payeur:tl,ref:g('vp-ref').value.trim(),recu:PAYRECU});
+    bt.disabled=false;
+    if(j.code==='auth'){VTK.set('');authVendeur();return}
+    if(j.error){say(j.error);return}
+    ouvrirVendeur()}
+  async function copier(t,b){try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(_){}x.remove()}
+    const o=b.textContent;b.textContent='Copié ✓';setTimeout(()=>b.textContent=o,1600)}
+  function formVendeur(v){
+    v=v||{};
     $('vsel').innerHTML='<div class="vabar"><button type="button" data-vsback aria-label="Retour">‹</button><b>Devenir vendeur</b></div>'+
-      '<div class="vsf"><h2>Demande de compte vendeur</h2><p>Remplis ces informations puis contacte ODA SHOP sur WhatsApp. Après vérification et abonnement, tes vidéos seront publiées sur ton profil.</p>'+
-      '<label>Nom de ta boutique ou ton nom *</label><input type="text" id="vs-nom" maxlength="60" value="'+esc(getL('oda_nom')||'')+'">'+
-      '<label>Téléphone *</label><input type="tel" id="vs-tel" maxlength="20" inputmode="tel" value="'+esc(getL('oda_tel')||'')+'">'+
-      '<label>Ville</label><input type="text" id="vs-ville" maxlength="40" value="'+esc(getL('oda_ville')||'Agadez')+'">'+
+      '<div class="vsf"><div class="vhd"><span>Compte : <b>'+esc(v.nom||'')+'</b></span><button type="button" id="vs-out">Déconnexion</button></div>'+
+      '<h2>Demande de compte vendeur</h2><p>Ton compte est créé. Complète ces informations puis contacte ODA SHOP sur WhatsApp. Après vérification et abonnement, tes vidéos seront publiées sur ton profil.</p>'+
+      '<label>Nom de ta boutique ou ton nom *</label><input type="text" id="vs-nom" maxlength="60" value="'+esc(v.nom||getL('oda_nom')||'')+'">'+
+      '<label>Téléphone *</label><input type="tel" id="vs-tel" maxlength="20" inputmode="tel" value="'+esc(v.phone||getL('oda_tel')||'')+'">'+
+      '<label>Ville</label><input type="text" id="vs-ville" maxlength="40" value="'+esc(v.ville||getL('oda_ville')||'Agadez')+'">'+
       '<label>Quartier *</label><input type="text" id="vs-quartier" maxlength="50">'+
       '<label>Ce que tu vends *</label><textarea id="vs-vend" maxlength="200" placeholder="Ex : habits, téléphones, riz…"></textarea>'+
       '<label class="ck"><input type="checkbox" id="vs-id"><span>Je vais envoyer sur WhatsApp la photo de ma <b>pièce d’identité</b> et ma photo de profil juste après ce message. *</span></label>'+
       '<button class="go" type="button" id="vs-go" disabled>Contacter ODA SHOP</button>'+
       '<div class="nt">La demande s’envoie uniquement par WhatsApp. L’abonnement vendeur te sera expliqué par ODA SHOP.</div></div>';
+    $('vsel').scrollTop=0;okForm();
   }
-  const okForm=()=>{const g=i=>($(i)&&$(i).value||'').trim();const ok=g('vs-nom')&&g('vs-tel').replace(/\D/g,'').length>=8&&g('vs-quartier')&&g('vs-vend')&&$('vs-id').checked;$('vs-go').disabled=!ok}
+  const okForm=()=>{if(!$('vs-go'))return;const g=i=>($(i)&&$(i).value||'').trim();const ok=g('vs-nom')&&g('vs-tel').replace(/\D/g,'').length>=8&&g('vs-quartier')&&g('vs-vend')&&$('vs-id').checked;$('vs-go').disabled=!ok}
   function envoyerDemande(){
     const g=i=>$(i).value.trim();
-    const msg='Bonjour ODA SHOP, je veux devenir VENDEUR et publier mes vidéos.\n\n🏪 Nom : '+g('vs-nom')+'\n📞 Téléphone : '+g('vs-tel')+'\n📍 Ville : '+(g('vs-ville')||'Agadez')+'\n🏘️ Quartier : '+g('vs-quartier')+'\n🛍️ Je vends : '+g('vs-vend')+'\n\n🪪 J’envoie ma pièce d’identité et ma photo de profil juste après sur cette conversation.\n\nMerci de m’indiquer le prix de l’abonnement vendeur.';
+    const msg='Bonjour ODA SHOP, je veux devenir VENDEUR et publier mes vidéos.\n\n🏪 Nom : '+g('vs-nom')+'\n📞 Téléphone : '+g('vs-tel')+'\n📍 Ville : '+(g('vs-ville')||'Agadez')+'\n📧 E-mail : '+(VAMAIL||'-')+'\n🏘️ Quartier : '+g('vs-quartier')+'\n🛍️ Je vends : '+g('vs-vend')+'\n\n🪪 J’envoie ma pièce d’identité et ma photo de profil juste après sur cette conversation.\n\nMerci de m’indiquer le prix de l’abonnement vendeur.';
     try{localStorage.setItem('oda_vdemande',JSON.stringify({t:Date.now()}))}catch(e){}
     const url='https://wa.me/'+NUM+'?text='+encodeURIComponent(msg);
     try{location.href=url}catch(e){}
@@ -2714,13 +2913,25 @@ document.documentElement.classList.remove('boot');
   function wa(v){
     envoyerCommande('Bonjour ODA SHOP, '+(v?'je suis intéressé par votre vidéo : '+v.n+(v.code?' (Réf : '+v.code+')':''):'j’ai une question')+'\n\nNom : '+(getL('oda_nom')||'-')+'\nTéléphone : '+(getL('oda_tel')||'-')+'\nVille : '+(getL('oda_ville')||'-'));
   }
-  $('vsel').addEventListener('input',okForm);$('vsel').addEventListener('change',okForm);
-  $('vsel').addEventListener('click',e=>{if(e.target.closest('[data-vsback]')){$('vsel').hidden=true;return}if(e.target.closest('#vs-go')&&!$('vs-go').disabled)envoyerDemande()});
+  $('vsel').addEventListener('input',okForm);$('vsel').addEventListener('change',async e=>{if(e.target.id!=='vp-file'||!e.target.files[0])return;const m=$('vp-msg');
+    try{PAYRECU=await reduire(e.target.files[0]);const im=$('vp-img');im.src=PAYRECU;im.hidden=false;$('vp-pht').hidden=true;$('vp-ph').classList.add('has');if(m)m.textContent=''}
+    catch(x){PAYRECU='';if(m)m.textContent='Photo illisible. Essaie une autre photo.'}});
+  $('vsel').addEventListener('change',okForm);
+  $('vsel').addEventListener('click',e=>{if(e.target.closest('[data-vsback]')){$('vsel').hidden=true;return}if(e.target.closest('#vs-out')){VTK.set('');authVendeur();return}const cp=e.target.closest('[data-copy]');if(cp){copier(cp.dataset.copy,cp);return}
+    if(e.target.closest('#vp-send')){envoyerPaiement();return}
+    if(e.target.closest('#vp-refresh')){ouvrirVendeur();return}if(e.target.closest('#vs-go')&&!$('vs-go').disabled)envoyerDemande()});
   function majPV(){let d=null;try{d=JSON.parse(localStorage.getItem('oda_vdemande')||'null')}catch(e){}
     const m=$('pvmsg'),b=$('pvend');if(!m||!b)return;
     m.textContent=d?'Demande envoyée à ODA SHOP le '+new Date(d.t).toLocaleDateString('fr-FR')+'. Réponse sur WhatsApp.':'';
     b.innerHTML='<span class="ico">'+IC.store(22)+'</span><b>'+(d?'Renvoyer ma demande vendeur':'Devenir vendeur')+'</b><i class="chev">›</i>'}
-  window.ouvrirVendeur=()=>{formVendeur();$('vsel').hidden=false;$('vsel').scrollTop=0;okForm()};
+  window.ouvrirVendeur=async()=>{
+    $('vsel').hidden=false;$('vsel').scrollTop=0;
+    if(!VTK.get()){authVendeur();return}
+    $('vsel').innerHTML='<div class="vabar"><button type="button" data-vsback aria-label="Retour">‹</button><b>Devenir vendeur</b></div><div class="vsf"><p>Chargement…</p></div>';
+    const j=await vapi({a:'me',t:VTK.get()});
+    if(j.vendeur){ecranVendeur(j.vendeur);return}
+    if(j.code==='auth')VTK.set('');
+    authVendeur()};
   const CAPI=DB_URL+'/functions/v1/client-api';
   const tk=()=>getL('oda_ct')||'';
   const sTk=(t,n)=>{try{if(t){localStorage.setItem('oda_ct',t);localStorage.setItem('oda_cn',n||'')}else{localStorage.removeItem('oda_ct');localStorage.removeItem('oda_cn')}}catch(e){}};
