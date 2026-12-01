@@ -1118,6 +1118,7 @@ html[data-theme=dark] .ptop button{background:rgba(255,255,255,.12)}
 #vsel .vpf-av{flex:none;width:104px;height:104px;border-radius:50%;padding:5px;background:linear-gradient(135deg,#ffe38a,#d9a21a 55%,#f5c93a);box-shadow:0 6px 18px rgba(217,162,26,.35);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
 #vsel .vpf-av img,#vsel .vpf-av>span{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff3c4;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#8a6400;border:3px solid #fff;box-sizing:border-box}
 #vsel .vpf-id{min-width:0;flex:1}
+#vsel .vpf-sw{border:0;background:none;padding:2px;display:flex}
 #vsel .vpf-id h1{text-transform:none;letter-spacing:0;margin:0 0 6px;font-size:24px;line-height:1.1;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 #vsel .vpf-ok{flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
 #vsel .vpf-pill{display:inline-block;background:#ffd24a;border-radius:20px;padding:3px 12px;font-size:12.5px;font-weight:800;margin-bottom:4px}
@@ -1437,6 +1438,81 @@ body.kbd #v-video .vnav,body.kbd .nav{transition:none}
 .pk:nth-child(n+7),.pc:nth-child(n+7){animation:none!important}
 button,a,[data-cmd],[data-vlike],.vs{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #vf{overscroll-behavior:contain}
+
+/* ===== Maquette : profil du compte simple + barre du bas (tailles proportionnelles à l'image) ===== */
+:root{--k:calc(min(100vw,480px)/474)}
+#inbx{display:none!important}
+#v-profil{background:#fff}
+#v-profil>.ptop{position:relative!important;top:auto!important;right:auto!important;left:auto!important;width:auto!important;display:flex!important;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 0!important}
+#v-profil>.ptop::before{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#e5b64a 6%,#e5b64a 94%,transparent)}
+#v-profil>.ptop span,#v-profil>.ptop b{display:none!important}
+#v-profil>.ptop button{width:28px!important;height:28px!important;background:none!important;color:#161616;padding:0}
+#v-profil>.ptop button svg{width:22px;height:22px}
+#pfeed .vah{padding:calc(6*var(--k)) 16px 4px!important;gap:0!important}
+#pfeed .vah>img,#pfeed .pav2{width:calc(182*var(--k))!important;height:calc(182*var(--k))!important;border:0!important;padding:0!important;border-radius:50%;object-fit:cover;margin-top:calc(4*var(--k))}
+#pfeed .pav2 svg{width:calc(92*var(--k))!important;height:calc(92*var(--k))!important}
+#pfeed .nrow{display:flex;align-items:center;justify-content:center;gap:calc(14*var(--k));margin:calc(12*var(--k)) 0 calc(2*var(--k))}
+#pfeed .nsw{display:flex;align-items:center;gap:calc(4*var(--k));border:0;background:none;padding:0;color:#161616;position:relative}
+#pfeed .nsw h2{margin:0!important;font-size:calc(21*var(--k))!important;font-weight:800;line-height:1.15;text-transform:none;letter-spacing:0}
+#pfeed .nsw svg{width:calc(17*var(--k));height:calc(17*var(--k));flex:none;margin-top:calc(2*var(--k))}
+#pfeed .nsw .rd{position:absolute;top:calc(-4*var(--k));right:calc(-12*var(--k));width:calc(11*var(--k));height:calc(11*var(--k));border-radius:50%;background:#fe2c55}
+#pfeed .ned{border:0;background:#f1f1f1;border-radius:calc(16*var(--k));width:calc(48*var(--k));height:calc(28*var(--k));display:flex;align-items:center;justify-content:center;color:#161616;padding:0}
+#pfeed .ned svg{width:calc(16*var(--k));height:calc(16*var(--k))}
+#pfeed .vah small{font-size:calc(14*var(--k))!important;color:#8a8a8a!important;font-weight:500!important;line-height:1.5}
+#pfeed .vah small.ct{color:#777!important}
+#pfeed .vst{display:flex!important;width:100%;gap:0!important;margin:calc(12*var(--k)) 0 0!important;flex-wrap:nowrap!important}
+#pfeed .vst>div{flex:1;text-align:center;padding:1px 0;border-left:1px solid #e5b64a}
+#pfeed .vst>div:first-child{border-left:0}
+#pfeed .vst b{display:block;font-size:calc(26*var(--k))!important;font-weight:800;line-height:1.15}
+#pfeed .vst small{font-size:calc(15*var(--k))!important;color:#222!important;font-weight:500!important}
+#pfeed .vline{width:calc(100% - 28px);height:1px;margin:calc(12*var(--k)) 14px calc(6*var(--k));background:linear-gradient(90deg,transparent,#e5b64a 8%,#e5b64a 92%,transparent)}
+#pfeed .vah .bio{font-size:calc(15*var(--k))!important;font-weight:800;color:#161616!important;margin:0 auto calc(8*var(--k))!important;max-width:340px;line-height:1.3}
+#pfeed .vah .vbt{margin:0 0 calc(8*var(--k))}#pfeed .vah .vbt .o{border:1px solid #e5b64a;background:#fff;color:#8a6d1f;border-radius:20px;padding:5px 12px;font-weight:700;font-size:calc(13*var(--k))}
+#pfeed .vpbtn{display:flex;gap:calc(10*var(--k));width:100%;padding:0 2px;box-sizing:border-box}
+#pfeed .vpbtn button{flex:1;height:calc(48*var(--k));border-radius:calc(10*var(--k));display:flex;align-items:center;justify-content:center;gap:calc(10*var(--k));font-size:calc(15.5*var(--k));font-weight:800;color:#161616;white-space:nowrap;padding:0 6px}
+#pfeed .vpbtn button svg{width:calc(22*var(--k));height:calc(22*var(--k));flex:none}
+#pfeed .vpbtn .pb1{border:0;background:linear-gradient(180deg,#ffd24a,#ffbf1f)}
+#pfeed .vpbtn .pb2{border:1px solid #e5b64a;background:#fff;font-weight:700}
+#pfeed .vtabs{position:static!important;display:flex;justify-content:center;gap:calc(26*var(--k));margin:calc(14*var(--k)) 10px 0!important;border:1px solid #f0f0f0!important;border-radius:12px 12px 0 0;background:#fff!important;padding:0 8px}
+#pfeed .vtabs button{flex:none!important;position:relative;border:0!important;padding:calc(12*var(--k)) 6px calc(10*var(--k))!important;font-size:calc(15*var(--k))!important;font-weight:600!important;color:#6a6a6a!important;background:none}
+#pfeed .vtabs button svg{width:calc(17*var(--k))!important;height:calc(17*var(--k))!important}
+#pfeed .vtabs button.on{color:#161616!important}
+#pfeed .vtabs button.on::after{content:"";position:absolute;left:6px;right:6px;bottom:2px;height:2px;border-radius:2px;background:#e5b64a}
+#pfeed .pgs{margin:0 10px}
+/* sélecteur de comptes */
+#swb{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#swb .swx{background:#fff;color:#161616;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
+#swb .swg{width:38px;height:4px;border-radius:2px;background:#ddd;margin:0 auto 10px}
+#swb h3{margin:0 0 6px;text-align:center;font-size:15px}
+#swb .swi{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 4px;text-align:left;color:inherit;border-radius:12px}
+#swb .swi:active{background:#f5f5f5}
+#swb .swa{width:44px;height:44px;border-radius:50%;background:#fff3c4;color:#8a6400;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;overflow:hidden;flex:none}
+#swb .swa img{width:100%;height:100%;object-fit:cover}
+#swb .swt{flex:1;min-width:0}#swb .swt b{display:block;font-size:15px}#swb .swt small{color:#888;font-size:12.5px}
+#swb .swc{color:#e5a100;font-size:20px;font-weight:900}
+#swb .swd .av{background:#f1f1f1;color:#161616;font-size:24px;font-weight:400}
+/* barre du bas : 5 onglets, traits fins dorés */
+.nav{position:fixed!important;padding:6px 4px calc(6px + env(safe-area-inset-bottom))!important;border:0!important;box-shadow:none!important;background:#fff!important;min-height:calc(64px + env(safe-area-inset-bottom))!important;align-items:flex-start!important;gap:0!important}
+.nav::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:linear-gradient(90deg,transparent,#e5b64a 5%,#e5b64a 95%,transparent)}
+.nav a{flex:1!important;background:none!important;box-shadow:none!important;color:#161616!important;gap:2px!important;padding:4px 0 0!important;min-height:0!important;border-radius:0!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.nav a .ico{position:relative;width:calc(36*var(--k))!important;height:calc(36*var(--k))!important;display:flex!important;align-items:center;justify-content:center;border-radius:calc(10*var(--k));transition:background .15s}
+.nav a .ico svg{width:calc(30*var(--k))!important;height:calc(30*var(--k))!important;display:block}
+.nav a small{font-size:calc(14*var(--k))!important;font-weight:500!important;line-height:1.1;color:inherit}
+.nav a.on{color:#e5a100!important}
+.nav a.on .ico{background:linear-gradient(180deg,#ffd24a,#ffbf1f)}
+.nav a.on .ico svg{color:#fff;width:calc(26*var(--k))!important;height:calc(26*var(--k))!important;stroke-width:2}
+.nav a .nb{position:absolute;top:-4px;right:-5px;min-width:15px;height:15px;border-radius:9px;background:#e53935;color:#fff;font-style:normal;font-size:10px;font-weight:900;line-height:15px;text-align:center;padding:0 3px;border:2px solid #fff;box-sizing:content-box}
+.nav a .nb[hidden]{display:none}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom))!important}
+#v-video{--navh:calc(64px + env(safe-area-inset-bottom))}
+.vs{height:calc(100vh - 64px - env(safe-area-inset-bottom))!important;height:calc(100dvh - 64px - env(safe-area-inset-bottom))!important}
+#bas{bottom:calc(74px + env(safe-area-inset-bottom))!important}
+body.onvid .nav{background:#000!important}
+body.onvid .nav a{color:#e6e6e6!important}body.onvid .nav a.on{color:#ffd24a!important}
+html[data-theme=dark] .nav{background:#141414!important}html[data-theme=dark] .nav a{color:#ddd!important}html[data-theme=dark] .nav a.on{color:#ffd24a!important}
+html[data-theme=dark] #v-profil,html[data-theme=dark] #pfeed .vtabs{background:#0e0e0e!important}
+html[data-theme=dark] #pfeed .nsw,html[data-theme=dark] #pfeed .vst b,html[data-theme=dark] #pfeed .vah .bio{color:#fff!important}html[data-theme=dark] #pfeed .vst small{color:#ccc!important}html[data-theme=dark] #pfeed .ned{background:#262626;color:#fff}
+html[data-theme=dark] #swb .bx{background:#1a1a1a;color:#fff}
 </style>
 </head>
 <body class="lock">
@@ -1575,10 +1651,11 @@ button,a,[data-cmd],[data-vlike],.vs{touch-action:manipulation;-webkit-tap-highl
 <div id="zoom" hidden><div id="zs" hidden></div><img id="zimg" alt=""><div id="zcap"></div></div>
 
 <div class="nav">
-  <a href="#accueil" data-v="accueil" class="on"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8 2.5 11h2.7v9.2h5v-6h3.6v6h5V11h2.7z"/></svg></span><small>Accueil</small></a>
-  <a href="#panier" data-v="panier"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 3h3l.6 2H21l-2.3 8.2a1.6 1.6 0 0 1-1.5 1.2H8.2L8.5 16H18v2H7.2L4.1 5H2z"/><circle cx="9" cy="20.5" r="1.7"/><circle cx="17" cy="20.5" r="1.7"/></svg></span><small>Panier</small></a>
-  <a href="#video" data-v="video"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm3.2 5.2v7.6a.6.6 0 0 0 .9.5l6-3.8a.6.6 0 0 0 0-1l-6-3.8a.6.6 0 0 0-.9.5z"/></svg></span><small>Vidéos</small></a>
-  <a href="#profil" data-v="profil"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.3"/><path d="M3.5 21c0-4.6 3.8-7 8.5-7s8.5 2.4 8.5 7z"/></svg></span><small>Profil</small></a>
+  <a href="#accueil" data-v="accueil" class="on"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4l8 7.2"/><path d="M6 10v9.5h4.5v-5h3v5H18V10"/></svg></span><small>Accueil</small></a>
+  <a href="#panier" data-v="panier"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2 11h10.6l2-8H6.4"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg></span><small>Panier</small></a>
+  <a href="#video" data-v="video"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M10.2 8.4v7.2l5.6-3.6z"/></svg></span><small>Vidéos</small></a>
+  <a href="#message" data-msg="1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c-4.6 0-8.2 2.9-8.2 6.7 0 2.1 1.1 3.9 2.8 5.1L5.8 20l3.8-1.9c.7.2 1.5.3 2.4.3 4.6 0 8.2-2.9 8.2-6.7S16.600 4 12 4z"/><circle cx="8.600" cy="10.800" r=".5" fill="currentColor"/><circle cx="12" cy="10.800" r=".5" fill="currentColor"/><circle cx="15.400" cy="10.800" r=".5" fill="currentColor"/></svg><i class="nb" id="nbmsg" hidden></i></span><small>Message</small></a>
+  <a href="#profil" data-v="profil"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.6-3.900 3.600-6 7.500-6s6.900 2.100 7.500 6"/></svg></span><small>Profil</small></a>
 </div>
 <div id="auth" hidden>
   <div class="aw">
@@ -2387,7 +2464,7 @@ function show(v){
   if(v==='profil'&&window.majPV)majPV();
   if(v==='profil'&&window.majProfil)majProfil();
   document.body.classList.toggle('onvid',v==='video');document.body.classList.toggle('onprof',v==='profil');if(window.vidVue)vidVue(v==='video');{const ib=document.getElementById('inbx');if(ib&&v!=='profil')ib.hidden=true}
-  window.scrollTo(0,0);
+  if(window.majMsgBadge)majMsgBadge();window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{
   const io=!e.target.closest('[data-share],[data-cmd]')&&e.target.closest('[data-imm]');if(io){openImm(io.dataset.imm);return}
@@ -2396,6 +2473,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-actwa]')){e.preventDefault();envoyerCommande('Salam ODA SHOP, je suis intéressé par le service '+((SERVICES[cur]&&SERVICES[cur].h)||'')+'.\n\nNom : '+(getL('oda_nom')||'-')+'\nVille : '+(getL('oda_ville')||'Agadez'));return}
   const sb=e.target.closest('[data-sub]');if(sb){e.preventDefault();immoSub=sb.dataset.sub;showService(cur);return}
   if(e.target.closest('[data-subback]')){immoSub=null;showService(cur);return}
+  const mg=e.target.closest('[data-msg]');if(mg){e.preventDefault();if(window.ouvrirMsg)ouvrirMsg();return}
   const n=e.target.closest('[data-v]');if(!n)return;
   e.preventDefault();show(n.dataset.v);try{history.replaceState(null,'','#'+n.dataset.v)}catch(x){}
 });
@@ -2744,7 +2822,7 @@ document.documentElement.classList.remove('boot');
       '<div class="vgrid">'+grid+'</div>';
   }
   const VAPI=DB_URL+'/functions/v1/vendeur-api',VPRO=DB_URL+'/functions/v1/vendeur-profil';
-  const VTK={get:()=>getL('oda_vt'),set:t=>{try{t?localStorage.setItem('oda_vt',t):localStorage.removeItem('oda_vt')}catch(e){}}};
+  const VTK={get:()=>getL('oda_vt'),set:t=>{try{if(t)localStorage.setItem('oda_vt',t);else{localStorage.removeItem('oda_vt');localStorage.removeItem('oda_vn')}}catch(e){}}};
   async function vapi(b,u){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
     try{const r=await fetch(u||VAPI,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',apikey:DB_KEY,Authorization:'Bearer '+DB_KEY},body:JSON.stringify(b)});clearTimeout(to);
       const j=await r.json().catch(()=>({}));if(!r.ok)return{error:j.error||'Erreur, réessaie.',code:j.code};return j}
@@ -2859,7 +2937,7 @@ document.documentElement.classList.remove('boot');
     if(j.code==='auth'){VTK.set('');authVendeur();return}
     if(j.code==='inactif'&&j.vendeur){ecranVendeur(j.vendeur);return}
     if(j.error||!j.profil){$('vsel').innerHTML='<div class="vpf"><div class="vpf-load">'+esc(j.error||'Erreur')+'<br><button type="button" class="vpf-btn2" id="vp-refresh">Réessayer</button> <button type="button" class="vpf-btn2" data-vsback>Fermer</button></div></div>';return}
-    VPJ=j;rendreProfilV()}
+    VPJ=j;try{localStorage.setItem('oda_vn',j.profil.nom||'')}catch(e){}rendreProfilV()}
   function rendreProfilV(){
     const j=VPJ,p=j.profil,ph=j.photos||[];
     const photos=(VPT==='photos')?
@@ -2868,7 +2946,7 @@ document.documentElement.classList.remove('boot');
     $('vsel').innerHTML='<div class="vpf">'+VPDEC+
       '<div class="vpf-top"><span></span><button type="button" class="vpf-menu" data-vpmenu aria-label="Menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#161616" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>'+
       '<div class="vpf-head"><div class="vpf-av">'+(p.avatar?'<img src="'+esc(p.avatar)+'" alt="">':'<span>'+esc((p.nom||'?')[0].toUpperCase())+'</span>')+'</div>'+
-      '<div class="vpf-id"><h1>'+esc(p.nom)+VPBADGE+'</h1><span class="vpf-pill">Marchand vérifié</span><div class="vpf-h">@'+esc(p.handle)+'</div><div class="vpf-loc">'+VPIC.pin+' '+esc(p.ville||'')+' Niger</div></div></div>'+
+      '<div class="vpf-id"><h1>'+esc(p.nom)+VPBADGE+'<button type="button" class="vpf-sw" data-vpsimple aria-label="Changer de compte"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#161616" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button></h1><span class="vpf-pill">Marchand vérifié</span><div class="vpf-h">@'+esc(p.handle)+'</div><div class="vpf-loc">'+VPIC.pin+' '+esc(p.ville||'')+' Niger</div></div></div>'+
       '<div class="vpf-stats"><div><b>'+nbk(p.suivis)+'</b><small>Suivis</small></div><i></i><div><b>'+nbk(p.followers)+'</b><small>Followers</small></div><i></i><div><b>'+nbk(p.jaime)+'</b><small>J’aime</small></div></div>'+
       '<p class="vpf-bio">'+(p.bio?esc(p.bio):'<span style="opacity:.6">Touche le menu ≡ puis « Modifier le profil » pour décrire ta boutique.</span>')+'</p>'+
       '<div class="vpf-btns"><button type="button" class="vpf-pub" data-vppub>'+VPIC.play+' Publier une vidéo</button><button type="button" class="vpf-sh" data-vpshare>'+VPIC.up+' Partager</button></div>'+
@@ -2876,7 +2954,7 @@ document.documentElement.classList.remove('boot');
       '<div class="vpf-body">'+photos+'</div>'+
       '<nav class="vpf-nav"><button type="button" data-vpnav="accueil">'+VPIC.home+'<small>Accueil</small></button><button type="button" data-vpnav="panier">'+VPIC.cart+'<small>Panier</small></button><button type="button" data-vpnav="video">'+VPIC.vid+'<small>Vidéo</small></button><button type="button" data-vptab="msg">'+VPIC.chat+'<small>Message</small></button><button type="button" class="on" data-vpnav="profil">'+VPIC.user+'<small>Profil</small></button></nav></div>'}
   function feuilleV(html){const f=document.createElement('div');f.className='vpf-sheet';f.innerHTML='<div class="box">'+html+'</div>';f.addEventListener('click',e=>{if(e.target===f)f.remove()});$('vsel').appendChild(f);return f}
-  function menuProfilV(){const f=feuilleV('<button type="button" data-vpedit>Modifier le profil</button><button type="button" id="vs-out">Déconnexion</button><button type="button" class="c" data-vpclose>Fermer</button>')}
+  function menuProfilV(){const f=feuilleV('<button type="button" data-vpedit>Modifier le profil</button><button type="button" data-vpsimple>Passer au compte simple</button><button type="button" id="vs-out">Déconnexion</button><button type="button" class="c" data-vpclose>Fermer</button>')}
   function editerProfilV(){const p=VPJ.profil;VPAV=undefined;
     feuilleV('<h3>Modifier le profil</h3><div class="vpe-av"><label class="vpf-av" id="vpe-pick"><span id="vpe-in">'+(p.avatar?'<img src="'+esc(p.avatar)+'" alt="">':esc((p.nom||'?')[0].toUpperCase()))+'</span><input type="file" id="vpe-file" accept="image/*" hidden></label><small>Touche pour changer la photo</small></div>'+
       '<label>Nom de la boutique</label><input id="vpe-nom" maxlength="60" value="'+esc(p.nom||'')+'">'+
@@ -3042,6 +3120,7 @@ document.documentElement.classList.remove('boot');
     const q=s=>e.target.closest(s);let z;
     if(q('[data-vpmenu]')){menuProfilV();return}
     if(q('[data-vpclose]')){q('.vpf-sheet').remove();return}
+    if(q('[data-vpsimple]')){const s=q('.vpf-sheet');if(s)s.remove();$('vsel').hidden=true;show('profil');return}
     if(q('[data-vpedit]')){q('.vpf-sheet').remove();editerProfilV();return}
     if(q('[data-vpsave]')){sauverProfilV();return}
     if(q('#vpe-pick')){$('vpe-file').click();return}
@@ -3296,16 +3375,26 @@ document.documentElement.classList.remove('boot');
     let d=null;try{d=JSON.parse(localStorage.getItem('oda_vdemande')||'null')}catch(e){}
     const own=(MYV||[]).slice().sort((a,b)=>((LV.find(x=>x.i==='db'+b.id)||{}).ep||0)-((LV.find(x=>x.i==='db'+a.id)||{}).ep||0));
     const G=ptab==='l'?mine:own;
-    const grid=ptab==='v'?'<div class="ppubrow"><button type="button" data-ppub>'+IC.plus(18)+' Publier une vidéo</button></div>'+(own.length?'<div class="vgrid">'+own.map(m=>{const ix=LV.findIndex(v=>v.i==='db'+m.id);const ep=((LV.find(x=>x.i==='db'+m.id)||{}).ep)?1:0;return '<button type="button" '+(ix>=0?'data-pgo="'+ix+'"':'')+'><video muted playsinline preload="metadata" src="'+esc(m.video_url)+'#t=0.2"></video>'+(ep?'<b class="pinb" style="top:auto;bottom:52px">'+IC.pin(12)+' Épinglée</b>':'')+'<em>'+IC.eye(13)+' '+nbv((LV.find(x=>x.i==='db'+m.id)||{}).vw)+'</em><span>'+(m.status==='En stock'?'':'⏳ En attente · ')+esc(m.name)+'</span></button>'}).join('')+'</div>':'<div class="vgn">'+(tk()?'Tu n’as pas encore publié de vidéo.':'Crée un compte gratuit pour publier tes vidéos sur ODA SHOP.')+'</div>'):G.length?G.map(v=>'<button type="button" data-pgo="'+LV.indexOf(v)+'">'+(v.img?'<img src="'+esc(v.img)+'" alt="" loading="lazy">':'<video muted playsinline preload="metadata" src="'+esc(v.vid)+'#t=0.2"></video>')+'<em>'+IC.eye(13)+' '+nbv(v.vw)+'</em><span>'+esc(v.n)+'</span></button>').join('')
+    const grid=ptab==='v'?(own.length?'<div class="vgrid">'+own.map(m=>{const ix=LV.findIndex(v=>v.i==='db'+m.id);const ep=((LV.find(x=>x.i==='db'+m.id)||{}).ep)?1:0;return '<button type="button" '+(ix>=0?'data-pgo="'+ix+'"':'')+'><video muted playsinline preload="metadata" src="'+esc(m.video_url)+'#t=0.2"></video>'+(ep?'<b class="pinb" style="top:auto;bottom:52px">'+IC.pin(12)+' Épinglée</b>':'')+'<em>'+IC.eye(13)+' '+nbv((LV.find(x=>x.i==='db'+m.id)||{}).vw)+'</em><span>'+(m.status==='En stock'?'':'⏳ En attente · ')+esc(m.name)+'</span></button>'}).join('')+'</div>':'<div class="vgn">'+(tk()?'Tu n’as pas encore publié de vidéo.':'Crée un compte gratuit pour publier tes vidéos sur ODA SHOP.')+'</div>'):G.length?G.map(v=>'<button type="button" data-pgo="'+LV.indexOf(v)+'">'+(v.img?'<img src="'+esc(v.img)+'" alt="" loading="lazy">':'<video muted playsinline preload="metadata" src="'+esc(v.vid)+'#t=0.2"></video>')+'<em>'+IC.eye(13)+' '+nbv(v.vw)+'</em><span>'+esc(v.n)+'</span></button>').join('')
       :'<div class="vgn">'+(ptab==='l'?'Tu n’as encore aimé aucune vidéo.<br>Touche le cœur dans l’onglet Vidéos.':'Tu n’as pas encore de vidéo publiée.<br>Touche « Publier une vidéo » pour commencer.')+'</div>';
     $('ptitle').textContent=nom;
-    $('pfeed').innerHTML='<div class="vah">'+(f?'<img src="'+esc(f)+'" alt="">':'<div class="pav2">'+DEFP+'</div>')+'<h2>'+esc(nom)+'</h2><small>'+(tk()?esc(slug(nom))+' · ':'')+esc(ville)+'</small>'+
-      '<div class="vst"><div data-fl="following" data-flid="'+esc(ME.id||'')+'"><b>'+(tk()?(ME.following||0):0)+'</b><small>Suivis</small></div><div data-fl="followers" data-flid="'+esc(ME.id||'')+'"><b>'+(tk()?(ME.followers||0):0)+'</b><small>Followers</small></div><div><b>'+nbv(tk()?(LIKES[ME.id]||0):0)+'</b><small>J’aime</small></div></div>'+
+    $('pfeed').innerHTML='<div class="vah">'+(f?'<img src="'+esc(f)+'" alt="">':'<div class="pav2">'+DEFP+'</div>')+'<div class="nrow"><button type="button" class="nsw" data-pswitch aria-label="Changer de compte"><h2>'+esc(nom)+'</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>'+(($('nbmsg')&&!$('nbmsg').hidden)?'<i class="rd"></i>':'')+'</button><button type="button" class="ned" data-pedit aria-label="Modifier le profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19.500 8.500a2.100 2.100 0 0 0-3-3L5 17z"/><path d="M14.500 7.500l3 3"/></svg></button></div>'+(tk()?'<small class="hd">'+esc(slug(nom))+'</small>':'')+'<small class="ct">'+esc(ville)+'</small>'+
+      '<div class="vst"><div data-fl="following" data-flid="'+esc(ME.id||'')+'"><b>'+(tk()?(ME.following||0):0)+'</b><small>Suivis</small></div><div data-fl="followers" data-flid="'+esc(ME.id||'')+'"><b>'+(tk()?(ME.followers||0):0)+'</b><small>Followers</small></div><div><b>'+nbv(tk()?(LIKES[ME.id]||0):0)+'</b><small>J’aime</small></div></div>'+'<div class="vline"></div>'+
       (tk()?(ME.id&&BIO[ME.id]?'<p class="bio">'+esc(BIO[ME.id])+'</p>':'')+(ME.id&&BIO[ME.id]?'':'<div class="vbt"><button class="o" type="button" data-pbio>'+IC.pencil(15)+' Ajouter une bio</button></div>'):'')+
-      '</div>'+
+      '<div class="vpbtn"><button type="button" class="pb1" data-ppub><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="6" width="14" height="12" rx="3"/><path d="M17 10.500 21.500 8v8L17 13.500"/><path d="M9.500 9.500v5M7 12h5"/></svg>Publier une vidéo</button><button type="button" class="pb2" data-pshare><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7.500 7.500 12 3l4.500 4.500"/><path d="M5 12v8h14v-8"/></svg>Partager</button></div>'+'</div>'+
       '<div class="vtabs"><button type="button" data-ptab="v" class="'+(ptab==='v'?'on':'')+'"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" style="vertical-align:-3px;margin-right:5px"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M16.5 10.2 22 7v10l-5.5-3.2z"/></svg>Vidéos</button><button type="button" data-ptab="l" class="'+(ptab==='l'?'on':'')+'">'+IC.heart(17)+' J’aime</button></div>'+
       '<div class="pgs">'+(ptab==='v'?grid:'<div class="vgrid">'+grid+'</div>')+'</div>';
   }
+  function switcherComptes(){
+    let o=$('swb');if(o)o.remove();o=document.createElement('div');o.id='swb';
+    const nom=(tk()&&getL('oda_cn'))||getL('oda_nom')||'Mon compte',f=getL('oda_photo'),vt=getL('oda_vt'),vn=getL('oda_vn');
+    const av=(img,n)=>img?'<img src="'+esc(img)+'" alt="">':esc((n||'?')[0].toUpperCase());
+    o.innerHTML='<div class="swx"><div class="swg"></div><h3>Changer de compte</h3>'+
+      '<button type="button" class="swi" data-sw="simple"><span class="swa">'+av(f,nom)+'</span><span class="swt"><b>'+esc(nom)+'</b><small>Compte simple'+(tk()?' · '+esc(slug(nom)):'')+'</small></span><span class="swc">✓</span></button>'+
+      (vt&&vn?'<button type="button" class="swi" data-sw="vendeur"><span class="swa">'+av('',vn)+'</span><span class="swt"><b>'+esc(vn)+'</b><small>Compte vendeur</small></span></button>'
+       :'<button type="button" class="swi swd" data-sw="vendeur"><span class="swa">+</span><span class="swt"><b>Compte vendeur</b><small>Se connecter ou en créer un</small></span></button>')+'</div>';
+    o.onclick=e=>{const b=e.target.closest('[data-sw]');if(!b){if(e.target===o)o.remove();return}o.remove();if(b.dataset.sw==='vendeur'&&window.ouvrirVendeur)ouvrirVendeur()};
+    document.body.appendChild(o)}
   window.majProfil=()=>{maj();$('pset').hidden=true;profilVue();chargerMyV();chargerMoi().then(()=>majInbox())};
   // ===== Boîte de réception : commentaires reçus sur mes vidéos =====
   let INB=[];
@@ -3314,11 +3403,13 @@ document.documentElement.classList.remove('boot');
     b.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5c-4.7 0-8.5 3.3-8.5 7.5 0 2.1 1 4 2.6 5.3L5.5 20.5l4-2c.8.2 1.6.3 2.5.3 4.7 0 8.5-3.3 8.5-7.5S16.700 3.500 12 3.500z"/></svg><i hidden></i>';
     b.onclick=ouvrirInbox;document.body.appendChild(b)}return b}
   async function majInbox(){
-    const b=inbBtn();b.hidden=!(tk()&&ME.id&&!$('v-profil').hidden);if(b.hidden)return;
+    const b=inbBtn();b.hidden=true;if(!(tk()&&ME.id)){const nb=$('nbmsg');if(nb)nb.hidden=true;return}
     const mes=LV.filter(v=>v.cid===ME.id&&v.nc>0&&String(v.i).startsWith('db')).slice(0,12);
     const res=await Promise.all(mes.map(v=>capi({a:'comments',id:String(v.i).slice(2),t:tk()}).then(j=>(j.comments||[]).map(c=>Object.assign({},c,{vt:v.n,vi:v.i}))).catch(()=>[])));
     INB=[].concat.apply([],res).filter(c=>c.client_id!==ME.id).sort((a,c)=>new Date(c.created_at)-new Date(a.created_at)).slice(0,60);
-    const n=INB.filter(c=>new Date(c.created_at).getTime()>inbSeen()).length,i=b.querySelector('i');i.textContent=n>99?'99+':n;i.hidden=!n}
+    const n=INB.filter(c=>new Date(c.created_at).getTime()>inbSeen()).length,i=b.querySelector('i');i.textContent=n>99?'99+':n;i.hidden=!n;const nb=$('nbmsg');if(nb){nb.textContent=n>99?'99+':n;nb.hidden=!n}}
+  let _mb=0;window.majMsgBadge=()=>{if(Date.now()-_mb<60000)return;_mb=Date.now();if(tk()&&ME.id)majInbox().catch(()=>{})};
+  window.ouvrirMsg=()=>{if(!tk()){toast('Connecte-toi pour voir tes messages',2400);if(window.ouvrirPub)ouvrirPub();return}majInbox().finally(()=>ouvrirInbox())};
   function ouvrirInbox(){
     let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';
     const thumb=v=>v?(v.img?'<img src="'+esc(v.img)+'" alt="">':'<video muted playsinline preload="metadata" src="'+esc(v.vid)+'#t=0.3"></video>'):'';
@@ -3331,7 +3422,7 @@ document.documentElement.classList.remove('boot');
       (INB.length?INB.map((c,n)=>{const v=LV.find(x=>x.i===c.vi),nw=new Date(c.created_at).getTime()>vu;
         return '<div class="ibi'+(nw?' nw':'')+'" data-n="'+n+'"><div class="iba">'+esc((c.author||'?')[0].toUpperCase())+'</div><div class="ibt" data-go="'+n+'"><b>'+esc(c.author)+'</b><span>a commenté : '+esc(c.body)+'</span><small>'+ago(c.created_at)+' · <u data-rep="'+n+'">Répondre</u></small></div><div class="ibv" data-go="'+n+'">'+thumb(v)+'</div><form class="ibr" hidden data-f="'+n+'"><input maxlength="300" placeholder="Répondre à '+esc(c.author)+'…" autocomplete="off"><button type="submit">Envoyer</button></form></div>'}).join(''):'<div class="ibe">Aucun message pour le moment.<br><small>Les commentaires laissés sur tes vidéos apparaissent ici.</small></div>')+'</div>';
     document.body.appendChild(o);
-    setL('oda_inbseen',String(Date.now()));const b=$('inbx');if(b){const i=b.querySelector('i');if(i)i.hidden=true}
+    setL('oda_inbseen',String(Date.now()));const b=$('inbx');if(b){const i=b.querySelector('i');if(i)i.hidden=true}const nb0=$('nbmsg');if(nb0)nb0.hidden=true;
     const aVideo=v=>{o.remove();if(!v)return;show('video');setTimeout(()=>{const k=LV.indexOf(v),sl=$('vf').children[k];if(sl){$('vf').scrollTo({top:sl.offsetTop});actif=k}ouvrirCom(v)},350)};
     o.onclick=e=>{
       if(e.target.closest('[data-back]')){o.remove();return}
@@ -3354,7 +3445,10 @@ document.documentElement.classList.remove('boot');
     if(t.closest('[data-pbio]')){e.stopPropagation();modifierBio();return}
     if(b=t.closest('[data-ppin]')){e.stopPropagation();e.preventDefault();fetch(DB_URL+'/functions/v1/client-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'pin',t:tk(),id:b.dataset.ppin})}).then(r=>r.json()).then(j=>{if(j.error){toast(j.error,2800);return}const x=LV.find(z=>z.i==='db'+b.dataset.ppin);if(x)x.ep=j.epingle?1:0;profilVue();toast(j.epingle?'Vidéo épinglée':'Vidéo désépinglée',1800);if(window.chargerBase)chargerBase()}).catch(()=>toast('Pas de connexion.',2200));return}
     if(b=t.closest('[data-pdel]')){e.stopPropagation();supprimerVideo(b.dataset.pdel);return}
+    if(t.closest('[data-pswitch]')){switcherComptes();return}
     if(t.closest('[data-ppub]')){ouvrirPub();return}
+    if(t.closest('[data-pshare]')){const nm=(tk()&&getL('oda_cn'))||getL('oda_nom')||'ODA SHOP',u=location.origin+location.pathname.replace(/[^/]*$/,''),tx='Retrouve '+nm+' sur ODA SHOP';
+      (navigator.share?navigator.share({title:'ODA SHOP',text:tx,url:u}).catch(()=>{}):navigator.clipboard.writeText(tx+' : '+u).then(()=>toast('Lien copié')).catch(()=>{}));return}
     if(t.closest('[data-pvend]')){ouvrirVendeur();return}
     if(b=t.closest('[data-fl]')){if(!tk()){toast('Connecte-toi pour voir ta liste.',2200);return}listeFol(b.dataset.fl,b.dataset.flid);return}
     if(b=t.closest('[data-ptab]')){ptab=b.dataset.ptab;profilVue();return}
