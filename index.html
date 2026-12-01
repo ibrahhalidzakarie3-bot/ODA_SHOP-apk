@@ -1106,6 +1106,59 @@ html[data-theme=dark] #pset .wf label{color:#aaa}html[data-theme=dark] #pset .wi
 html[data-theme=dark] #pset,html[data-theme=dark] #pset .vabar{background:#0b0b0b}
 html[data-theme=dark] .ptop button{background:rgba(255,255,255,.12)}
 #vsel,#vpub{z-index:70}
+#vsel .vpf{position:relative;min-height:100vh;box-sizing:border-box;color:#161616;background:linear-gradient(180deg,#ffedb0 0%,#fff6d6 18%,#fffbee 38%,#fffdf8 60%,#fff 100%);padding:calc(10px + env(safe-area-inset-top)) 0 120px;overflow:hidden;font-family:inherit}
+#vsel .vpf::before{content:"";position:absolute;left:-30%;right:-30%;top:-6%;height:300px;background:radial-gradient(ellipse at 30% 20%,rgba(245,184,0,.28),transparent 60%),radial-gradient(ellipse at 85% 40%,rgba(255,226,140,.5),transparent 55%);pointer-events:none}
+#vsel .vpf-dec svg{position:absolute;pointer-events:none}
+#vsel .vpf-dec .b1{width:40px;right:36px;top:128px;transform:rotate(8deg)}#vsel .vpf-dec .b2{width:34px;left:10px;top:272px;transform:rotate(-8deg)}#vsel .vpf-dec .b3{width:30px;right:14px;top:300px;transform:rotate(10deg)}
+#vsel .vpf-dec .s1{width:18px;left:22px;top:104px;opacity:.7}#vsel .vpf-dec .s2{width:14px;right:20px;top:70px;opacity:.8}#vsel .vpf-dec .s3{width:26px;right:70px;top:196px;opacity:.75}#vsel .vpf-dec .s4{width:12px;left:150px;top:304px;opacity:.7}#vsel .vpf-dec .s5{width:10px;right:100px;top:130px;opacity:.7}#vsel .vpf-dec .s6{width:14px;left:16px;top:236px;opacity:.55}
+#vsel .vpf>*:not(.vpf-dec):not(.vpf-nav){position:relative;z-index:2}
+#vsel .vpf-top{display:flex;justify-content:space-between;align-items:center;padding:6px 20px 0;min-height:44px}
+#vsel .vpf-menu{border:0;background:none;padding:6px}
+#vsel .vpf-head{display:flex;gap:16px;align-items:center;padding:10px 20px 4px}
+#vsel .vpf-av{flex:none;width:104px;height:104px;border-radius:50%;padding:5px;background:linear-gradient(135deg,#ffe38a,#d9a21a 55%,#f5c93a);box-shadow:0 6px 18px rgba(217,162,26,.35);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+#vsel .vpf-av img,#vsel .vpf-av>span{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff3c4;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#8a6400;border:3px solid #fff;box-sizing:border-box}
+#vsel .vpf-id{min-width:0;flex:1}
+#vsel .vpf-id h1{text-transform:none;letter-spacing:0;margin:0 0 6px;font-size:24px;line-height:1.1;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#vsel .vpf-ok{flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
+#vsel .vpf-pill{display:inline-block;background:#ffd24a;border-radius:20px;padding:3px 12px;font-size:12.5px;font-weight:800;margin-bottom:4px}
+#vsel .vpf-h{font-size:15px;color:#555;margin:2px 0 6px}
+#vsel .vpf-loc{display:flex;align-items:center;gap:4px;font-size:15px;color:#333}
+#vsel .vpf-stats{display:flex;align-items:center;justify-content:space-around;padding:16px 14px 6px}
+#vsel .vpf-stats div{text-align:center;flex:1}#vsel .vpf-stats b{display:block;font-size:26px;font-weight:900}#vsel .vpf-stats small{font-size:15px;color:#444}
+#vsel .vpf-stats i{width:1px;height:44px;background:#e3cf8f}
+#vsel .vpf-bio{margin:8px 20px 14px;font-size:15.5px;line-height:1.4;color:#222}
+#vsel .vpf-btns{display:flex;gap:12px;padding:0 20px 14px}
+#vsel .vpf-btns button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:30px;padding:14px 8px;font-size:15px;font-weight:900;white-space:nowrap}
+#vsel .vpf-pub{border:0;background:linear-gradient(135deg,#ffd24a,#e5a100);color:#161616;box-shadow:0 4px 12px rgba(229,161,0,.35)}
+#vsel .vpf-sh{border:2px solid #d9a21a;background:rgba(255,255,255,.6);color:#161616}
+#vsel .vpf-tabs{display:flex;border-bottom:1px solid #eee1b4;margin:0 0 0;background:rgba(255,255,255,.5)}
+#vsel .vpf-tabs button{flex:1;border:0;background:none;padding:13px 6px;font-size:17px;font-weight:800;color:#8b8b8b;display:flex;align-items:center;justify-content:center;gap:8px;border-bottom:4px solid transparent}
+#vsel .vpf-tabs button.on{color:#161616;border-bottom-color:#e5a100}
+#vsel .vpf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px 8px}
+#vsel .vpf-ph,#vsel .vpf-add{position:relative;aspect-ratio:1/1.05;border:0;border-radius:10px;overflow:hidden;padding:0;background:#f4ead0}
+#vsel .vpf-ph img{width:100%;height:100%;object-fit:cover;display:block}
+#vsel .vpf-ph .t{position:absolute;left:0;right:0;bottom:0;padding:18px 6px 5px;text-align:left;color:#fff;font-size:13px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.65));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vsel .vpf-ph .e{position:absolute;right:6px;bottom:5px;display:flex;align-items:center;gap:3px;color:#fff;font-size:12px;font-weight:800}
+#vsel .vpf-add{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed #d9c27a;background:#fffdf3;color:#b8860b;font-size:34px;font-weight:300;line-height:1}#vsel .vpf-add small{font-size:12px;font-weight:800;margin-top:4px;text-align:center}
+#vsel .vpf-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:46px 30px;color:#777;text-align:center}#vsel .vpf-empty b{color:#161616;font-size:17px}
+#vsel .vpf-load{padding:90px 24px;text-align:center;color:#555;font-weight:700}
+#vsel .vpf-btn2{margin:10px 4px 0;border:2px solid #d9a21a;background:#fff;border-radius:20px;padding:8px 16px;font-weight:800}
+#vsel .vpf-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:rgba(255,251,238,.96);backdrop-filter:blur(8px);border-top:1px solid #efdfa4;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+#vsel .vpf-nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:#2a2a2a;padding:4px 0}#vsel .vpf-nav small{font-size:12.5px;font-weight:600}
+#vsel .vpf-nav button.on{color:#161616}#vsel .vpf-nav button.on svg,#vsel .vpf-nav button.on small{color:#161616}
+#vsel .vpf-nav button.on::before{content:"";position:absolute}
+#vsel .vpf-nav button.on{background:linear-gradient(135deg,#ffd24a,#e5a100);border-radius:30px;margin:-2px 2px;box-shadow:0 4px 12px rgba(229,161,0,.4)}
+#vsel .vpf-sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#vsel .vpf-sheet .box{background:#fff;color:#161616;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
+#vsel .vpf-sheet h3{margin:0 0 4px;font-size:19px}
+#vsel .vpf-sheet button{border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:800;background:#fff3c4;color:#161616}
+#vsel .vpf-sheet button.c{background:#f1f1f1}#vsel .vpf-sheet button.ok{background:linear-gradient(135deg,#ffd24a,#e5a100)}#vsel .vpf-sheet button.d{background:#fee2e2;color:#b91c1c}
+#vsel .vpf-sheet label{font-size:13px;font-weight:800;color:#444}
+#vsel .vpf-sheet input,#vsel .vpf-sheet textarea{width:100%;box-sizing:border-box;border:1.5px solid #e3e3e3;border-radius:12px;padding:12px;font-size:15px;background:#fff;color:#161616;font-family:inherit}
+#vsel .vpf-sheet .vpl-img{width:100%;max-height:60vh;object-fit:contain;border-radius:12px;background:#111}
+#vsel .vpe-av{display:flex;flex-direction:column;align-items:center;gap:6px}#vsel .vpe-av small{color:#777}
+#vsel .vpe-m{color:#c0392b;font-weight:700;font-size:13.5px;min-height:16px}
+
 .vpay .vbig{font-size:54px;text-align:center;margin-top:10px}
 .vpay select,.vpay input[type=text],.vpay input[type=tel]{width:100%;border:1.5px solid #e3e3e3;border-radius:12px;padding:12px 13px;font-size:15px;background:#fff;color:#161616;outline:0;box-sizing:border-box}
 .vpay .pmont{display:flex;justify-content:space-between;align-items:center;background:#161616;color:#fff;border-radius:16px;padding:14px 16px}.vpay .pmont b{color:#ffd24a;font-size:20px}
@@ -2690,10 +2743,10 @@ document.documentElement.classList.remove('boot');
       '<div class="vtabs"><button type="button" data-vtab="v" class="on"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" style="vertical-align:-3px;margin-right:5px"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M16.5 10.2 22 7v10l-5.5-3.2z"/></svg>Vidéos</button></div>'+
       '<div class="vgrid">'+grid+'</div>';
   }
-  const VAPI=DB_URL+'/functions/v1/vendeur-api';
+  const VAPI=DB_URL+'/functions/v1/vendeur-api',VPRO=DB_URL+'/functions/v1/vendeur-profil';
   const VTK={get:()=>getL('oda_vt'),set:t=>{try{t?localStorage.setItem('oda_vt',t):localStorage.removeItem('oda_vt')}catch(e){}}};
-  async function vapi(b){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
-    try{const r=await fetch(VAPI,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',apikey:DB_KEY,Authorization:'Bearer '+DB_KEY},body:JSON.stringify(b)});clearTimeout(to);
+  async function vapi(b,u){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+    try{const r=await fetch(u||VAPI,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',apikey:DB_KEY,Authorization:'Bearer '+DB_KEY},body:JSON.stringify(b)});clearTimeout(to);
       const j=await r.json().catch(()=>({}));if(!r.ok)return{error:j.error||'Erreur, réessaie.',code:j.code};return j}
     catch(e){clearTimeout(to);return{error:navigator.onLine===false?'Pas de réseau. Réessaie quand tu auras du réseau.':'Connexion trop lente. Réessaie.'}}}
   const VAHTML=`<div class="in">
@@ -2780,10 +2833,75 @@ document.documentElement.classList.remove('boot');
       '<div class="vbig">⏳</div><h2 style="text-align:center">Paiement en cours de vérification</h2>'+
       '<p style="text-align:center">Nous avons bien reçu ta preuve de paiement. ODA SHOP la vérifie, puis ouvre ton compte vendeur. Reviens ici dans un moment.</p>'+
       '<button class="go" type="button" id="vp-refresh">Actualiser</button><div class="vmsg" id="vp-msg"></div></div>';$('vsel').scrollTop=0}
-  function ecranActif(v){
-    $('vsel').innerHTML=entete('Compte vendeur')+'<div class="vsf vpay"><div class="vhd"><span>Compte : <b>'+esc(v.nom||'')+'</b></span><button type="button" id="vs-out">Déconnexion</button></div>'+
-      '<div class="vbig">✅</div><h2 style="text-align:center">Compte vendeur activé</h2>'+
-      '<p style="text-align:center">Ton paiement est validé. Bienvenue chez ODA SHOP, '+esc(v.nom||'')+' !</p></div>';$('vsel').scrollTop=0}
+  let VPJ=null,VPT='photos',VPAV;
+  const nbk=n=>{n=Number(n)||0;return n>=1e6?(n/1e6).toFixed(1).replace('.0','')+'M':n>=1e3?(n/1e3).toFixed(1).replace('.0','')+'k':String(n)};
+  const VPDEC='<div class="vpf-dec" aria-hidden="true">'+
+    '<svg class="b1" viewBox="0 0 40 46"><path d="M8 14h24l3 28H5z" fill="#f6d57a" opacity=".75"/><path d="M14 14v-3a6 6 0 0 1 12 0v3" fill="none" stroke="#e0a82a" stroke-width="2.4"/></svg>'+
+    '<svg class="b2" viewBox="0 0 40 46"><path d="M8 14h24l3 28H5z" fill="#f6d57a" opacity=".7"/><path d="M14 14v-3a6 6 0 0 1 12 0v3" fill="none" stroke="#e0a82a" stroke-width="2.4"/></svg>'+
+    '<svg class="b3" viewBox="0 0 40 46"><path d="M8 14h24l3 28H5z" fill="#f6d57a" opacity=".6"/><path d="M14 14v-3a6 6 0 0 1 12 0v3" fill="none" stroke="#e0a82a" stroke-width="2.4"/></svg>'+
+    ['s1','s2','s3','s4','s5','s6'].map(c=>'<svg class="'+c+'" viewBox="0 0 24 24"><path d="M12 1c.7 6.3 4.7 10.3 11 11-6.3.7-10.3 4.7-11 11-.7-6.3-4.7-10.3-11-11C7.3 11.3 11.3 7.3 12 1z" fill="#e8b73a"/></svg>').join('')+'</div>';
+  const VPBADGE='<svg class="vpf-ok" viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="11" fill="#f5b800"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const VPIC={
+    cam:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 4l-1.5 2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2.5L15 4zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>',
+    msg:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm4 6.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>',
+    play:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 6 4.5z"/></svg>',
+    up:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6h14v-6"/></svg>',
+    pin:'<svg viewBox="0 0 24 24" width="16" height="16" fill="#d9a21a"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg>',
+    eye:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-6.500 10-6.500S22 12 22 12s-3.6 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    home:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 2.8 2.5 11h2.7v9.2h5v-6h3.6v6h5V11h2.7z"/></svg>',
+    cart:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M2 3h3l.6 2H21l-2.3 8.2a1.6 1.6 0 0 1-1.500 1.200H8.200L8.500 16H18v2H7.200L4.100 5H2z"/><circle cx="9" cy="20.500" r="1.700"/><circle cx="17" cy="20.500" r="1.700"/></svg>',
+    vid:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path fill-rule="evenodd" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm3.200 5.200v7.600a.6.6 0 0 0 .9.5l6-3.800a.6.6 0 0 0 0-1l-6-3.800a.6.6 0 0 0-.9.5z"/></svg>',
+    user:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><circle cx="12" cy="7.500" r="4.300"/><path d="M3.500 21c0-4.600 3.800-7 8.500-7s8.500 2.400 8.500 7z"/></svg>',
+    chat:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 3C6.500 3 2 6.600 2 11.200c0 2.500 1.300 4.700 3.400 6.200L4.500 21l4-2c1.100.3 2.300.5 3.500.5 5.500 0 10-3.600 10-8.200S17.500 3 12 3zm-4 9.100a1.200 1.200 0 1 1 0-2.400 1.200 1.200 0 0 1 0 2.400zm4 0a1.200 1.200 0 1 1 0-2.400 1.200 1.200 0 0 1 0 2.400zm4 0a1.200 1.200 0 1 1 0-2.400 1.200 1.200 0 0 1 0 2.400z"/></svg>'};
+  async function ecranActif(v){
+    $('vsel').innerHTML='<div class="vpf"><div class="vpf-load">Chargement…</div></div>';
+    const j=await vapi({a:'profil',t:VTK.get()},VPRO);
+    if(j.code==='auth'){VTK.set('');authVendeur();return}
+    if(j.code==='inactif'&&j.vendeur){ecranVendeur(j.vendeur);return}
+    if(j.error||!j.profil){$('vsel').innerHTML='<div class="vpf"><div class="vpf-load">'+esc(j.error||'Erreur')+'<br><button type="button" class="vpf-btn2" id="vp-refresh">Réessayer</button> <button type="button" class="vpf-btn2" data-vsback>Fermer</button></div></div>';return}
+    VPJ=j;rendreProfilV()}
+  function rendreProfilV(){
+    const j=VPJ,p=j.profil,ph=j.photos||[];
+    const photos=(VPT==='photos')?
+      '<div class="vpf-grid"><button type="button" class="vpf-add" data-vpadd>+<small>Ajouter une photo</small></button>'+ph.map(x=>'<button type="button" class="vpf-ph" data-vpph="'+esc(x.id)+'"><img src="'+esc(x.img)+'" alt="" loading="lazy">'+(x.titre?'<span class="t">'+esc(x.titre)+'</span>':'')+'<span class="e">'+VPIC.eye+' '+nbk(x.vues)+'</span></button>').join('')+'</div><input type="file" id="vp-addfile" accept="image/*" hidden>'
+      :'<div class="vpf-empty">'+VPIC.msg+'<b>Aucun message</b><span>Les messages de tes clients apparaîtront ici.</span></div>';
+    $('vsel').innerHTML='<div class="vpf">'+VPDEC+
+      '<div class="vpf-top"><span></span><button type="button" class="vpf-menu" data-vpmenu aria-label="Menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#161616" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>'+
+      '<div class="vpf-head"><div class="vpf-av">'+(p.avatar?'<img src="'+esc(p.avatar)+'" alt="">':'<span>'+esc((p.nom||'?')[0].toUpperCase())+'</span>')+'</div>'+
+      '<div class="vpf-id"><h1>'+esc(p.nom)+VPBADGE+'</h1><span class="vpf-pill">Marchand vérifié</span><div class="vpf-h">@'+esc(p.handle)+'</div><div class="vpf-loc">'+VPIC.pin+' '+esc(p.ville||'')+' Niger</div></div></div>'+
+      '<div class="vpf-stats"><div><b>'+nbk(p.suivis)+'</b><small>Suivis</small></div><i></i><div><b>'+nbk(p.followers)+'</b><small>Followers</small></div><i></i><div><b>'+nbk(p.jaime)+'</b><small>J’aime</small></div></div>'+
+      '<p class="vpf-bio">'+(p.bio?esc(p.bio):'<span style="opacity:.6">Touche le menu ≡ puis « Modifier le profil » pour décrire ta boutique.</span>')+'</p>'+
+      '<div class="vpf-btns"><button type="button" class="vpf-pub" data-vppub>'+VPIC.play+' Publier une vidéo</button><button type="button" class="vpf-sh" data-vpshare>'+VPIC.up+' Partager</button></div>'+
+      '<div class="vpf-tabs"><button type="button" data-vptab="photos" class="'+(VPT==='photos'?'on':'')+'">'+VPIC.cam+'Photos</button><button type="button" data-vptab="msg" class="'+(VPT==='msg'?'on':'')+'">'+VPIC.msg+'Message</button></div>'+
+      '<div class="vpf-body">'+photos+'</div>'+
+      '<nav class="vpf-nav"><button type="button" data-vpnav="accueil">'+VPIC.home+'<small>Accueil</small></button><button type="button" data-vpnav="panier">'+VPIC.cart+'<small>Panier</small></button><button type="button" data-vpnav="video">'+VPIC.vid+'<small>Vidéo</small></button><button type="button" data-vptab="msg">'+VPIC.chat+'<small>Message</small></button><button type="button" class="on" data-vpnav="profil">'+VPIC.user+'<small>Profil</small></button></nav></div>'}
+  function feuilleV(html){const f=document.createElement('div');f.className='vpf-sheet';f.innerHTML='<div class="box">'+html+'</div>';f.addEventListener('click',e=>{if(e.target===f)f.remove()});$('vsel').appendChild(f);return f}
+  function menuProfilV(){const f=feuilleV('<button type="button" data-vpedit>Modifier le profil</button><button type="button" id="vs-out">Déconnexion</button><button type="button" class="c" data-vpclose>Fermer</button>')}
+  function editerProfilV(){const p=VPJ.profil;VPAV=undefined;
+    feuilleV('<h3>Modifier le profil</h3><div class="vpe-av"><label class="vpf-av" id="vpe-pick"><span id="vpe-in">'+(p.avatar?'<img src="'+esc(p.avatar)+'" alt="">':esc((p.nom||'?')[0].toUpperCase()))+'</span><input type="file" id="vpe-file" accept="image/*" hidden></label><small>Touche pour changer la photo</small></div>'+
+      '<label>Nom de la boutique</label><input id="vpe-nom" maxlength="60" value="'+esc(p.nom||'')+'">'+
+      '<label>Identifiant</label><input id="vpe-h" maxlength="24" autocapitalize="off" value="'+esc(p.handle||'')+'">'+
+      '<label>Ville</label><input id="vpe-v" maxlength="40" value="'+esc(p.ville||'')+'">'+
+      '<label>Description</label><textarea id="vpe-bio" maxlength="220" rows="3">'+esc(p.bio||'')+'</textarea>'+
+      '<div class="vpe-m" id="vpe-m"></div><button type="button" class="ok" data-vpsave>Enregistrer</button><button type="button" class="c" data-vpclose>Annuler</button>')}
+  async function sauverProfilV(){const m=$('vpe-m'),b=$('vsel').querySelector('[data-vpsave]');m.textContent='';b.disabled=true;
+    const d={a:'profil_maj',t:VTK.get(),nom:$('vpe-nom').value,handle:$('vpe-h').value,ville:$('vpe-v').value,bio:$('vpe-bio').value};if(VPAV!==undefined)d.avatar=VPAV;
+    const j=await vapi(d,VPRO);b.disabled=false;
+    if(j.code==='auth'){VTK.set('');authVendeur();return}
+    if(j.error||!j.profil){m.textContent=j.error||'Erreur';return}
+    VPJ=j;rendreProfilV()}
+  function voirPhotoV(id){const x=(VPJ.photos||[]).find(y=>String(y.id)===String(id));if(!x)return;
+    feuilleV('<img class="vpl-img" src="'+esc(x.img)+'" alt="">'+(x.titre?'<h3>'+esc(x.titre)+'</h3>':'')+'<button type="button" class="d" data-vpdel="'+esc(x.id)+'">Supprimer cette photo</button><button type="button" class="c" data-vpclose>Fermer</button>')}
+  async function partagerV(){const p=VPJ.profil,u=location.origin+location.pathname.replace(/[^/]*$/,''),t='Découvre la boutique de '+p.nom+' (@'+p.handle+') sur ODA SHOP';
+    try{if(navigator.share){await navigator.share({title:'ODA SHOP',text:t,url:u});return}}catch(e){return}
+    try{await navigator.clipboard.writeText(t+' : '+u);toast('Lien copié')}catch(e){}}
+  async function ajouterPhotoV(file){
+    let img;try{img=await reduire(file,800,150000)}catch(e){toast('Photo illisible');return}
+    const titre=(prompt('Titre de la photo (facultatif)','')||'').slice(0,40);
+    const j=await vapi({a:'photo_add',t:VTK.get(),titre,img},VPRO);
+    if(j.code==='auth'){VTK.set('');authVendeur();return}
+    if(j.error||!j.profil){toast(j.error||'Erreur');return}
+    VPJ=j;rendreProfilV()}
   let PAYRECU='';
   async function ecranPaiement(v){
     $('vsel').innerHTML=entete('Activer mon compte')+'<div class="vsf"><p>Chargement…</p></div>';
@@ -2809,11 +2927,11 @@ document.documentElement.classList.remove('boot');
       :'<p>Les informations de paiement ne sont pas encore disponibles. Contacte ODA SHOP sur WhatsApp.</p><button class="go" type="button" id="vp-refresh">Actualiser</button><div class="vmsg" id="vp-msg"></div>')+
       '</div>';
     $('vsel').scrollTop=0}
-  function reduire(file){return new Promise((ok,ko)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{
-    try{let w=im.naturalWidth,h=im.naturalHeight;const m=1100,k=Math.min(1,m/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
-      const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);
-      let q=.72,d=cv.toDataURL('image/jpeg',q);while(d.length>800000&&q>.3){q-=.1;d=cv.toDataURL('image/jpeg',q)}
-      URL.revokeObjectURL(u);d.length>880000?ko(new Error('big')):ok(d)}catch(e){ko(e)}};im.onerror=()=>{URL.revokeObjectURL(u);ko(new Error('img'))};im.src=u})}
+  function reduire(file,max,lim){max=max||1100;lim=lim||800000;return new Promise((ok,ko)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{
+    try{let w=im.naturalWidth,hh=im.naturalHeight;const k=Math.min(1,max/Math.max(w,hh));w=Math.round(w*k);hh=Math.round(hh*k);
+      const cv=document.createElement('canvas');cv.width=w;cv.height=hh;cv.getContext('2d').drawImage(im,0,0,w,hh);
+      let q=.72,d=cv.toDataURL('image/jpeg',q);while(d.length>lim&&q>.3){q-=.1;d=cv.toDataURL('image/jpeg',q)}
+      URL.revokeObjectURL(u);d.length>lim*1.1?ko(new Error('big')):ok(d)}catch(e){ko(e)}};im.onerror=()=>{URL.revokeObjectURL(u);ko(new Error('img'))};im.src=u})}
   async function envoyerPaiement(){
     const g=i=>$(i),m=g('vp-msg'),say=t=>{m.textContent=t};
     const tl=g('vp-tel').value.replace(/\D/g,'');
@@ -2913,11 +3031,28 @@ document.documentElement.classList.remove('boot');
   function wa(v){
     envoyerCommande('Bonjour ODA SHOP, '+(v?'je suis intéressé par votre vidéo : '+v.n+(v.code?' (Réf : '+v.code+')':''):'j’ai une question')+'\n\nNom : '+(getL('oda_nom')||'-')+'\nTéléphone : '+(getL('oda_tel')||'-')+'\nVille : '+(getL('oda_ville')||'-'));
   }
-  $('vsel').addEventListener('input',okForm);$('vsel').addEventListener('change',async e=>{if(e.target.id!=='vp-file'||!e.target.files[0])return;const m=$('vp-msg');
-    try{PAYRECU=await reduire(e.target.files[0]);const im=$('vp-img');im.src=PAYRECU;im.hidden=false;$('vp-pht').hidden=true;$('vp-ph').classList.add('has');if(m)m.textContent=''}
+  $('vsel').addEventListener('input',okForm);$('vsel').addEventListener('change',async e=>{const t=e.target;
+    if(t.id==='vp-addfile'&&t.files[0]){const f=t.files[0];t.value='';ajouterPhotoV(f);return}
+    if(t.id==='vpe-file'&&t.files[0]){try{VPAV=await reduire(t.files[0],360,70000);$('vpe-in').innerHTML='<img src="'+VPAV+'" alt="">'}catch(x){$('vpe-m').textContent='Photo illisible.'}return}
+    if(e.target.id!=='vp-file'||!e.target.files[0])return;const m=$('vp-msg');
+    try{PAYRECU=await reduire(e.target.files[0],1100,800000);const im=$('vp-img');im.src=PAYRECU;im.hidden=false;$('vp-pht').hidden=true;$('vp-ph').classList.add('has');if(m)m.textContent=''}
     catch(x){PAYRECU='';if(m)m.textContent='Photo illisible. Essaie une autre photo.'}});
   $('vsel').addEventListener('change',okForm);
   $('vsel').addEventListener('click',e=>{if(e.target.closest('[data-vsback]')){$('vsel').hidden=true;return}if(e.target.closest('#vs-out')){VTK.set('');authVendeur();return}const cp=e.target.closest('[data-copy]');if(cp){copier(cp.dataset.copy,cp);return}
+    const q=s=>e.target.closest(s);let z;
+    if(q('[data-vpmenu]')){menuProfilV();return}
+    if(q('[data-vpclose]')){q('.vpf-sheet').remove();return}
+    if(q('[data-vpedit]')){q('.vpf-sheet').remove();editerProfilV();return}
+    if(q('[data-vpsave]')){sauverProfilV();return}
+    if(q('#vpe-pick')){$('vpe-file').click();return}
+    if(q('[data-vpadd]')){$('vp-addfile').click();return}
+    if(z=q('[data-vpph]')){voirPhotoV(z.dataset.vpph);return}
+    if(z=q('[data-vpdel]')){const id=z.dataset.vpdel;q('.vpf-sheet').remove();if(!confirm('Supprimer cette photo ?'))return;
+      vapi({a:'photo_del',t:VTK.get(),id},VPRO).then(j=>{if(j.profil){VPJ=j;rendreProfilV()}else toast(j.error||'Erreur')});return}
+    if(z=q('[data-vptab]')){VPT=z.dataset.vptab;rendreProfilV();return}
+    if(q('[data-vpshare]')){partagerV();return}
+    if(q('[data-vppub]')){$('vsel').hidden=true;if(window.ouvrirPub)ouvrirPub();return}
+    if(z=q('[data-vpnav]')){if(z.dataset.vpnav==='profil'){$('vsel').scrollTop=0;return}$('vsel').hidden=true;const a=document.querySelector('.nav a[data-v="'+z.dataset.vpnav+'"]');if(a)a.click();return}
     if(e.target.closest('#vp-send')){envoyerPaiement();return}
     if(e.target.closest('#vp-refresh')){ouvrirVendeur();return}if(e.target.closest('#vs-go')&&!$('vs-go').disabled)envoyerDemande()});
   function majPV(){let d=null;try{d=JSON.parse(localStorage.getItem('oda_vdemande')||'null')}catch(e){}
