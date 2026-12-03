@@ -2826,11 +2826,12 @@ document.documentElement.classList.remove('boot');
   const nbv=n=>{n=Number(n)||0;return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+' M':n>=1e4?Math.round(n/1e3)+' k':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+' k':String(n)};
   const devId=()=>{let d=getL('oda_did');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2));try{localStorage.setItem('oda_did',d)}catch(x){}}return d};
   const keyOf=v=>v.sc||(v.au?'u:'+v.au:'');
+  const myAv=()=>getL('oda_photo')||(ME&&ME.id&&AV[ME.id])||'';
   const avatar=n=>'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f5b800"/><text x="50" y="68" font-size="54" font-family="Arial" font-weight="700" text-anchor="middle" fill="#161616">'+String((n||'?').trim().charAt(0)||'?').toUpperCase().replace(/[<>&]/g,'?')+'</text></svg>');
-  const prof=c=>{if(String(c).startsWith('u:')){const n=c.slice(2);const o=LV.find(v=>keyOf(v)===c&&v.ai),mien=ME&&ME.id&&LV.find(v=>keyOf(v)===c&&v.cid===ME.id)&&getL('oda_photo');return{n:n,h:slug(n),img:mien||(o&&o.ai)||avatar(n),bio:'',vendeur:0,cert:!!LV.find(v=>keyOf(v)===c&&v.cz)}}const v=selr(c);return v?{n:v.n,h:slug(v.n),img:v.img||odaImg(),bio:v.d||'',vendeur:1}:{n:'ODA SHOP',h:'@oda_shop',img:odaImg(),bio:'Achète, vends et commande à Agadez : produits neufs et d’occasion, alimentation, gaz, pharmacie, immobilier et plus encore. 🟡',vendeur:0,cert:1}};
-  let LIKES={},BIO={},FOL=new Set(),ME={id:'',followers:0,following:0,videos:0},STAT={};
+  const prof=c=>{if(String(c).startsWith('u:')){const n=c.slice(2);const o=LV.find(v=>keyOf(v)===c&&v.ai),mien=ME&&ME.id&&LV.find(v=>keyOf(v)===c&&v.cid===ME.id)&&myAv();const xc=(LV.find(v=>keyOf(v)===c&&v.cid)||{}).cid;return{n:n,h:slug(n),img:mien||(o&&o.ai)||(xc&&AV[xc])||avatar(n),bio:'',vendeur:0,cert:!!LV.find(v=>keyOf(v)===c&&v.cz)}}const v=selr(c);return v?{n:v.n,h:slug(v.n),img:v.img||odaImg(),bio:v.d||'',vendeur:1}:{n:'ODA SHOP',h:'@oda_shop',img:odaImg(),bio:'Achète, vends et commande à Agadez : produits neufs et d’occasion, alimentation, gaz, pharmacie, immobilier et plus encore. 🟡',vendeur:0,cert:1}};
+  let LIKES={},BIO={},AV={},FOL=new Set(),ME={id:'',followers:0,following:0,videos:0},STAT={};
   let RANK=null;const maj=()=>{LV=VIDEOS.filter(v=>!v.sc||selActif(v.sc));if(RANK)LV.sort((a,b)=>(RANK[a.i]===undefined?-1:RANK[a.i])-(RANK[b.i]===undefined?-1:RANK[b.i]))};
-  function ordreNeuf(){const seen=[...VUS],base=VIDEOS.filter(v=>!v.sc||selActif(v.sc)),nw=base.filter(v=>!VUS.has(v.i)),old=base.filter(v=>VUS.has(v.i)).sort((a,b)=>seen.indexOf(a.i)-seen.indexOf(b.i));RANK={};nw.concat(old).forEach((v,k)=>{RANK[v.i]=k})}
+  function ordreNeuf(){const seen=[...VUS],base=VIDEOS.filter(v=>!v.sc||selActif(v.sc)),nw=base.filter(v=>!VUS.has(v.i)).map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]),old=base.filter(v=>VUS.has(v.i)).sort((a,b)=>seen.indexOf(a.i)-seen.indexOf(b.i));RANK={};nw.concat(old).forEach((v,k)=>{RANK[v.i]=k})}
   const BADGE='<svg class="cert" viewBox="0 0 24 24" width="15" height="15" aria-label="Compte certifié"><path fill="#20a4f3" d="M12 1.8l2.4 1.8 3-.2 1 2.8 2.6 1.6-.9 2.9 1 2.9-2.5 1.7-.9 2.9-3 .1L12 20.2l-2.5-1.8-3-.1-.9-2.9-2.500-1.700 1-2.900-.9-2.900 2.600-1.600 1-2.800 3 .2z"/><path d="M8 12.200l2.800 2.800 5.200-5.600" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const lien=v=>v.sub?allItems().find(x=>x.code&&x.code===v.sub):null;
   document.addEventListener('loadedmetadata',e=>{const v=e.target;if(v&&v.tagName==='VIDEO'&&v.closest&&v.closest('.vs,.ved')&&v.videoWidth&&v.videoHeight){const r=v.videoWidth/v.videoHeight,z=v.closest('.vs,.ved'),q=z&&z.clientHeight?z.clientWidth/z.clientHeight:.5625;v.classList.toggle('fit',Math.abs(r-q)>0.07)}},true);
@@ -2869,7 +2870,7 @@ document.documentElement.classList.remove('boot');
       const sl=en.target,vd=sl.querySelector('video');
       if(en.isIntersecting&&en.intersectionRatio>=.6){if(!ECO()){charger(sl);charger(sl.nextElementSibling,1)}vd.muted=muted;if(sl._left){sl._left=0;try{vd.currentTime=0}catch(e){}}sl.classList.remove('paused');actif=+sl.dataset.i;
         if(!$('v-video').hidden&&$('vacc').hidden&&$('vsel').hidden){if(ECO()&&!vd.getAttribute('src')){sl.classList.add('paused')}else jouer(vd)}
-        liberer();clearTimeout(sl._vt);sl._vt=setTimeout(()=>{if(+sl.dataset.i===actif&&!$('v-video').hidden&&!vd.paused)compterVue(LV[actif])},1200)}
+        liberer();clearTimeout(sl._vt);sl._vt=setTimeout(()=>{if(+sl.dataset.i===actif&&!$('v-video').hidden)compterVue(LV[actif])},1200)}
       else{vd.pause();clearTimeout(sl._vt);sl._left=1;const bb=sl.querySelector('.vprog i');if(bb)bb.style.width='0'}}),{root:$('vf'),threshold:[0,.6,1]});
     $('vf').querySelectorAll('.vs').forEach(x=>io.observe(x));
   }
@@ -3181,7 +3182,7 @@ document.documentElement.classList.remove('boot');
       if($('v-video').hidden){show('video');setTimeout(go,300)}else go()};
     try{const r=await fetch(DB_URL+'/functions/v1/client-follows',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id,kind:kind})});const j=await r.json();
       if(!r.ok||j.error){L.innerHTML='<div class="cv">Erreur, réessaie.</div>';return}
-      L.innerHTML=j.list.length?j.list.map(c=>'<div class="ci" data-un="'+esc(c.name)+'" style="cursor:pointer;display:flex;align-items:center;gap:10px"><img src="'+esc(avatar(c.name))+'" alt="" style="width:38px;height:38px;border-radius:50%"><span><b style="font-size:14px;color:#161616">'+esc(c.name)+'</b></span></div>').join(''):'<div class="cv">'+(kind==='followers'?'Aucun follower pour le moment.':'Aucun compte suivi pour le moment.')+'</div>'}
+      L.innerHTML=j.list.length?j.list.map(c=>'<div class="ci" data-un="'+esc(c.name)+'" style="cursor:pointer;display:flex;align-items:center;gap:10px"><img src="'+esc(c.avatar?cdn(c.avatar):avatar(c.name))+'" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover"><span><b style="font-size:14px;color:#161616">'+esc(c.name)+'</b></span></div>').join(''):'<div class="cv">'+(kind==='followers'?'Aucun follower pour le moment.':'Aucun compte suivi pour le moment.')+'</div>'}
     catch(e){L.innerHTML='<div class="cv">Pas de connexion.</div>'}}
   async function telecharger(v){
     if(!v||!v.vid)return;toast('Téléchargement…',1800);
@@ -3314,7 +3315,7 @@ document.documentElement.classList.remove('boot');
     if(VIDOK){try{const b=await (await fetch(d)).blob();const id=await envoyerCF(b,'image/jpeg');j={url:DB_URL+'/functions/v1/tg-video?f='+id}}catch(e){j=null}}
     if(!j)j=await capi({a:'photo',t:tk(),img:d});if(j.error||!j.url)return;
     try{const r=await fetch(DB_URL+'/functions/v1/client-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'set_avatar',t:tk(),url:j.url})});const k=await r.json();if(r.ok&&k.ok){try{localStorage.setItem('oda_avup',d.length+'')}catch(e){}LV.forEach(v=>{if(v.cid&&v.cid===ME.id)v.ai=j.url});rendre(true)}}catch(e){}};
-  async function bioDe(id){if(!id)return;try{const r=await fetch(DB_URL+'/functions/v1/client-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'get',id:id})});const j=await r.json();if(r.ok&&typeof j.bio==='string'&&(BIO[id]!==j.bio||LIKES[id]!==j.likes)){BIO[id]=j.bio;LIKES[id]=Number(j.likes)||0;if(!$('vacc').hidden)compte();if(!$('v-profil').hidden)profilVue()}}catch(e){}}
+  async function bioDe(id){if(!id)return;try{const r=await fetch(DB_URL+'/functions/v1/client-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'get',id:id})});const j=await r.json();if(r.ok&&typeof j.bio==='string'&&(BIO[id]!==j.bio||LIKES[id]!==j.likes||AV[id]!==cdn(j.avatar||''))){BIO[id]=j.bio;AV[id]=cdn(j.avatar||'');LIKES[id]=Number(j.likes)||0;if(!$('vacc').hidden)compte();if(!$('v-profil').hidden)profilVue()}}catch(e){}}
   async function statsDe(id){bioDe(id);const j=await capi({a:'stats',id:id,t:tk()});if(!j.error){STAT[id]=j;if(j.suivi)FOL.add(id);if(!$('vacc').hidden)compte();majBadges()}}
   let pmode='login',VMODE=false,PIMG='',PPH=false;
   const ptk=()=>VMODE?(VTK.get()?'v':''):tk();
@@ -3607,7 +3608,7 @@ document.documentElement.classList.remove('boot');
 
   let ptab='v',MYV=null;
   function profilVue(){
-    const nom=(tk()&&getL('oda_cn'))||getL('oda_nom')||'Mon profil',ville=getL('oda_ville')||'Agadez',f=getL('oda_photo'),mine=LV.filter(v=>likes.includes(v.i));
+    const nom=(tk()&&getL('oda_cn'))||getL('oda_nom')||'Mon profil',ville=getL('oda_ville')||'Agadez',f=myAv(),mine=LV.filter(v=>likes.includes(v.i));
     let d=null;try{d=JSON.parse(localStorage.getItem('oda_vdemande')||'null')}catch(e){}
     const own=(MYV||[]).slice().sort((a,b)=>((LV.find(x=>x.i==='db'+b.id)||{}).ep||0)-((LV.find(x=>x.i==='db'+a.id)||{}).ep||0));
     const G=ptab==='l'?mine:own;
@@ -3623,7 +3624,7 @@ document.documentElement.classList.remove('boot');
   }
   function switcherComptes(cur){cur=cur==='vendeur'?'vendeur':'simple';
     let o=$('swb');if(o)o.remove();o=document.createElement('div');o.id='swb';
-    const nom=(tk()&&getL('oda_cn'))||getL('oda_nom')||'Mon compte',f=getL('oda_photo'),vt=getL('oda_vt'),vn=getL('oda_vn');
+    const nom=(tk()&&getL('oda_cn'))||getL('oda_nom')||'Mon compte',f=myAv(),vt=getL('oda_vt'),vn=getL('oda_vn');
     const av=(img,n)=>img?'<img src="'+esc(img)+'" alt="">':esc((n||'?')[0].toUpperCase());
     o.innerHTML='<div class="swx"><div class="swg"></div><h3>Changer de compte</h3>'+
       '<button type="button" class="swi" data-sw="simple"><span class="swa">'+av(f,nom)+'</span><span class="swt"><b>'+esc(nom)+'</b><small>Compte simple'+(tk()?' · '+esc(slug(nom)):'')+'</small></span>'+(cur==='simple'?'<span class="swc">✓</span>':'')+'</button>'+
@@ -3652,7 +3653,7 @@ document.documentElement.classList.remove('boot');
   const SVGB={plus:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',heart:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.500-4.700-9.500-9.300C1.200 8.500 3 5 6.500 5c2 0 3.700 1.100 5.500 3.200C13.800 6.100 15.500 5 17.500 5 21 5 22.800 8.500 21.500 11.700 19.500 16.300 12 21 12 21z"/></svg>',bell:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.500a6 6 0 0 0-6 6c0 5.500-2.500 6.500-2.500 8h17c0-1.500-2.500-2.500-2.500-8a6 6 0 0 0-6-6zM9.500 19a2.500 2.500 0 0 0 5 0z"/></svg>'};
   function ouvrirInbox(){
     let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';o.className='inbhub';
-    const f=getL('oda_photo'),nw=INB.filter(c=>new Date(c.created_at).getTime()>inbSeen()).length;
+    const f=myAv(),nw=INB.filter(c=>new Date(c.created_at).getTime()>inbSeen()).length;
     const dernier=INB[0]&&(!NOT.lik[0]||new Date(INB[0].created_at)>new Date(NOT.lik[0].at))?esc(INB[0].author)+' a commenté : '+esc(INB[0].body):NOT.lik[0]?esc(NOT.lik[0].name)+' a aimé votre vidéo':'Aucun like ni commentaire';
     o.innerHTML='<div class="ihl"></div><h1>Boîte de réception</h1><div class="ihc">'+
       '<button type="button" data-ih="abo"><span class="ia g"><svg viewBox="0 0 24 24" fill="#111"><circle cx="12" cy="8" r="4.500"/><path d="M3.500 21a8.500 8.500 0 0 1 17 0z"/></svg><i class="bd o">'+SVGB.plus+'</i></span><span class="it"><b>Tes nouveaux abonnés</b>'+(NOT.abo[0]?'<small>'+esc(NOT.abo[0].name)+' a commencé à vous suivre</small>':'')+'</span></button>'+
@@ -3666,7 +3667,7 @@ document.documentElement.classList.remove('boot');
       if(k==='lik'){ouvrirInboxListe();return}
       if(k==='sys'){ouvrirSysMsg();return}}}
   function ouvrirAbos(){let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';
-    o.innerHTML='<div class="ibh"><button type="button" data-back aria-label="Retour">‹</button><b>Tes nouveaux abonnés</b><span></span></div><div class="ibl">'+(NOT.abo.length?NOT.abo.map(a=>'<div class="ibi" data-un="'+esc(a.name)+'" style="cursor:pointer"><img class="iba" src="'+esc(avatar(a.name))+'" alt="" style="object-fit:cover"><div class="ibt"><b>'+esc(a.name)+'</b><span>a commencé à vous suivre</span><small>'+agoN(a.at)+'</small></div></div>').join(''):'<div class="ibe">Aucun nouvel abonné pour le moment.<br><small>Quand quelqu’un s’abonne à toi, il apparaît ici.</small></div>')+'</div>';
+    o.innerHTML='<div class="ibh"><button type="button" data-back aria-label="Retour">‹</button><b>Tes nouveaux abonnés</b><span></span></div><div class="ibl">'+(NOT.abo.length?NOT.abo.map(a=>'<div class="ibi" data-un="'+esc(a.name)+'" style="cursor:pointer"><img class="iba" src="'+esc(a.avatar?cdn(a.avatar):avatar(a.name))+'" alt="" style="object-fit:cover"><div class="ibt"><b>'+esc(a.name)+'</b><span>a commencé à vous suivre</span><small>'+agoN(a.at)+'</small></div></div>').join(''):'<div class="ibe">Aucun nouvel abonné pour le moment.<br><small>Quand quelqu’un s’abonne à toi, il apparaît ici.</small></div>')+'</div>';
     document.body.appendChild(o);o.onclick=e=>{if(e.target.closest('[data-back]')){ouvrirInbox();return}
       const r=e.target.closest('[data-un]');if(!r)return;const n=r.dataset.un;o.remove();document.body.classList.remove('msgopen');
       const go=()=>{cur='u:'+n;tab='v';compte();$('vacc').hidden=false;$('vacc').scrollTop=0;vids().forEach(v=>v.pause());const x=LV.find(v=>keyOf(v)===cur&&v.cid);if(x&&x.cid!==ME.id)statsDe(x.cid)};
@@ -3683,7 +3684,7 @@ document.documentElement.classList.remove('boot');
       if(Notification.permission==='denied')return '<div class="ibn">'+IC.bell(18)+' Notifications bloquées : autorise-les dans les réglages du navigateur.</div>';
       if(Notification.permission!=='granted')return '<div class="ibn"><span>Active les notifications pour être prévenu des commentaires, j’aime et nouveaux followers.</span><button type="button" data-notif>Activer</button></div>';return ''};
     o.innerHTML='<div class="ibh"><button type="button" data-back aria-label="Retour">‹</button><b>Boîte de réception</b><span></span></div><div class="ibl"><div id="ibn">'+ban()+'</div>'+
-      (MG.length?MG.map(it=>{if(it.t==='l'){const l=it.l;return '<div class="ibi"><img class="iba" src="'+esc(avatar(l.name))+'" alt="" style="object-fit:cover"><div class="ibt"><b>'+esc(l.name)+'</b><span>a aimé votre vidéo'+(l.titre?' « '+esc(l.titre.slice(0,40))+' »':'')+'</span><small>'+agoN(l.at)+'</small></div></div>'}const c=it.c,n=it.n;const v=LV.find(x=>x.i===c.vi),nw=new Date(c.created_at).getTime()>vu;
+      (MG.length?MG.map(it=>{if(it.t==='l'){const l=it.l;return '<div class="ibi"><img class="iba" src="'+esc(l.avatar?cdn(l.avatar):avatar(l.name))+'" alt="" style="object-fit:cover"><div class="ibt"><b>'+esc(l.name)+'</b><span>a aimé votre vidéo'+(l.titre?' « '+esc(l.titre.slice(0,40))+' »':'')+'</span><small>'+agoN(l.at)+'</small></div></div>'}const c=it.c,n=it.n;const v=LV.find(x=>x.i===c.vi),nw=new Date(c.created_at).getTime()>vu;
         return '<div class="ibi'+(nw?' nw':'')+'" data-n="'+n+'"><div class="iba">'+esc((c.author||'?')[0].toUpperCase())+'</div><div class="ibt" data-go="'+n+'"><b>'+esc(c.author)+'</b><span>a commenté : '+esc(c.body)+'</span><small>'+ago(c.created_at)+' · <u data-rep="'+n+'">Répondre</u></small></div><div class="ibv" data-go="'+n+'">'+thumb(v)+'</div><form class="ibr" hidden data-f="'+n+'"><input maxlength="300" placeholder="Répondre à '+esc(c.author)+'…" autocomplete="off"><button type="submit">Envoyer</button></form></div>'}).join(''):'<div class="ibe">Aucun message pour le moment.<br><small>Les likes et commentaires sur tes vidéos apparaissent ici.</small></div>')+'</div>';
     document.body.appendChild(o);
     setL('oda_inbseen',String(Date.now()));const b=$('inbx');if(b){const i=b.querySelector('i');if(i)i.hidden=true}const nb0=$('nbmsg');if(nb0)nb0.hidden=true;
