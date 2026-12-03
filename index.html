@@ -1592,6 +1592,7 @@ html[data-theme=dark] #swb .bx{background:#1a1a1a;color:#fff}
 #pfeed .vgrid button{min-width:0;width:100%;aspect-ratio:3/4;overflow:hidden}
 #pfeed .vgrid button video,#pfeed .vgrid button img{width:100%!important;height:100%!important;object-fit:cover!important}
 #pfeed .vgrid button span:not(.ppin):not(.pdel){left:6px!important;right:6px!important;padding-right:calc(44*var(--k))!important;text-align:left!important;overflow:hidden;-webkit-line-clamp:1!important;text-overflow:ellipsis}
+#pfeed .ned,#pfeed .nrow .ned{display:none!important}
 </style>
 </head>
 <body class="lock">
@@ -2891,13 +2892,15 @@ document.documentElement.classList.remove('boot');
   const retrouver=(box,sel)=>{if(!box)return;box.scrollTop=PFSC;const t=box.querySelector('['+sel+'="'+actif+'"]');if(t){const r=t.getBoundingClientRect(),q=box.getBoundingClientRect();if(r.top<q.top+60||r.bottom>q.bottom-20)t.scrollIntoView({block:'center'})}};
   function appliquerPF(){const f=$('vf');if(!f)return;[...f.children].forEach(sl=>{sl.style.display=(!PFILT||PFILT.has(+sl.dataset.i))?'':'none'});document.body.classList.toggle('pfmode',!!PFILT)}
   window.ouvrirFeedProfil=(liste,debut,retour)=>{
-    PFSC=retour==='profil'?($('pfeed')?$('pfeed').scrollTop:0):$('vacc').scrollTop;PFILT=new Set(liste);PFBACK=retour;PFONCE=true;$('vacc').hidden=true;
+    PFSC=retour==='profil'?($('pfeed')?$('pfeed').scrollTop:0):retour==='vendeur'?$('vsel').scrollTop:$('vacc').scrollTop;if(retour==='vendeur')$('vsel').hidden=true;PFILT=new Set(liste);PFBACK=retour;PFONCE=true;$('vacc').hidden=true;
     if($('v-video').hidden)show('video');else{PFONCE=false}
-    document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',retour==='profil'?a.dataset.v==='profil':a.dataset.v==='video'));
+    document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',(retour==='profil'||retour==='vendeur')?a.dataset.v==='profil':a.dataset.v==='video'));
     appliquerPF();vids().forEach(v=>v.pause());
     setTimeout(()=>{const sl=$('vf').children[debut];if(sl){$('vf').scrollTop=sl.offsetTop;actif=debut;const v=sl.querySelector('video');if(v){charger(sl);jouer(v)}}},80)};
+  window.feedVendeur=(ids,id)=>{const ix=LV.findIndex(v=>v.i==='db'+id);if(ix<0)return false;ouvrirFeedProfil(ids.map(i=>LV.findIndex(v=>v.i==='db'+i)).filter(n=>n>=0),ix,'vendeur');return true};
   window.finFeedProfil=()=>{const r=PFBACK;vids().forEach(v=>v.pause());
-    if(r==='profil'){show('profil');setTimeout(()=>retrouver($('pfeed'),'data-pgo'),60);setTimeout(()=>retrouver($('pfeed'),'data-pgo'),350);return}
+    if(r==='profil'){show('profil');[60,350,900,1800].forEach(t=>setTimeout(()=>retrouver($('pfeed'),'data-pgo'),t));return}
+    if(r==='vendeur'){PFILT=null;appliquerPF();show('profil');[60,350,900,1800].forEach(t=>setTimeout(()=>{const b=$('vsel');if(b&&!b.hidden)b.scrollTop=PFSC},t));return}
     PFILT=null;appliquerPF();$('vacc').hidden=false;retrouver($('vacc'),'data-vgo');setTimeout(()=>retrouver($('vacc'),'data-vgo'),200)};
   function aller(v){$('vacc').hidden=true;const k=LV.indexOf(v),sl=$('vf').children[k];if(sl){$('vf').scrollTo({top:sl.offsetTop})}}
   function compte(){
@@ -3228,7 +3231,7 @@ document.documentElement.classList.remove('boot');
     if(q('[data-vpadd]')){const sh=q('.vpf-sheet');if(sh)sh.remove();$('vp-addfile').click();return}
     if(q('[data-vpswitch]')){if(window.switcherComptes)switcherComptes('vendeur');return}
     if(q('[data-vpmsg]')){toast('Les messages vendeur arrivent bientôt',2200);return}
-    if(z=q('[data-vpvid]')){voirVideoV(z.dataset.vpvid);return}
+    if(z=q('[data-vpvid]')){if(window.feedVendeur&&feedVendeur([...document.querySelectorAll('#vsel [data-vpvid]')].map(b=>b.dataset.vpvid),z.dataset.vpvid))return;voirVideoV(z.dataset.vpvid);return}
     if(z=q('[data-vpvdel]')){const id=z.dataset.vpvdel;q('.vpf-sheet').remove();if(!confirm('Supprimer cette vidéo ?'))return;vapi({a:'video_del',t:VTK.get(),id},VPRO).then(j=>{if(j.profil){VPJ=j;rendreProfilV()}else toast(j.error||'Erreur')});return}
     if(z=q('[data-vpph]')){voirPhotoV(z.dataset.vpph);return}
     if(z=q('[data-vpdel]')){const id=z.dataset.vpdel;q('.vpf-sheet').remove();if(!confirm('Supprimer cette photo ?'))return;
@@ -3533,13 +3536,13 @@ document.documentElement.classList.remove('boot');
   /* Envoi direct vers Cloudflare (le fichier ne passe plus par Supabase), puis petite requête pour publier */
   function envoyerCF(f,type,onp){return new Promise((ok,ko)=>{const x=new XMLHttpRequest();x.open('POST',VID_BASE+'/up');x.setRequestHeader('Content-Type',type);if(VMODE)x.setRequestHeader('x-vt',VTK.get());else x.setRequestHeader('x-token',tk());x.setRequestHeader('x-kind',type==='image/jpeg'?'photo':'video');
     if(onp)x.upload.onprogress=e=>{if(e.lengthComputable)onp(Math.round(e.loaded/e.total*100))};
-    x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}if(x.status===200&&j.ok&&j.id)ok(j.id);else{if(j.code==='auth')sTk('');ko(new Error(j.error||'Envoi impossible, réessaie.'))}};
+    x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}if(x.status===200&&j.ok&&j.id)ok(j.id);else{if(j.code==='auth'){if(VMODE)VTK.set('');else sTk('')}ko(new Error(j.error||'Envoi impossible, réessaie.'))}};
     x.onerror=()=>ko(new Error('Connexion coupée'));x.send(f)})}
   async function envoyerVideoCF(f,titre,desc,prix,photo){
     const id=await envoyerCF(f,/webm/i.test(f.type||'')?'video/webm':'video/mp4',p=>{const b=$('pb-bi');if(b)b.style.width=p+'%';const m=$('pb-msg');if(m)m.textContent=p<100?'Envoi… '+p+'%':'Traitement…'});
     const pid=(photo&&/f=([\w-]{20,250})$/.exec(photo)||[])[1]||'';
     const j=VMODE?await capi({a:'video_publish',t:VTK.get(),titre,desc,vid:id},'vendeur-profil'):await capi({a:'publish',t:ptk(),titre,desc,prix,vid:id,photo:pid},'video-publish');
-    if(j.error){if(j.code==='auth')sTk('');throw new Error(j.error)}return j}
+    if(j.error){if(j.code==='auth'){if(VMODE)VTK.set('');else sTk('')}throw new Error(j.error)}if(VMODE&&j.profil){VPJ=j;VPT='videos'}return j}
   async function envoyerVideo(f,titre,desc,prix,photo){if(VMODE)return envoyerVideoCF(f,titre,desc,prix,photo);if(VIDOK){try{return await envoyerVideoCF(f,titre,desc,prix,photo)}catch(e){if(!/Connexion coupée/.test(e.message))throw e}}return envoyerVideoLegacy(f,titre,desc,prix,photo)}
   async function envoyerVideoLegacy(f,titre,desc,prix,photo){for(let i=1;;i++){try{return await envoyerVideo1(f,titre,desc,prix,photo)}catch(e){if(!/Connexion coupée/.test(e.message))throw e;if(i>=3)throw new Error('Connexion coupée pendant l’envoi. Vérifie ton réseau (Wi-Fi si possible) et réessaie.');const m=$('pb-msg');if(m)m.textContent='Connexion instable, nouvel essai '+(i+1)+'/3…';await new Promise(r=>setTimeout(r,1500*i))}}}
   function envoyerVideo1(f,titre,desc,prix,photo){return new Promise((ok,ko)=>{const x=new XMLHttpRequest();x.open('POST',CAPI);x.setRequestHeader('Content-Type',/webm/i.test(f.type||'')?'video/webm':'video/mp4');if(VMODE)x.setRequestHeader('x-vt',VTK.get());else x.setRequestHeader('x-token',tk());x.setRequestHeader('x-titre',encodeURIComponent(titre));x.setRequestHeader('x-desc',encodeURIComponent(desc));x.setRequestHeader('x-prix',String(prix||0));x.setRequestHeader('x-photo',photo||'');
@@ -3596,7 +3599,7 @@ document.documentElement.classList.remove('boot');
         catch(e){throw new Error('Impossible d’alléger cette vidéo sur ce téléphone. Choisis une vidéo plus courte ou plus légère (40 Mo maximum).')}}
       if(fic.size>20*1024*1024)throw new Error('Vidéo trop lourde (20 Mo maximum). Choisis une vidéo plus courte.');
       info('Envoi de la vidéo…');const b0=$('pb-bi');if(b0)b0.style.width='0';
-      const r=await envoyerVideo(fic,titre,desc,0,'');libPU();PF=null;PT='';PD='';PX='';PP='';pst='done';formPub();MYV=null;chargerMyV();chargerMoi();if(window.chargerBase)chargerBase();
+      const r=await envoyerVideo(fic,titre,desc,0,'');libPU();PF=null;PT='';PD='';PX='';PP='';pst='done';formPub();if(!VMODE){MYV=null;chargerMyV();chargerMoi()}if(window.chargerBase)chargerBase();
       if(r.publie===false)alert('Ta vidéo est en attente de validation par ODA SHOP.')}
     catch(er){pst='edit';formPub(er.message)}
   });
