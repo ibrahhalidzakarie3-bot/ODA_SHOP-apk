@@ -2856,6 +2856,7 @@ document.documentElement.classList.remove('boot');
   function charger(sl,pre){const vd=sl&&sl.querySelector('video');if(vd&&!vd.getAttribute('src')&&vd.dataset.src){vd.preload=pre?'metadata':'auto';vd.src=vd.dataset.src}}
   const VUS=(()=>{try{return new Set(JSON.parse(localStorage.getItem('oda_vseen')||'[]'))}catch(e){return new Set()}})();
   async function compterVue(v){
+    if(v&&!VUS.has(v.i)&&!String(v.i).startsWith('db')){VUS.add(v.i);try{localStorage.setItem('oda_vseen',JSON.stringify([...VUS].slice(-500)))}catch(e){}return}
     if(!v||!String(v.i).startsWith('db')||VUS.has(v.i))return;VUS.add(v.i);
     try{localStorage.setItem('oda_vseen',JSON.stringify([...VUS].slice(-500)))}catch(e){}
     try{const r=await fetch(DB_URL+'/rest/v1/rpc/compter_vue',{method:'POST',headers:{apikey:DB_KEY,Authorization:'Bearer '+DB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:String(v.i).slice(2),p_device:devId()})});
@@ -2868,7 +2869,7 @@ document.documentElement.classList.remove('boot');
       const sl=en.target,vd=sl.querySelector('video');
       if(en.isIntersecting&&en.intersectionRatio>=.6){if(!ECO()){charger(sl);charger(sl.nextElementSibling,1)}vd.muted=muted;if(sl._left){sl._left=0;try{vd.currentTime=0}catch(e){}}sl.classList.remove('paused');actif=+sl.dataset.i;
         if(!$('v-video').hidden&&$('vacc').hidden&&$('vsel').hidden){if(ECO()&&!vd.getAttribute('src')){sl.classList.add('paused')}else jouer(vd)}
-        liberer();clearTimeout(sl._vt);sl._vt=setTimeout(()=>{if(+sl.dataset.i===actif&&!$('v-video').hidden&&!vd.paused)compterVue(LV[actif])},2000)}
+        liberer();clearTimeout(sl._vt);sl._vt=setTimeout(()=>{if(+sl.dataset.i===actif&&!$('v-video').hidden&&!vd.paused)compterVue(LV[actif])},1200)}
       else{vd.pause();clearTimeout(sl._vt);sl._left=1;const bb=sl.querySelector('.vprog i');if(bb)bb.style.width='0'}}),{root:$('vf'),threshold:[0,.6,1]});
     $('vf').querySelectorAll('.vs').forEach(x=>io.observe(x));
   }
@@ -3633,7 +3634,9 @@ document.documentElement.classList.remove('boot');
   window.switcherComptes=switcherComptes;
   window.majProfil=()=>{maj();$('pset').hidden=true;profilVue();chargerMyV();chargerMoi().then(()=>majInbox())};
   // ===== Boîte de réception : commentaires reçus sur mes vidéos =====
-  let INB=[];
+  let INB=[],NOT={abo:[],lik:[],sys:[]};
+  const agoN=d=>{const m=Math.max(0,Math.round((Date.now()-new Date(d).getTime())/60000));return m<1?'à l’instant':m<60?m+' min':m<1440?Math.floor(m/60)+' h':Math.floor(m/1440)+' j'};
+  async function chargerNotifs(){if(!tk())return;const j=await capi({a:'n',t:tk()},'client-notifs');if(j&&!j.error){NOT={abo:j.abo||[],lik:j.lik||[],sys:j.sys||[]}}}
   const inbSeen=()=>Number(getL('oda_inbseen')||0);
   function inbBtn(){let b=$('inbx');if(!b){b=document.createElement('button');b.id='inbx';b.type='button';b.setAttribute('aria-label','Messages reçus');
     b.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5c-4.7 0-8.5 3.3-8.5 7.5 0 2.1 1 4 2.6 5.3L5.5 20.5l4-2c.8.2 1.6.3 2.5.3 4.7 0 8.5-3.3 8.5-7.5S16.700 3.500 12 3.500z"/></svg><i hidden></i>';
@@ -3650,31 +3653,38 @@ document.documentElement.classList.remove('boot');
   function ouvrirInbox(){
     let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';o.className='inbhub';
     const f=getL('oda_photo'),nw=INB.filter(c=>new Date(c.created_at).getTime()>inbSeen()).length;
-    const dernier=INB[0]?esc(INB[0].author)+' a commenté : '+esc(INB[0].body):'a aimé votre vidéo';
+    const dernier=INB[0]&&(!NOT.lik[0]||new Date(INB[0].created_at)>new Date(NOT.lik[0].at))?esc(INB[0].author)+' a commenté : '+esc(INB[0].body):NOT.lik[0]?esc(NOT.lik[0].name)+' a aimé votre vidéo':'Aucun like ni commentaire';
     o.innerHTML='<div class="ihl"></div><h1>Boîte de réception</h1><div class="ihc">'+
-      '<button type="button" data-ih="abo"><span class="ia g"><svg viewBox="0 0 24 24" fill="#111"><circle cx="12" cy="8" r="4.500"/><path d="M3.500 21a8.500 8.500 0 0 1 17 0z"/></svg><i class="bd o">'+SVGB.plus+'</i></span><span class="it"><b>Tes nouveaux abonnés</b></span></button>'+
+      '<button type="button" data-ih="abo"><span class="ia g"><svg viewBox="0 0 24 24" fill="#111"><circle cx="12" cy="8" r="4.500"/><path d="M3.500 21a8.500 8.500 0 0 1 17 0z"/></svg><i class="bd o">'+SVGB.plus+'</i></span><span class="it"><b>Tes nouveaux abonnés</b>'+(NOT.abo[0]?'<small>'+esc(NOT.abo[0].name)+' a commencé à vous suivre</small>':'')+'</span></button>'+
       '<button type="button" data-ih="lik"><span class="ia">'+(f?'<img src="'+esc(f)+'" alt="">':'<span class="g2">'+DEFP+'</span>')+'<i class="bd r">'+SVGB.heart+'</i></span><span class="it"><b>Likes et commentaires</b><small>'+dernier+'</small></span>'+(nw?'<em>'+(nw>99?'99+':nw)+'</em>':'')+'</button>'+
-      '<button type="button" data-ih="sys"><span class="ia k"><img src="logo-oda.png" alt=""><i class="bd o">'+SVGB.bell+'</i></span><span class="it"><b>Notifications du système</b><small>Nouveau message système</small></span></button></div>';
+      '<button type="button" data-ih="sys"><span class="ia k"><img src="logo-oda.png" alt=""><i class="bd o">'+SVGB.bell+'</i></span><span class="it"><b>Notifications du système</b><small>'+(NOT.sys[0]?esc(NOT.sys[0].corps.slice(0,60)):'Aucun message')+'</small></span></button></div>';
     document.body.appendChild(o);document.body.classList.add('msgopen');
+    if(!o.dataset.l){o.dataset.l=1;chargerNotifs().then(()=>{if($('inbp')===o&&o.classList.contains('inbhub'))ouvrirInbox()})}
     document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.hasAttribute('data-msg')));
     o.onclick=e=>{const b=e.target.closest('[data-ih]');if(!b)return;const k=b.dataset.ih;
-      if(k==='abo'){if(window.listeFolG)listeFolG();return}
+      if(k==='abo'){ouvrirAbos();return}
       if(k==='lik'){ouvrirInboxListe();return}
       if(k==='sys'){ouvrirSysMsg();return}}}
+  function ouvrirAbos(){let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';
+    o.innerHTML='<div class="ibh"><button type="button" data-back aria-label="Retour">‹</button><b>Tes nouveaux abonnés</b><span></span></div><div class="ibl">'+(NOT.abo.length?NOT.abo.map(a=>'<div class="ibi" data-un="'+esc(a.name)+'" style="cursor:pointer"><img class="iba" src="'+esc(avatar(a.name))+'" alt="" style="object-fit:cover"><div class="ibt"><b>'+esc(a.name)+'</b><span>a commencé à vous suivre</span><small>'+agoN(a.at)+'</small></div></div>').join(''):'<div class="ibe">Aucun nouvel abonné pour le moment.<br><small>Quand quelqu’un s’abonne à toi, il apparaît ici.</small></div>')+'</div>';
+    document.body.appendChild(o);o.onclick=e=>{if(e.target.closest('[data-back]')){ouvrirInbox();return}
+      const r=e.target.closest('[data-un]');if(!r)return;const n=r.dataset.un;o.remove();document.body.classList.remove('msgopen');
+      const go=()=>{cur='u:'+n;tab='v';compte();$('vacc').hidden=false;$('vacc').scrollTop=0;vids().forEach(v=>v.pause());const x=LV.find(v=>keyOf(v)===cur&&v.cid);if(x&&x.cid!==ME.id)statsDe(x.cid)};
+      if($('v-video').hidden){show('video');setTimeout(go,300)}else go()}}
   function ouvrirSysMsg(){let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';
-    o.innerHTML='<div class="ibh"><button type="button" data-back aria-label="Retour">‹</button><b>Notifications du système</b><span></span></div><div class="ibl"><div class="ibi"><div class="iba" style="background:#fff;border:1px solid #eee;padding:6px"><img src="logo-oda.png" alt="" style="width:100%;height:100%;object-fit:contain"></div><div class="ibt"><b>ODA SHOP</b><span>Bienvenue sur ODA SHOP ! Publie tes vidéos, fais connaître ta boutique et discute avec tes clients.</span></div></div></div>';
+    o.innerHTML='<div class="ibh"><button type="button" data-back aria-label="Retour">‹</button><b>Notifications du système</b><span></span></div><div class="ibl">'+(NOT.sys.length?NOT.sys.map(m=>'<div class="ibi"><div class="iba" style="background:#fff;border:1px solid #eee;padding:6px"><img src="logo-oda.png" alt="" style="width:100%;height:100%;object-fit:contain"></div><div class="ibt"><b>'+esc(m.titre||'ODA SHOP')+'</b><span>'+esc(m.corps)+'</span><small>'+agoN(m.created_at)+'</small></div></div>').join(''):'<div class="ibe">Aucun message pour le moment.</div>')+'</div>';
     document.body.appendChild(o);o.onclick=e=>{if(e.target.closest('[data-back]')){ouvrirInbox()}}}
   function ouvrirInboxListe(){
     let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';
     const thumb=v=>v?(v.img?'<img src="'+esc(v.img)+'" alt="">':'<video muted playsinline preload="metadata" src="'+esc(v.vid)+'#t=0.3"></video>'):'';
     const ago=d=>{const m=Math.max(0,Math.round((Date.now()-new Date(d).getTime())/60000));return m<1?'à l’instant':m<60?m+' min':m<1440?Math.floor(m/60)+' h':Math.floor(m/1440)+' j'};
-    const vu=inbSeen();
+    const vu=inbSeen();const MG=[...INB.map((c,n)=>({t:'c',c,n,d:c.created_at})),...NOT.lik.map(l=>({t:'l',l,d:l.at}))].sort((a,b)=>new Date(b.d)-new Date(a.d));
     const ban=()=>{if(typeof pushOK!=='function')return '';if(!pushOK())return '<div class="ibn">'+IC.bell(18)+' Pour être prévenu sur ton téléphone, ouvre ODA SHOP depuis le site installé sur ton écran d’accueil.</div>';
       if(Notification.permission==='denied')return '<div class="ibn">'+IC.bell(18)+' Notifications bloquées : autorise-les dans les réglages du navigateur.</div>';
       if(Notification.permission!=='granted')return '<div class="ibn"><span>Active les notifications pour être prévenu des commentaires, j’aime et nouveaux followers.</span><button type="button" data-notif>Activer</button></div>';return ''};
     o.innerHTML='<div class="ibh"><button type="button" data-back aria-label="Retour">‹</button><b>Boîte de réception</b><span></span></div><div class="ibl"><div id="ibn">'+ban()+'</div>'+
-      (INB.length?INB.map((c,n)=>{const v=LV.find(x=>x.i===c.vi),nw=new Date(c.created_at).getTime()>vu;
-        return '<div class="ibi'+(nw?' nw':'')+'" data-n="'+n+'"><div class="iba">'+esc((c.author||'?')[0].toUpperCase())+'</div><div class="ibt" data-go="'+n+'"><b>'+esc(c.author)+'</b><span>a commenté : '+esc(c.body)+'</span><small>'+ago(c.created_at)+' · <u data-rep="'+n+'">Répondre</u></small></div><div class="ibv" data-go="'+n+'">'+thumb(v)+'</div><form class="ibr" hidden data-f="'+n+'"><input maxlength="300" placeholder="Répondre à '+esc(c.author)+'…" autocomplete="off"><button type="submit">Envoyer</button></form></div>'}).join(''):'<div class="ibe">Aucun message pour le moment.<br><small>Les commentaires laissés sur tes vidéos apparaissent ici.</small></div>')+'</div>';
+      (MG.length?MG.map(it=>{if(it.t==='l'){const l=it.l;return '<div class="ibi"><img class="iba" src="'+esc(avatar(l.name))+'" alt="" style="object-fit:cover"><div class="ibt"><b>'+esc(l.name)+'</b><span>a aimé votre vidéo'+(l.titre?' « '+esc(l.titre.slice(0,40))+' »':'')+'</span><small>'+agoN(l.at)+'</small></div></div>'}const c=it.c,n=it.n;const v=LV.find(x=>x.i===c.vi),nw=new Date(c.created_at).getTime()>vu;
+        return '<div class="ibi'+(nw?' nw':'')+'" data-n="'+n+'"><div class="iba">'+esc((c.author||'?')[0].toUpperCase())+'</div><div class="ibt" data-go="'+n+'"><b>'+esc(c.author)+'</b><span>a commenté : '+esc(c.body)+'</span><small>'+ago(c.created_at)+' · <u data-rep="'+n+'">Répondre</u></small></div><div class="ibv" data-go="'+n+'">'+thumb(v)+'</div><form class="ibr" hidden data-f="'+n+'"><input maxlength="300" placeholder="Répondre à '+esc(c.author)+'…" autocomplete="off"><button type="submit">Envoyer</button></form></div>'}).join(''):'<div class="ibe">Aucun message pour le moment.<br><small>Les likes et commentaires sur tes vidéos apparaissent ici.</small></div>')+'</div>';
     document.body.appendChild(o);
     setL('oda_inbseen',String(Date.now()));const b=$('inbx');if(b){const i=b.querySelector('i');if(i)i.hidden=true}const nb0=$('nbmsg');if(nb0)nb0.hidden=true;
     const aVideo=v=>{o.remove();document.body.classList.remove('msgopen');if(!v)return;show('video');setTimeout(()=>{const k=LV.indexOf(v),sl=$('vf').children[k];if(sl){$('vf').scrollTo({top:sl.offsetTop});actif=k}ouvrirCom(v)},350)};
