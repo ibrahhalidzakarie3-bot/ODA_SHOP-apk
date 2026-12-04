@@ -2646,7 +2646,7 @@ document.addEventListener('click',e=>{
   e.preventDefault();show(n.dataset.v);try{history.replaceState(null,'','#'+n.dataset.v)}catch(x){}
 });
 show(VUES.includes(location.hash.slice(1))?location.hash.slice(1):'video');
-const allerNotif=g=>{show('profil');setTimeout(()=>{if(g==='inbox'&&window.inboxGo)inboxGo()},900)};
+const allerNotif=g=>{if(VUES.includes(g)){show(g);return}show('profil');setTimeout(()=>{if(g==='inbox'&&window.inboxGo)inboxGo()},900)};
 if(location.hash==='#inbox')allerNotif('inbox');
 try{navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.go)allerNotif(e.data.go)})}catch(e){}
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -2701,10 +2701,10 @@ async function lierPush(){
     const j=sub.toJSON();
     await fetch(DB_URL+'/functions/v1/push-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'sub',t:t,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth})})}catch(e){}}
 function proposerNotif(){
-  try{if(!getL('oda_ct')||!pushOK()||Notification.permission!=='default'||document.getElementById('pnag'))return;
+  try{if(!pushOK()||Notification.permission!=='default'||document.getElementById('pnag'))return;
     const d=Number(getL('oda_pnag')||0);if(Date.now()-d<3*86400000)return;
     const b=document.createElement('div');b.id='pnag';
-    b.innerHTML='<span>Active les notifications pour être prévenu des commentaires, j’aime et nouveaux followers.</span><button type="button" data-ok>Activer</button><button type="button" data-no aria-label="Plus tard">✕</button>';
+    b.innerHTML='<span>Active les notifications pour ne rater aucun nouveau produit ni nouvelle vidéo.</span><button type="button" data-ok>Activer</button><button type="button" data-no aria-label="Plus tard">✕</button>';
     b.onclick=async e=>{if(e.target.closest('[data-ok]')){b.remove();try{await activerNotif()}catch(x){}}else if(e.target.closest('[data-no]')){try{localStorage.setItem('oda_pnag',String(Date.now()))}catch(x){}b.remove()}};
     setTimeout(()=>document.body.appendChild(b),2500)}catch(e){}}
 async function majNotifBtn(){
@@ -2731,6 +2731,9 @@ async function activerNotif(){
   majNotifBtn();
 }
 if($('notif')){$('notif').onclick=activerNotif;majNotifBtn()}
+setTimeout(()=>{try{proposerNotif()}catch(e){}},7000);
+// appareil déjà autorisé : s'assurer qu'il est bien enregistré pour recevoir les nouveautés
+setTimeout(async()=>{try{if(!pushOK()||Notification.permission!=='granted'||getL('oda_push')==='1')return;const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});const j=sub.toJSON();await fetch(DB_URL+'/rest/v1/push_subs',{method:'POST',headers:{apikey:DB_KEY,Authorization:'Bearer '+DB_KEY,'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ville:localStorage.getItem('oda_ville')||null})});localStorage.setItem('oda_push','1')}catch(e){}},9000);
 if($('garde')){const r=()=>$('gardesw').classList.toggle('on',GARDE());r();$('garde').onclick=()=>{try{localStorage.setItem('oda_garde',GARDE()?'0':'1')}catch(e){}if(!GARDE()){try{navigator.serviceWorker.ready.then(x=>x.active&&x.active.postMessage({clearVideos:1}))}catch(e){}}r()}}
 if($('eco')){const r=()=>$('ecosw').classList.toggle('on',ECO());r();$('eco').onclick=()=>{try{localStorage.setItem('oda_eco',ECO()?'0':'1')}catch(e){}r();if(window.ecoChange)ecoChange()}}
 
