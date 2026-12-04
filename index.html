@@ -1593,6 +1593,92 @@ html[data-theme=dark] #swb .bx{background:#1a1a1a;color:#fff}
 #pfeed .vgrid button video,#pfeed .vgrid button img{width:100%!important;height:100%!important;object-fit:cover!important}
 #pfeed .vgrid button span:not(.ppin):not(.pdel){left:6px!important;right:6px!important;padding-right:calc(44*var(--k))!important;text-align:left!important;overflow:hidden;-webkit-line-clamp:1!important;text-overflow:ellipsis}
 #pfeed .ned,#pfeed .nrow .ned{display:none!important}
+#inbp .ihc button{overflow:hidden;border-radius:calc(26*var(--k))!important;padding:calc(10*var(--k)) calc(16*var(--k))!important}
+#inbp .ia.g>img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+#inbp .it{overflow:hidden}#inbp .it b,#inbp .it small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#inbp .ibi{border:1px solid #ececec;border-radius:20px;margin:8px 12px;border-bottom:1px solid #ececec}
+#inbp .iba{border-radius:50%;object-fit:cover}
+
+/* profil d'un autre compte = meme mise en page que le profil simple */
+#vacc .vpp .vgrid .ppin,#vacc .vpp .vgrid .pdel{position:absolute!important;top:6px!important;bottom:auto!important;left:auto!important;width:30px!important;height:30px!important;padding:0!important;border-radius:50%!important;background:rgba(0,0,0,.6)!important;display:flex!important;align-items:center;justify-content:center;font-size:14px!important;z-index:3;text-shadow:none;white-space:normal}
+#vacc .vpp .vgrid .pdel{right:6px!important}#vacc .vpp .vgrid .ppin{right:42px!important}#vacc .vpp .vgrid .ppin.on{background:#f5b800!important}
+#vacc .vpp .vah{padding-top:10px}
+#vacc .vpp .pav2{width:98px;height:98px;border-radius:50%;overflow:hidden;background:#d4d4d4;border:3px solid var(--y);padding:2px;display:flex;align-items:center;justify-content:center}
+#vacc .vpp .pav2 svg{width:56px;height:56px}
+#vacc .vpp .vtabs{top:0;margin:0 -14px}
+#vacc .vpp .vgrid{margin:0 -14px}
+#vacc .vpp .vgn{grid-column:1/-1;text-align:center;color:#888;font-weight:700;font-size:13.5px;padding:34px 24px;line-height:1.5}
+#vacc .vpp .vgrid button{position:relative}.pdel{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;font-size:15px;z-index:2}
+#vacc .vpp>.vah,#vacc .vpp>.vtabs{flex:none}
+#vacc .vpp .vah{padding:calc(12px + env(safe-area-inset-top)) 20px 4px;gap:2px}
+#vacc .vpp .pav2,#vacc .vpp .vah>img{width:68px!important;height:68px!important}
+#vacc .vpp .pav2 svg{width:38px;height:38px}
+#vacc .vpp .vah h2{font-size:17px;margin:2px 0 0}
+#vacc .vpp .vah small{font-size:12.5px}
+#vacc .vpp .vst{margin:2px 0;gap:22px}#vacc .vpp .vst b{font-size:16px}#vacc .vpp .vst small{font-size:11.5px}
+#vacc .vpp .vah .bio{margin:2px auto 0;font-size:12.5px}
+#vacc .vpp .vbt{margin-top:2px}#vacc .vpp .vbt button{padding:6px 14px;font-size:12.5px}
+#vacc .vpp .vtabs{position:static;margin:4px -14px 0}
+#vacc .vpp .vtabs button{padding:8px 0;font-size:13.5px}
+#vacc .vpp .pgs{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -14px;padding-bottom:110px}
+#vacc .vpp .pgs::-webkit-scrollbar{display:none}
+#vacc .vpp .pgs .vgrid{margin:0}
+#vacc .vpp .vah{padding:calc(6*var(--k)) 16px 4px!important;gap:0!important}
+#vacc .vpp .vah>img,#vacc .vpp .pav2{width:calc(148*var(--k))!important;height:calc(148*var(--k))!important;border:0!important;padding:0!important;border-radius:50%;object-fit:cover;margin-top:calc(4*var(--k))}
+#vacc .vpp .pav2 svg{width:calc(74*var(--k))!important;height:calc(74*var(--k))!important}
+#vacc .vpp .nrow{display:flex;align-items:center;justify-content:center;gap:calc(14*var(--k));margin:calc(12*var(--k)) 0 calc(2*var(--k))}
+#vacc .vpp .nsw{display:flex;align-items:center;gap:calc(4*var(--k));border:0;background:none;padding:0;color:#161616;position:relative}
+#vacc .vpp .nsw h2{margin:0!important;font-size:calc(19*var(--k))!important;font-weight:800;line-height:1.15;text-transform:none;letter-spacing:0}
+#vacc .vpp .nsw svg{width:calc(17*var(--k));height:calc(17*var(--k));flex:none;margin-top:calc(2*var(--k))}
+#vacc .vpp .nsw .rd{position:absolute;top:calc(-4*var(--k));right:calc(-12*var(--k));width:calc(11*var(--k));height:calc(11*var(--k));border-radius:50%;background:#fe2c55}
+#vacc .vpp .ned{border:0;background:#f1f1f1;border-radius:calc(16*var(--k));width:calc(48*var(--k));height:calc(28*var(--k));display:flex;align-items:center;justify-content:center;color:#161616;padding:0}
+#vacc .vpp .ned svg{width:calc(16*var(--k));height:calc(16*var(--k))}
+#vacc .vpp .vah small{font-size:calc(12.5*var(--k))!important;color:#8a8a8a!important;font-weight:500!important;line-height:1.5}
+#vacc .vpp .vah small.ct{color:#777!important}
+#vacc .vpp .vah small,#vacc .vpp .vah small.hd,#vacc .vpp .vah small.ct{display:block;margin:0!important;line-height:1.35!important}
+#vacc .vpp .vah .nrow{margin:calc(8*var(--k)) 0 0!important}
+#vacc .vpp .vah .vst{margin-top:calc(10*var(--k))!important}
+#vacc .vpp .vst{display:flex!important;width:100%;gap:0!important;margin:calc(12*var(--k)) 0 0!important;flex-wrap:nowrap!important}
+#vacc .vpp .vst>div{flex:1;text-align:center;padding:1px 0;border-left:1px solid #e5b64a}
+#vacc .vpp .vst>div:first-child{border-left:0}
+#vacc .vpp .vst b{display:block;font-size:calc(25*var(--k))!important;font-weight:800;line-height:1.15}
+#vacc .vpp .vst small{font-size:calc(14*var(--k))!important;color:#222!important;font-weight:500!important}
+#vacc .vpp .vline{width:calc(100% - 28px);height:1px;margin:calc(12*var(--k)) 14px calc(6*var(--k));background:linear-gradient(90deg,transparent,#e5b64a 8%,#e5b64a 92%,transparent)}
+#vacc .vpp .vah .bio{font-size:calc(15*var(--k))!important;font-weight:800;color:#161616!important;margin:0 auto calc(8*var(--k))!important;max-width:340px;line-height:1.3}
+#vacc .vpp .vah .vbt{margin:0 0 calc(8*var(--k))}#vacc .vpp .vah .vbt .o{border:1px solid #e5b64a;background:#fff;color:#8a6d1f;border-radius:20px;padding:5px 12px;font-weight:700;font-size:calc(13*var(--k))}
+#vacc .vpp .vpbtn{display:flex;gap:calc(10*var(--k));width:100%;padding:0 2px;box-sizing:border-box}
+#vacc .vpp .vpbtn button{flex:1;height:calc(45*var(--k));border-radius:calc(10*var(--k));display:flex;align-items:center;justify-content:center;gap:calc(10*var(--k));font-size:calc(14.5*var(--k));font-weight:800;color:#161616;white-space:nowrap;padding:0 6px}
+#vacc .vpp .vpbtn button svg{width:calc(20*var(--k));height:calc(20*var(--k));flex:none}
+#vacc .vpp .vpbtn .pb1{border:0;background:linear-gradient(180deg,#ffd24a,#ffbf1f)}
+#vacc .vpp .vpbtn .pb2{border:1px solid #e5b64a;background:#fff;font-weight:700}
+#vacc .vpp .vtabs{position:static!important;display:flex;justify-content:center;gap:calc(26*var(--k));margin:calc(14*var(--k)) -14px 0!important;border:0!important;border-bottom:1px solid #eee!important;border-radius:0;background:#fff!important;padding:0 8px}
+#vacc .vpp .vtabs button{flex:none!important;position:relative;border:0!important;padding:calc(12*var(--k)) 6px calc(10*var(--k))!important;font-size:calc(15*var(--k))!important;font-weight:600!important;color:#6a6a6a!important;background:none}
+#vacc .vpp .vtabs button svg{width:calc(17*var(--k))!important;height:calc(17*var(--k))!important}
+#vacc .vpp .vtabs button.on{color:#161616!important}
+#vacc .vpp .vtabs button.on::after{content:"";position:absolute;left:6px;right:6px;bottom:2px;height:2px;border-radius:2px;background:#e5b64a}
+#vacc .vpp .pgs{margin:0 -14px}
+html[data-theme=dark] #v-profil,html[data-theme=dark] #vacc .vpp .vtabs{background:#0e0e0e!important}
+html[data-theme=dark] #vacc .vpp .nsw,html[data-theme=dark] #vacc .vpp .vst b,html[data-theme=dark] #vacc .vpp .vah .bio{color:#fff!important}html[data-theme=dark] #vacc .vpp .vst small{color:#ccc!important}html[data-theme=dark] #vacc .vpp .ned{background:#262626;color:#fff}
+#vacc .vpp::-webkit-scrollbar{display:none}
+#vacc .vpp .pgs{overflow:visible!important;flex:none!important;min-height:0;padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+#vacc .vpp .vtabs{position:sticky!important;top:0;z-index:6}
+#vacc .vpp .pgs{margin:0 -14px!important}
+#vacc .vpp .nrow{width:100%;position:relative;display:flex!important;justify-content:center!important;align-items:center}
+#vacc .vpp .nrow .nsw{position:relative;display:flex;align-items:center}
+#vacc .vpp .nrow .nsw svg{position:absolute;left:100%;margin-left:calc(7*var(--k))}
+#vacc .vpp .nrow .nsw .rd{position:absolute!important;left:100%;margin-left:calc(26*var(--k));top:18%}
+#vacc .vpp .nrow .ned{position:absolute!important;right:calc(18*var(--k));top:50%;transform:translateY(-50%)}
+#vacc .vpp .vgrid,#vacc .vpp .pgs .vgrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2px;margin:0!important;width:100%}
+#vacc .vpp .vgrid button{min-width:0;width:100%;aspect-ratio:3/4;overflow:hidden}
+#vacc .vpp .vgrid button video,#vacc .vpp .vgrid button img{width:100%!important;height:100%!important;object-fit:cover!important}
+#vacc .vpp .vgrid button span:not(.ppin):not(.pdel){left:6px!important;right:6px!important;padding-right:calc(44*var(--k))!important;text-align:left!important;overflow:hidden;-webkit-line-clamp:1!important;text-overflow:ellipsis}
+#vacc .vpp .ned,#vacc .vpp .nrow .ned{display:none!important}
+#vacc .vpp{overflow-x:hidden;padding:0 14px;display:block}
+#vacc .vabar{position:sticky;top:0;z-index:5;background:#fff}
+#vacc .vah{margin-top:0}
+body.msgopen{overflow:hidden!important;overscroll-behavior:none}
+#inbp,#inbp.inbhub{overscroll-behavior:none;touch-action:pan-y}
+.nav a .nb{min-width:19px!important;height:19px!important;line-height:19px!important;font-size:11px!important;top:-7px!important;right:-9px!important;border:2px solid #0b0b0b!important;border-radius:11px!important;background:#fe2c55!important}
 </style>
 </head>
 <body class="lock">
@@ -2910,14 +2996,16 @@ document.documentElement.classList.remove('boot');
     const cid=String(cur).startsWith('u:')?((own.find(v=>v.cid)||{}).cid||''):'',S=cid?(cid===ME.id?ME:(STAT[cid]||{})):null;
     const grid=G.length?G.map(v=>'<button type="button" data-vgo="'+LV.indexOf(v)+'">'+(v.img?'<img src="'+esc(v.img)+'" alt="" loading="lazy">':'<video muted playsinline preload="metadata" src="'+esc(v.vid)+'#t=0.2"></video>')+(v.ep?'<b class="pinb">'+IC.pin(12)+' Épinglée</b>':'')+'<em>'+IC.eye(13)+' '+nbv(v.vw)+'</em><span>'+esc(v.n)+'</span></button>').join('')
       :'<div class="vgn">'+'Aucune vidéo pour le moment.'+'</div>';
-    $('vacc').innerHTML='<div class="vabar"><button type="button" data-vback aria-label="Retour">‹</button><b>'+esc(pf.n)+'</b></div>'+
-      '<div class="vah"><img src="'+esc(pf.img)+'" alt=""><h2>'+esc(pf.n)+(pf.cert?BADGE:'')+'</h2><small>Agadez</small>'+
-      '<div class="vst">'+(S?'<div data-fl="followers" data-flid="'+esc(cid)+'"><b>'+(S.followers||0)+'</b><small>Followers</small></div><div data-fl="following" data-flid="'+esc(cid)+'"><b>'+(S.following||0)+'</b><small>Suivis</small></div><div><b>'+nbv(LIKES[cid]||0)+'</b><small>J’aime</small></div>':'')+'</div>'+
+    const ic1='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.600"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/></svg>',ic2='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7.500 7.500 12 3l4.500 4.500"/><path d="M5 12v8h14v-8"/></svg>';
+    $('vacc').innerHTML='<div class="vabar"><button type="button" data-vback aria-label="Retour">‹</button><b>'+esc(pf.n)+'</b></div><div class="vpp">'+
+      '<div class="vah"><img src="'+esc(pf.img)+'" data-f="'+esc(avatar(pf.n))+'" onerror="this.onerror=null;this.src=this.dataset.f" alt="">'+
+      '<div class="nrow"><button type="button" class="nsw" style="pointer-events:none"><h2>'+esc(pf.n)+(pf.cert?BADGE:'')+'</h2></button></div>'+
+      '<small class="hd">'+esc(slug(pf.n))+'</small><small class="ct">Agadez</small>'+
+      '<div class="vst">'+(S?'<div data-fl="following" data-flid="'+esc(cid)+'"><b>'+(S.following||0)+'</b><small>Suivis</small></div><div data-fl="followers" data-flid="'+esc(cid)+'"><b>'+(S.followers||0)+'</b><small>Followers</small></div><div><b>'+nbv(LIKES[cid]||0)+'</b><small>J’aime</small></div>':'')+'</div><div class="vline"></div>'+
       ((cid&&BIO[cid])?'<p class="bio">'+esc(BIO[cid])+'</p>':'')+
-      '<div class="vbt">'+(cid?(cid===ME.id?'':'<button class="y" type="button" data-vfol="'+esc(cid)+'">'+(FOL.has(cid)?'Suivi':'Suivre')+'</button>'):'<button class="g" type="button" data-vwa="-1">Écrire à ODA SHOP</button>')+'<button class="o" type="button" data-vshare="-1">Partager</button></div>'+
-      '</div>'+
+      '<div class="vpbtn">'+(cid?(cid===ME.id?'':'<button class="pb1" type="button" data-vfol="'+esc(cid)+'">'+ic1+(FOL.has(cid)?'Suivi':'Suivre')+'</button>'):'<button class="pb1" type="button" data-vwa="-1">Écrire à ODA SHOP</button>')+'<button class="pb2" type="button" data-vshare="-1">'+ic2+'Partager</button></div></div>'+
       '<div class="vtabs"><button type="button" data-vtab="v" class="on"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" style="vertical-align:-3px;margin-right:5px"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M16.5 10.2 22 7v10l-5.5-3.2z"/></svg>Vidéos</button></div>'+
-      '<div class="vgrid">'+grid+'</div>';
+      '<div class="pgs"><div class="vgrid">'+grid+'</div></div></div>';
   }
   const VAPI=DB_URL+'/functions/v1/vendeur-api',VPRO=DB_URL+'/functions/v1/vendeur-profil';
   const VTK={get:()=>getL('oda_vt'),set:t=>{try{if(t)localStorage.setItem('oda_vt',t);else{localStorage.removeItem('oda_vt');localStorage.removeItem('oda_vn');localStorage.removeItem('oda_vpc')}}catch(e){}}};
@@ -3639,6 +3727,11 @@ document.documentElement.classList.remove('boot');
   const agoN=d=>{const m=Math.max(0,Math.round((Date.now()-new Date(d).getTime())/60000));return m<1?'à l’instant':m<60?m+' min':m<1440?Math.floor(m/60)+' h':Math.floor(m/1440)+' j'};
   async function chargerNotifs(){if(!tk())return;const j=await capi({a:'n',t:tk()},'client-notifs');if(j&&!j.error){NOT={abo:j.abo||[],lik:j.lik||[],sys:j.sys||[]}}}
   const inbSeen=()=>Number(getL('oda_inbseen')||0);
+  const seenOf=k=>Number(getL('oda_seen_'+k)||0),seenSet=k=>{setL('oda_seen_'+k,String(Date.now()));majBadgeMsg()};
+  const nAfter=(a,f,t)=>a.filter(x=>new Date(x[f]).getTime()>t).length;
+  function cnt(){const abo=nAfter(NOT.abo,'at',seenOf('abo')),lik=nAfter(INB,'created_at',inbSeen())+nAfter(NOT.lik,'at',inbSeen()),sys=nAfter(NOT.sys,'created_at',seenOf('sys'));return{abo,lik,sys,total:abo+lik+sys}}
+  function majBadgeMsg(){const c=cnt(),n=c.total,nb=$('nbmsg');if(nb){nb.textContent=n>99?'99+':n;nb.hidden=!n}const b=$('inbx');if(b){const i=b.querySelector('i');if(i){i.textContent=n>99?'99+':n;i.hidden=!n}}}
+  const bdg=n=>n?'<em>'+(n>99?'99+':n)+'</em>':'';
   function inbBtn(){let b=$('inbx');if(!b){b=document.createElement('button');b.id='inbx';b.type='button';b.setAttribute('aria-label','Messages reçus');
     b.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5c-4.7 0-8.5 3.3-8.5 7.5 0 2.1 1 4 2.6 5.3L5.5 20.5l4-2c.8.2 1.6.3 2.5.3 4.7 0 8.5-3.3 8.5-7.5S16.700 3.500 12 3.500z"/></svg><i hidden></i>';
     b.onclick=ouvrirInbox;document.body.appendChild(b)}return b}
@@ -3647,18 +3740,18 @@ document.documentElement.classList.remove('boot');
     const mes=LV.filter(v=>v.cid===ME.id&&v.nc>0&&String(v.i).startsWith('db')).slice(0,12);
     const res=await Promise.all(mes.map(v=>capi({a:'comments',id:String(v.i).slice(2),t:tk()}).then(j=>(j.comments||[]).map(c=>Object.assign({},c,{vt:v.n,vi:v.i}))).catch(()=>[])));
     INB=[].concat.apply([],res).filter(c=>c.client_id!==ME.id).sort((a,c)=>new Date(c.created_at)-new Date(a.created_at)).slice(0,60);
-    const n=INB.filter(c=>new Date(c.created_at).getTime()>inbSeen()).length,i=b.querySelector('i');i.textContent=n>99?'99+':n;i.hidden=!n;const nb=$('nbmsg');if(nb){nb.textContent=n>99?'99+':n;nb.hidden=!n}}
+    await chargerNotifs();majBadgeMsg()}
   let _mb=0;window.majMsgBadge=()=>{if(Date.now()-_mb<60000)return;_mb=Date.now();if(tk()&&ME.id)majInbox().catch(()=>{})};
   window.ouvrirMsg=()=>{if(!tk()){toast('Connecte-toi pour voir tes messages',2400);if(window.ouvrirPub)ouvrirPub();return}majInbox().finally(()=>ouvrirInbox())};
   const SVGB={plus:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',heart:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.500-4.700-9.500-9.300C1.200 8.500 3 5 6.500 5c2 0 3.700 1.100 5.500 3.200C13.800 6.100 15.500 5 17.500 5 21 5 22.800 8.500 21.500 11.700 19.500 16.300 12 21 12 21z"/></svg>',bell:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.500a6 6 0 0 0-6 6c0 5.500-2.500 6.500-2.500 8h17c0-1.500-2.500-2.500-2.500-8a6 6 0 0 0-6-6zM9.500 19a2.500 2.500 0 0 0 5 0z"/></svg>'};
   function ouvrirInbox(){
     let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';o.className='inbhub';
-    const f=myAv(),nw=INB.filter(c=>new Date(c.created_at).getTime()>inbSeen()).length;
+    const f=myAv(),CN=cnt();
     const dernier=INB[0]&&(!NOT.lik[0]||new Date(INB[0].created_at)>new Date(NOT.lik[0].at))?esc(INB[0].author)+' a commenté : '+esc(INB[0].body):NOT.lik[0]?esc(NOT.lik[0].name)+' a aimé votre vidéo':'Aucun like ni commentaire';
     o.innerHTML='<div class="ihl"></div><h1>Boîte de réception</h1><div class="ihc">'+
-      '<button type="button" data-ih="abo"><span class="ia g"><svg viewBox="0 0 24 24" fill="#111"><circle cx="12" cy="8" r="4.500"/><path d="M3.500 21a8.500 8.500 0 0 1 17 0z"/></svg><i class="bd o">'+SVGB.plus+'</i></span><span class="it"><b>Tes nouveaux abonnés</b>'+(NOT.abo[0]?'<small>'+esc(NOT.abo[0].name)+' a commencé à vous suivre</small>':'')+'</span></button>'+
-      '<button type="button" data-ih="lik"><span class="ia">'+(f?'<img src="'+esc(f)+'" alt="">':'<span class="g2">'+DEFP+'</span>')+'<i class="bd r">'+SVGB.heart+'</i></span><span class="it"><b>Likes et commentaires</b><small>'+dernier+'</small></span>'+(nw?'<em>'+(nw>99?'99+':nw)+'</em>':'')+'</button>'+
-      '<button type="button" data-ih="sys"><span class="ia k"><img src="logo-oda.png" alt=""><i class="bd o">'+SVGB.bell+'</i></span><span class="it"><b>Notifications du système</b><small>'+(NOT.sys[0]?esc(NOT.sys[0].corps.slice(0,60)):'Aucun message')+'</small></span></button></div>';
+      '<button type="button" data-ih="abo"><span class="ia g">'+(NOT.abo[0]?'<img src="'+esc(NOT.abo[0].avatar?cdn(NOT.abo[0].avatar):avatar(NOT.abo[0].name))+'" alt="">':'<svg viewBox="0 0 24 24" fill="#111"><circle cx="12" cy="8" r="4.500"/><path d="M3.500 21a8.500 8.500 0 0 1 17 0z"/></svg>')+'<i class="bd o">'+SVGB.plus+'</i></span><span class="it"><b>Tes nouveaux abonnés</b>'+(NOT.abo[0]?'<small>'+esc(NOT.abo[0].name)+' a commencé à vous suivre</small>':'')+'</span>'+bdg(CN.abo)+'</button>'+
+      '<button type="button" data-ih="lik"><span class="ia">'+(NOT.lik[0]?'<img src="'+esc(NOT.lik[0].avatar?cdn(NOT.lik[0].avatar):avatar(NOT.lik[0].name))+'" alt="">':f?'<img src="'+esc(f)+'" alt="">':'<span class="g2">'+DEFP+'</span>')+'<i class="bd r">'+SVGB.heart+'</i></span><span class="it"><b>Likes et commentaires</b><small>'+dernier+'</small></span>'+bdg(CN.lik)+'</button>'+
+      '<button type="button" data-ih="sys"><span class="ia k"><img src="logo-oda.png" alt=""><i class="bd o">'+SVGB.bell+'</i></span><span class="it"><b>Notifications du système</b><small>'+(NOT.sys[0]?esc(NOT.sys[0].corps.slice(0,60)):'Aucun message')+'</small></span>'+bdg(CN.sys)+'</button></div>';
     document.body.appendChild(o);document.body.classList.add('msgopen');
     if(!o.dataset.l){o.dataset.l=1;chargerNotifs().then(()=>{if($('inbp')===o&&o.classList.contains('inbhub'))ouvrirInbox()})}
     document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.hasAttribute('data-msg')));
@@ -3666,13 +3759,14 @@ document.documentElement.classList.remove('boot');
       if(k==='abo'){ouvrirAbos();return}
       if(k==='lik'){ouvrirInboxListe();return}
       if(k==='sys'){ouvrirSysMsg();return}}}
-  function ouvrirAbos(){let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';
+  function allerProfilNom(n){const o=$('inbp');if(o)o.remove();document.body.classList.remove('msgopen');
+    const go=()=>{cur='u:'+n;tab='v';compte();$('vacc').hidden=false;$('vacc').scrollTop=0;vids().forEach(v=>v.pause());const x=LV.find(v=>keyOf(v)===cur&&v.cid);if(x&&x.cid!==ME.id)statsDe(x.cid)};
+    if($('v-video').hidden){show('video');setTimeout(go,300)}else go()}
+  function ouvrirAbos(){let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';seenSet('abo');
     o.innerHTML='<div class="ibh"><button type="button" data-back aria-label="Retour">‹</button><b>Tes nouveaux abonnés</b><span></span></div><div class="ibl">'+(NOT.abo.length?NOT.abo.map(a=>'<div class="ibi" data-un="'+esc(a.name)+'" style="cursor:pointer"><img class="iba" src="'+esc(a.avatar?cdn(a.avatar):avatar(a.name))+'" alt="" style="object-fit:cover"><div class="ibt"><b>'+esc(a.name)+'</b><span>a commencé à vous suivre</span><small>'+agoN(a.at)+'</small></div></div>').join(''):'<div class="ibe">Aucun nouvel abonné pour le moment.<br><small>Quand quelqu’un s’abonne à toi, il apparaît ici.</small></div>')+'</div>';
     document.body.appendChild(o);o.onclick=e=>{if(e.target.closest('[data-back]')){ouvrirInbox();return}
-      const r=e.target.closest('[data-un]');if(!r)return;const n=r.dataset.un;o.remove();document.body.classList.remove('msgopen');
-      const go=()=>{cur='u:'+n;tab='v';compte();$('vacc').hidden=false;$('vacc').scrollTop=0;vids().forEach(v=>v.pause());const x=LV.find(v=>keyOf(v)===cur&&v.cid);if(x&&x.cid!==ME.id)statsDe(x.cid)};
-      if($('v-video').hidden){show('video');setTimeout(go,300)}else go()}}
-  function ouvrirSysMsg(){let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';
+      const r=e.target.closest('[data-un]');if(!r)return;allerProfilNom(r.dataset.un)}}
+  function ouvrirSysMsg(){let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';seenSet('sys');
     o.innerHTML='<div class="ibh"><button type="button" data-back aria-label="Retour">‹</button><b>Notifications du système</b><span></span></div><div class="ibl">'+(NOT.sys.length?NOT.sys.map(m=>'<div class="ibi"><div class="iba" style="background:#fff;border:1px solid #eee;padding:6px"><img src="logo-oda.png" alt="" style="width:100%;height:100%;object-fit:contain"></div><div class="ibt"><b>'+esc(m.titre||'ODA SHOP')+'</b><span>'+esc(m.corps)+'</span><small>'+agoN(m.created_at)+'</small></div></div>').join(''):'<div class="ibe">Aucun message pour le moment.</div>')+'</div>';
     document.body.appendChild(o);o.onclick=e=>{if(e.target.closest('[data-back]')){ouvrirInbox()}}}
   function ouvrirInboxListe(){
@@ -3684,13 +3778,14 @@ document.documentElement.classList.remove('boot');
       if(Notification.permission==='denied')return '<div class="ibn">'+IC.bell(18)+' Notifications bloquées : autorise-les dans les réglages du navigateur.</div>';
       if(Notification.permission!=='granted')return '<div class="ibn"><span>Active les notifications pour être prévenu des commentaires, j’aime et nouveaux followers.</span><button type="button" data-notif>Activer</button></div>';return ''};
     o.innerHTML='<div class="ibh"><button type="button" data-back aria-label="Retour">‹</button><b>Boîte de réception</b><span></span></div><div class="ibl"><div id="ibn">'+ban()+'</div>'+
-      (MG.length?MG.map(it=>{if(it.t==='l'){const l=it.l;return '<div class="ibi"><img class="iba" src="'+esc(l.avatar?cdn(l.avatar):avatar(l.name))+'" alt="" style="object-fit:cover"><div class="ibt"><b>'+esc(l.name)+'</b><span>a aimé votre vidéo'+(l.titre?' « '+esc(l.titre.slice(0,40))+' »':'')+'</span><small>'+agoN(l.at)+'</small></div></div>'}const c=it.c,n=it.n;const v=LV.find(x=>x.i===c.vi),nw=new Date(c.created_at).getTime()>vu;
+      (MG.length?MG.map(it=>{if(it.t==='l'){const l=it.l;return '<div class="ibi" data-un="'+esc(l.name)+'" style="cursor:pointer"><img class="iba" src="'+esc(l.avatar?cdn(l.avatar):avatar(l.name))+'" alt="" style="object-fit:cover"><div class="ibt"><b>'+esc(l.name)+'</b><span>a aimé votre vidéo'+(l.titre?' « '+esc(l.titre.slice(0,40))+' »':'')+'</span><small>'+agoN(l.at)+'</small></div></div>'}const c=it.c,n=it.n;const v=LV.find(x=>x.i===c.vi),nw=new Date(c.created_at).getTime()>vu;
         return '<div class="ibi'+(nw?' nw':'')+'" data-n="'+n+'"><div class="iba">'+esc((c.author||'?')[0].toUpperCase())+'</div><div class="ibt" data-go="'+n+'"><b>'+esc(c.author)+'</b><span>a commenté : '+esc(c.body)+'</span><small>'+ago(c.created_at)+' · <u data-rep="'+n+'">Répondre</u></small></div><div class="ibv" data-go="'+n+'">'+thumb(v)+'</div><form class="ibr" hidden data-f="'+n+'"><input maxlength="300" placeholder="Répondre à '+esc(c.author)+'…" autocomplete="off"><button type="submit">Envoyer</button></form></div>'}).join(''):'<div class="ibe">Aucun message pour le moment.<br><small>Les likes et commentaires sur tes vidéos apparaissent ici.</small></div>')+'</div>';
     document.body.appendChild(o);
-    setL('oda_inbseen',String(Date.now()));const b=$('inbx');if(b){const i=b.querySelector('i');if(i)i.hidden=true}const nb0=$('nbmsg');if(nb0)nb0.hidden=true;
+    setL('oda_inbseen',String(Date.now()));const b=$('inbx');if(b){const i=b.querySelector('i');if(i)i.hidden=true}majBadgeMsg();
     const aVideo=v=>{o.remove();document.body.classList.remove('msgopen');if(!v)return;show('video');setTimeout(()=>{const k=LV.indexOf(v),sl=$('vf').children[k];if(sl){$('vf').scrollTo({top:sl.offsetTop});actif=k}ouvrirCom(v)},350)};
     o.onclick=e=>{
       if(e.target.closest('[data-back]')){ouvrirInbox();return}
+      const un=e.target.closest('[data-un]');if(un){allerProfilNom(un.dataset.un);return}
       if(e.target.closest('[data-notif]')){Promise.resolve(activerNotif()).then(()=>{const n=$('ibn');if(n)n.innerHTML=ban()});return}
       const r=e.target.closest('[data-rep]');if(r){const f=o.querySelector('[data-f="'+r.dataset.rep+'"]');f.hidden=!f.hidden;if(!f.hidden)f.querySelector('input').focus();return}
       const g=e.target.closest('[data-go]');if(g){const c=INB[+g.dataset.go];aVideo(LV.find(x=>x.i===c.vi))}};
@@ -3701,7 +3796,7 @@ document.documentElement.classList.remove('boot');
       if(!j||j.error||!j.comment){toast((j&&j.error)||'Erreur, réessaie.',2600);return}
       I.value='';f.hidden=true;try{I.blur()}catch(x){}toast('Réponse envoyée',1800);const v=LV.find(x=>x.i===c.vi);if(v){v.nc=(v.nc||0)+1;document.querySelectorAll('[data-nc="'+v.i+'"]').forEach(x=>x.textContent=nbv(v.nc))}}}
   window.listeFolG=()=>{if(!ME||!ME.id)return;listeFol('followers',ME.id)};
-  window.majInbox=majInbox;window.inboxGo=async()=>{await chargerMoi();await majInbox();ouvrirInbox()};
+  window.majInbox=majInbox;window.majBadgeMsg=majBadgeMsg;window.inboxGo=async()=>{await chargerMoi();await majInbox();ouvrirInbox()};
   $('v-profil').addEventListener('click',e=>{const t=e.target;let b;
     if(t.closest('#pgear')||t.closest('[data-pedit]')){majPset();$('pset').hidden=false;$('pset').scrollTop=0;return}
     if(t.closest('#gbig')){if(tk()){COINSHOW=!COINSHOW;majPset()}return}
