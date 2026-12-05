@@ -1704,6 +1704,7 @@ body.msgopen{overflow:hidden!important;overscroll-behavior:none}
 #srch .sem{text-align:center;color:#888;padding:44px 28px;font-size:14.5px}#srch .sem b{display:block;color:#161616;font-size:16px;margin-bottom:6px}
 body.srchopen{overflow:hidden}
 html,body{overscroll-behavior:none!important;overscroll-behavior-y:none!important}
+#pask .pmsg{margin:12px 0 0;font-size:13.5px;line-height:1.4;color:#555;text-align:center}#pask .pmsg.err{color:#b42318;font-weight:700}
 </style>
 </head>
 <body class="lock">
@@ -1833,9 +1834,9 @@ html,body{overscroll-behavior:none!important;overscroll-behavior-y:none!importan
   <div class="gbox">
     <div class="gico">🔔</div>
     <h2>Active les notifications</h2>
-    <p>Sois prévenu tout de suite des nouveaux produits, des vidéos, des j'aime, des commentaires et des nouveaux followers. Choisis « Autoriser » : tu ne le feras qu'une seule fois.</p>
+    <p>Sois prévenu tout de suite des nouveaux produits, des vidéos, des j'aime, des commentaires et des nouveaux followers. C’est obligatoire pour utiliser ODA SHOP : choisis « Autoriser » quand ton téléphone te le demande.</p>
     <button class="btn" id="pok" type="button">Activer les notifications</button>
-    <button class="gl" id="plater" type="button">Plus tard</button>
+    <p id="pmsg" class="pmsg" hidden></p>
   </div>
 </div>
 <div id="geoask" hidden>
@@ -2749,29 +2750,52 @@ async function majNotifBtn(){
   b.innerHTML='<span class="ico">'+IC.bell(22)+'</span><b>Notifications</b><i class="sw'+(on?' on':'')+'"></i>';
   $('notifmsg').textContent=Notification.permission==='denied'?"Notifications bloquées : autorise-les dans les réglages du navigateur.":'';
 }
+async function enregPush(sub){
+  const j=sub.toJSON();if(!j.endpoint||!j.keys)throw new Error('abonnement incomplet');
+  const r=await fetch(DB_URL+'/functions/v1/push-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'sub',t:getL('oda_ct')||'',endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ville:localStorage.getItem('oda_ville')||''})});
+  const d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw new Error(d.error||('serveur '+r.status));
+  try{localStorage.setItem('oda_push',j.endpoint.slice(-24))}catch(e){}}
+async function abonner(){
+  const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,ko)=>setTimeout(()=>ko(new Error('le service de l’app ne répond pas')),8000))]);
+  let sub=await reg.pushManager.getSubscription();
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});
+  await enregPush(sub)}
 async function activerNotif(){
   try{
     if(Notification.permission==='denied'){majNotifBtn();return}
     const perm=await Notification.requestPermission();if(perm!=='granted'){majNotifBtn();return}
-    const reg=await navigator.serviceWorker.ready;
-    let sub=await reg.pushManager.getSubscription();
-    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});
-    const j=sub.toJSON();
-    await fetch(DB_URL+'/rest/v1/push_subs',{method:'POST',headers:{apikey:DB_KEY,Authorization:'Bearer '+DB_KEY,'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ville:localStorage.getItem('oda_ville')||null})});
+    await abonner();
     $('notifmsg').textContent='Tu recevras nos nouveautés.';
-    try{localStorage.setItem('oda_push','1')}catch(e){}
-    lierPush();
-  }catch(e){$('notifmsg').textContent="Impossible d'activer pour le moment."}
+  }catch(e){$('notifmsg').textContent="Impossible d'activer : "+(e.message||e.name||'erreur')}
   majNotifBtn();
 }
 if($('notif')){$('notif').onclick=activerNotif;majNotifBtn()}
-function demanderPush(){try{if(!pushOK()||Notification.permission!=='default')return;
-  const go=()=>{if(!$('geoask').hidden||!$('auth').hidden){setTimeout(go,1500);return}$('pask').hidden=false};setTimeout(go,1200)}catch(e){}}
-$('pok').onclick=async()=>{$('pok').disabled=true;try{await activerNotif()}catch(e){}$('pask').hidden=true;$('pok').disabled=false};
-$('plater').onclick=()=>{$('pask').hidden=true};
-demanderPush();
-// appareil déjà autorisé : s'assurer qu'il est bien enregistré pour recevoir les nouveautés
-setTimeout(async()=>{try{if(!pushOK()||Notification.permission!=='granted'||getL('oda_push')==='1')return;const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});const j=sub.toJSON();await fetch(DB_URL+'/rest/v1/push_subs',{method:'POST',headers:{apikey:DB_KEY,Authorization:'Bearer '+DB_KEY,'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ville:localStorage.getItem('oda_ville')||null})});localStorage.setItem('oda_push','1')}catch(e){}},9000);
+/* demande de notifications OBLIGATOIRE : la fenêtre reste tant que l'appareil n'est pas enregistré */
+(function(){
+  const M=$('pask'),B=$('pok'),T=$('pmsg');let busy=false,attente=false;
+  const msg=(t,err)=>{T.textContent=t||'';T.hidden=!t;T.classList.toggle('err',!!err)};
+  const montrer=()=>{if(!pushOK())return;M.hidden=false};
+  async function verifier(){
+    if(!pushOK()||busy)return;
+    if(Notification.permission==='granted'){
+      try{await abonner();M.hidden=true;return}catch(e){msg('Activation impossible : '+(e.message||e.name||'erreur')+'. Vérifie ta connexion puis touche « Réessayer ».',true);B.textContent='Réessayer';montrer();return}}
+    if(Notification.permission==='denied'){msg('Les notifications sont bloquées pour ODA SHOP. Ouvre les réglages du téléphone > Applications > ODA SHOP > Notifications, active-les, puis reviens ici et touche « J’ai autorisé ».',true);B.textContent='J’ai autorisé'}
+    montrer()}
+  function attendreEtVerifier(){if(attente)return;attente=true;
+    const go=()=>{if(!$('geoask').hidden||!$('auth').hidden){setTimeout(go,1200);return}attente=false;verifier()};setTimeout(go,900)}
+  B.onclick=async()=>{if(busy)return;busy=true;B.disabled=true;msg('');
+    try{
+      if(Notification.permission==='denied'){busy=false;B.disabled=false;await verifier();return}
+      if(Notification.permission==='default'){const p=await Notification.requestPermission();
+        if(p!=='granted'){msg(p==='denied'?'Tu as refusé. Pour continuer, autorise les notifications : réglages du téléphone > Applications > ODA SHOP > Notifications, puis touche « J’ai autorisé ».':'Choisis « Autoriser » pour continuer.',true);if(p==='denied')B.textContent='J’ai autorisé';busy=false;B.disabled=false;return}}
+      msg('Activation…');await abonner();M.hidden=true;msg('');B.textContent='Activer les notifications';
+      try{majNotifBtn()}catch(e){}
+    }catch(e){msg('Activation impossible : '+(e.message||e.name||'erreur')+'. Touche « Réessayer ».',true);B.textContent='Réessayer'}
+    busy=false;B.disabled=false};
+  window.verifierPush=verifier;
+  attendreEtVerifier();
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!busy)attendreEtVerifier()});
+})();
 if($('garde')){const r=()=>$('gardesw').classList.toggle('on',GARDE());r();$('garde').onclick=()=>{try{localStorage.setItem('oda_garde',GARDE()?'0':'1')}catch(e){}if(!GARDE()){try{navigator.serviceWorker.ready.then(x=>x.active&&x.active.postMessage({clearVideos:1}))}catch(e){}}r()}}
 if($('eco')){const r=()=>$('ecosw').classList.toggle('on',ECO());r();$('eco').onclick=()=>{try{localStorage.setItem('oda_eco',ECO()?'0':'1')}catch(e){}r();if(window.ecoChange)ecoChange()}}
 
