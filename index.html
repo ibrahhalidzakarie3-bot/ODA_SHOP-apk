@@ -1396,6 +1396,7 @@ body:has(#vacc:not([hidden])) #vtabs,body:has(#vpub:not([hidden])) #vtabs,body:h
 #bas{bottom:calc(62px + env(safe-area-inset-bottom))!important;margin-top:0!important}
 #v-panier{padding-bottom:0!important}
 .vf{touch-action:pan-y}
+body.pfmode .vf{display:flex;flex-direction:column}body.pfmode .vf>.vs{flex:none}
 .vprog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.28);z-index:4;transition:height .15s}
 .vprog i{display:block;height:100%;width:0;background:#fff}
 .vseekt{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:5;background:rgba(0,0,0,.55);color:#fff;font-weight:900;font-size:26px;padding:8px 16px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .12s}
@@ -1838,15 +1839,6 @@ html,body{overscroll-behavior:none!important;overscroll-behavior-y:none!importan
     <h2>Notifications indisponibles ici</h2>
     <p>Cette version de l’application s’ouvre dans une fenêtre intégrée qui ne permet pas les notifications. Pour les recevoir : ouvre <b>ODA SHOP dans Chrome</b>, touche ⋮ puis <b>« Installer l’application »</b> (ou « Ajouter à l’écran d’accueil »), et ouvre-la depuis cette nouvelle icône.</p>
     <button class="btn" id="pwvok" type="button">Compris</button>
-  </div>
-</div>
-<div id="pask" hidden>
-  <div class="gbox">
-    <div class="gico">🔔</div>
-    <h2>Active les notifications</h2>
-    <p>Sois prévenu tout de suite des nouveaux produits, des vidéos, des j'aime, des commentaires et des nouveaux followers. C’est obligatoire pour utiliser ODA SHOP : choisis « Autoriser » quand ton téléphone te le demande.</p>
-    <button class="btn" id="pok" type="button">Activer les notifications</button>
-    <p id="pmsg" class="pmsg" hidden></p>
   </div>
 </div>
 <div id="geoask" hidden>
@@ -2780,40 +2772,30 @@ async function activerNotif(){
   majNotifBtn();
 }
 if($('notif')){$('notif').onclick=activerNotif;majNotifBtn()}
-/* demande de notifications OBLIGATOIRE : la fenêtre reste tant que l'appareil n'est pas enregistré */
+/* notifications : la permission est demandée UNE SEULE FOIS (au premier toucher), sans fenêtre bloquante.
+   Ensuite : si autorisée, l'appareil s'enregistre en silence ; sinon on ne redemande plus (réglage « Notifications » du profil). */
 (function(){
-  const M=$('pask'),B=$('pok'),T=$('pmsg');let busy=false,attente=false;
-  const msg=(t,err)=>{T.textContent=t||'';T.hidden=!t;T.classList.toggle('err',!!err)};
-  const montrer=()=>{if(!pushOK())return;M.hidden=false};
+  let busy=false;
   const WV=/Android/i.test(navigator.userAgent)&&(/;\s*wv\)/.test(navigator.userAgent)||!('PushManager' in window));
   $('pwvok').onclick=()=>{$('pwv').hidden=true;try{localStorage.setItem('oda_pwv',String(Date.now()))}catch(e){}};
-  async function verifier(){
-    if(!pushOK()&&WV){if(Date.now()-Number(getL('oda_pwv')||0)>86400000)$('pwv').hidden=false;return}
-    if(!pushOK()||busy)return;
-    if(Notification.permission==='granted'){
-      M.hidden=true;
-      try{const r=await navigator.serviceWorker.ready,sb=await r.pushManager.getSubscription();
-        if(sb&&localStorage.getItem('oda_push')===sb.endpoint.slice(-24))return}catch(e){}
-      if(navigator.onLine===false)return;
-      try{await abonner()}catch(e){}
-      return}
-    if(Notification.permission==='denied'){msg('Les notifications sont bloquées pour ODA SHOP. Ouvre les réglages du téléphone > Applications > ODA SHOP > Notifications, active-les, puis reviens ici et touche « J’ai autorisé ».',true);B.textContent='J’ai autorisé'}
-    montrer()}
-  function attendreEtVerifier(){if(attente)return;attente=true;
-    const go=()=>{if(!$('geoask').hidden||!$('auth').hidden){setTimeout(go,1200);return}attente=false;verifier()};setTimeout(go,900)}
-  B.onclick=async()=>{if(busy)return;busy=true;B.disabled=true;msg('');
-    try{
-      if(Notification.permission==='denied'){busy=false;B.disabled=false;await verifier();return}
-      if(Notification.permission==='default'){const p=await Notification.requestPermission();
-        if(p!=='granted'){msg(p==='denied'?'Tu as refusé. Pour continuer, autorise les notifications : réglages du téléphone > Applications > ODA SHOP > Notifications, puis touche « J’ai autorisé ».':'Choisis « Autoriser » pour continuer.',true);if(p==='denied')B.textContent='J’ai autorisé';busy=false;B.disabled=false;return}}
-      msg('Activation…');await abonner();M.hidden=true;msg('');B.textContent='Activer les notifications';
-      try{majNotifBtn()}catch(e){}
-    }catch(e){msg('Activation impossible : '+(e.message||e.name||'erreur')+'. Touche « Réessayer ».',true);B.textContent='Réessayer'}
-    busy=false;B.disabled=false};
-  window.verifierPush=verifier;
-  window.addEventListener('online',()=>{if(!busy)verifier()});
-  attendreEtVerifier();
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!busy)attendreEtVerifier()});
+  async function sync(){
+    if(busy||!pushOK()||Notification.permission!=='granted')return;
+    try{const r=await navigator.serviceWorker.ready,sb=await r.pushManager.getSubscription();
+      if(sb&&localStorage.getItem('oda_push')===sb.endpoint.slice(-24))return}catch(e){}
+    if(navigator.onLine===false)return;
+    busy=true;try{await abonner();try{majNotifBtn()}catch(e){}}catch(e){}busy=false}
+  async function demander(){
+    if(!pushOK()||Notification.permission!=='default'||getL('oda_pq'))return;
+    try{localStorage.setItem('oda_pq','1')}catch(e){}
+    try{const p=await Notification.requestPermission();if(p==='granted')await sync();try{majNotifBtn()}catch(e){}}catch(e){}}
+  window.verifierPush=sync;
+  window.addEventListener('online',sync);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});
+  if(!pushOK()){if(WV&&Date.now()-Number(getL('oda_pwv')||0)>86400000)setTimeout(()=>{const vv=e=>{if(!e||e.hidden)return false;const c=getComputedStyle(e);return c.display!=='none'};if(!vv($('geoask'))&&!vv($('auth')))$('pwv').hidden=false},2500);return}
+  sync();
+  if(Notification.permission==='default'&&!getL('oda_pq')){
+    const vis=e=>{if(!e||e.hidden)return false;const c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'},once=()=>{if(vis($('geoask'))||vis($('auth')))return;document.removeEventListener('pointerdown',once,true);setTimeout(demander,400)};
+    document.addEventListener('pointerdown',once,true)}
 })();
 if($('garde')){const r=()=>$('gardesw').classList.toggle('on',GARDE());r();$('garde').onclick=()=>{try{localStorage.setItem('oda_garde',GARDE()?'0':'1')}catch(e){}if(!GARDE()){try{navigator.serviceWorker.ready.then(x=>x.active&&x.active.postMessage({clearVideos:1}))}catch(e){}}r()}}
 if($('eco')){const r=()=>$('ecosw').classList.toggle('on',ECO());r();$('eco').onclick=()=>{try{localStorage.setItem('oda_eco',ECO()?'0':'1')}catch(e){}r();if(window.ecoChange)ecoChange()}}
@@ -3056,19 +3038,20 @@ document.documentElement.classList.remove('boot');
   window.majVideos=()=>{if(!$('v-video').hidden){if(!ordreFait&&VIDEOS.length){ordreFait=true;ordreNeuf();actif=0;rendre(true);const f=$('vf');if(f)f.scrollTop=0}else rendre();if(!$('vacc').hidden)compte()}else sig=''};
   let ordreFait=false;
   window.vidVue=on=>{
-    if(on){if(!PFONCE)PFILT=null;PFONCE=false;ordreFait=!!VIDEOS.length;ordreNeuf();actif=0;rendre(true);$('vf').scrollTop=0;const sl=$('vf').firstElementChild;if(sl){$('vf').scrollTop=sl.offsetTop;const v=sl.querySelector('video');if(v&&!ECO()){charger(sl);jouer(v)}else if(sl)sl.classList.add('paused')}}
+    if(on){const pf=PFONCE&&RANK;if(!PFONCE)PFILT=null;PFONCE=false;ordreFait=!!VIDEOS.length;if(!pf)ordreNeuf();actif=0;rendre(true);$('vf').scrollTop=0;const sl=$('vf').firstElementChild;if(sl){$('vf').scrollTop=sl.offsetTop;const v=sl.querySelector('video');if(v&&!ECO()){charger(sl);jouer(v)}else if(sl)sl.classList.add('paused')}}
     else{vids().forEach(v=>v.pause());$('vacc').hidden=true;$('vsel').hidden=true;PFILT=null;appliquerPF()}
   };
   document.addEventListener('visibilitychange',()=>{if(document.hidden)vids().forEach(v=>v.pause());else rejouer()});
   let PFILT=null,PFONCE=false,PFBACK='',PFSC=0;
   const retrouver=(box,sel)=>{if(!box)return;box.scrollTop=PFSC;const t=box.querySelector('['+sel+'="'+actif+'"]');if(t){const r=t.getBoundingClientRect(),q=box.getBoundingClientRect();if(r.top<q.top+60||r.bottom>q.bottom-20)t.scrollIntoView({block:'center'})}};
-  function appliquerPF(){const f=$('vf');if(!f)return;[...f.children].forEach(sl=>{sl.style.display=(!PFILT||PFILT.has(+sl.dataset.i))?'':'none'});document.body.classList.toggle('pfmode',!!PFILT)}
+  let PFLIST=null;
+  function appliquerPF(){const f=$('vf');if(!f)return;[...f.children].forEach(sl=>{const v=LV[+sl.dataset.i],id=v&&v.i;sl.style.display=(!PFILT||PFILT.has(id))?'':'none';const ix=PFILT&&PFLIST?PFLIST.indexOf(id):-1;sl.style.order=ix>=0?ix:''});document.body.classList.toggle('pfmode',!!PFILT)}
   window.ouvrirFeedProfil=(liste,debut,retour)=>{
-    PFSC=retour==='profil'?($('pfeed')?$('pfeed').scrollTop:0):retour==='vendeur'?$('vsel').scrollTop:$('vacc').scrollTop;if(retour==='vendeur')$('vsel').hidden=true;PFILT=new Set(liste);PFBACK=retour;PFONCE=true;$('vacc').hidden=true;
+    PFSC=retour==='profil'?($('pfeed')?$('pfeed').scrollTop:0):retour==='vendeur'?$('vsel').scrollTop:$('vacc').scrollTop;if(retour==='vendeur')$('vsel').hidden=true;PFLIST=liste.map(k=>LV[k]&&LV[k].i).filter(Boolean);PFILT=new Set(PFLIST);const IDD=LV[debut]&&LV[debut].i;PFBACK=retour;PFONCE=true;$('vacc').hidden=true;
     if($('v-video').hidden)show('video');else{PFONCE=false}
     document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',(retour==='profil'||retour==='vendeur')?a.dataset.v==='profil':a.dataset.v==='video'));
     appliquerPF();vids().forEach(v=>v.pause());
-    setTimeout(()=>{const sl=$('vf').children[debut];if(sl){$('vf').scrollTop=sl.offsetTop;actif=debut;const v=sl.querySelector('video');if(v){charger(sl);jouer(v)}}},80)};
+    [80,400].forEach(t=>setTimeout(()=>{const d=LV.findIndex(v=>v.i===IDD),sl=d>=0?$('vf').children[d]:null;if(sl){$('vf').scrollTop=sl.offsetTop;actif=d;if(t===80){const v=sl.querySelector('video');if(v){charger(sl);jouer(v)}}}},t))};
   window.feedVendeur=(ids,id)=>{const ix=LV.findIndex(v=>v.i==='db'+id);if(ix<0)return false;ouvrirFeedProfil(ids.map(i=>LV.findIndex(v=>v.i==='db'+i)).filter(n=>n>=0),ix,'vendeur');return true};
   window.finFeedProfil=()=>{const r=PFBACK;vids().forEach(v=>v.pause());
     if(r==='profil'){show('profil');[60,350,900,1800].forEach(t=>setTimeout(()=>retrouver($('pfeed'),'data-pgo'),t));return}
@@ -3531,9 +3514,9 @@ document.documentElement.classList.remove('boot');
   let CAM=null,REC=null,CH=[],CT=0,CTM=null,FM='user',CTRK=null,ZM=null,TON=false,NATIVE=false;
   let CV=null,CVT=0;
   function stopCrop(){clearInterval(CVT);CVT=0;CV=null}
-  function startCrop(v){stopCrop();const sh=v.videoHeight,cw=Math.max(2,Math.round(sh*9/16/2)*2),ch=Math.round(sh/2)*2;
+  function startCrop(v){stopCrop();const R0=(v.clientWidth&&v.clientHeight)?v.clientWidth/v.clientHeight:innerWidth/innerHeight,R=Math.max(.4,Math.min(.5625,R0)),sh0=v.videoHeight,ch=Math.max(2,Math.round(Math.min(sh0,1280)/2)*2),cw=Math.max(2,Math.round(ch*R/2)*2);
     const c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d');CV=c;
-    CVT=setInterval(()=>{try{x.drawImage(v,(v.videoWidth-cw)/2,0,cw,ch,0,0,cw,ch)}catch(_){}},33)}
+    CVT=setInterval(()=>{try{const sh=v.videoHeight,sw=Math.round(sh*R);if(!sh)return;x.drawImage(v,(v.videoWidth-sw)/2,0,sw,sh,0,0,cw,ch)}catch(_){}},33)}
   function stopCam(){stopCrop();try{if(REC&&REC.state!=='inactive'){REC.onstop=null;REC.stop()}}catch(e){}REC=null;clearInterval(CTM);if(CAM){try{CAM.getTracks().forEach(t=>t.stop())}catch(e){}CAM=null}}
   async function startCam(){
     const v=$('cam-v');if(!v)return;
@@ -3546,6 +3529,7 @@ document.documentElement.classList.remove('boot');
       const ajuster=async()=>{try{if(!v.videoWidth||!CTRK)return;
         if(v.videoWidth>v.videoHeight){const w=v.videoWidth,h=v.videoHeight;
           for(const c of [{width:{exact:h},height:{exact:w}},{width:{ideal:h},height:{ideal:w},aspectRatio:{ideal:h/w}}]){try{await CTRK.applyConstraints(c);await att(500);if(v.videoWidth<=v.videoHeight)break}catch(_){}}}
+        if(v.videoWidth>v.videoHeight&&v.videoHeight<1000){try{await CTRK.applyConstraints({width:{ideal:1920},height:{ideal:1080}});await att(600)}catch(_){}}
         const land=v.videoWidth>v.videoHeight;NATIVE=false;if(land){startCrop(v);v.classList.remove('cland')}else{stopCrop();v.classList.remove('cland')}
         {const vr=v.videoWidth/v.videoHeight,sr=innerWidth/innerHeight,cut=1-Math.min(vr,sr)/Math.max(vr,sr);v.classList.toggle('cfull',land||cut<=.08)}
         try{if(ZM&&ZM.cur>ZM.min+.01){CTRK.applyConstraints({advanced:[{zoom:ZM.min}]});ZM.cur=ZM.min}}catch(_){}
@@ -3567,7 +3551,7 @@ document.documentElement.classList.remove('boot');
     if(!CAM)return;
     const mt=['video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
     let S=CAM;try{if(CV&&CV.captureStream){S=new MediaStream();CV.captureStream(30).getVideoTracks().forEach(t=>S.addTrack(t));CAM.getAudioTracks().forEach(t=>S.addTrack(t))}}catch(_){S=CAM}
-    try{REC=new MediaRecorder(S,Object.assign({videoBitsPerSecond:1000000,audioBitsPerSecond:64000},mt?{mimeType:mt}:{}))}catch(e){camKo();return}
+    try{REC=new MediaRecorder(S,Object.assign({videoBitsPerSecond:S===CAM?1000000:2500000,audioBitsPerSecond:64000},mt?{mimeType:mt}:{}))}catch(e){camKo();return}
     CH=[];REC.ondataavailable=e=>{if(e.data&&e.data.size)CH.push(e.data)};
     const type=(REC.mimeType||mt||'video/webm').split(';')[0];
     REC.onstop=()=>{clearInterval(CTM);const bl=new Blob(CH,{type:type});CH=[];if(bl.size<2000){formPub('Enregistrement trop court, réessaie.');return}
