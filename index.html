@@ -808,7 +808,10 @@ html[data-theme=dark] .pki,html[data-theme=dark] .pki>img{background:#1c1c1c}
 /* === CARTE PRODUIT : la photo couvre TOUTE la case, les infos sont écrites sur la photo === */
 .pk{position:relative;display:block;aspect-ratio:4/5;min-height:0;overflow:hidden;border:0;border-radius:calc(22*var(--u));background:#2b2b2b;contain-intrinsic-size:auto calc(280*var(--u))}
 .pk .pki{position:absolute;inset:0;height:auto!important;width:100%;background:linear-gradient(160deg,#3a3320,#1d1d1d)}
-.pk .pki>img,.pk .pki .sl,.pk .pki .sl img,.pk .pki>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important}
+.pk .pki>img,.pk .pki .sl,.pk .pki>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important}
+.pk .pki .sl{display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory;touch-action:pan-x pan-y}
+.pk .pki .sl>img{position:relative!important;inset:auto!important;flex:0 0 100%!important;width:100%!important;min-width:100%;height:100%!important;object-fit:cover!important;scroll-snap-align:center;scroll-snap-stop:always}
+.pk .pkb{pointer-events:none}.pk .pkb button,.pk .pkb a{pointer-events:auto}
 .pk .pki .pe2{position:absolute;left:0;right:0;top:calc(34*var(--u));text-align:center;font-size:calc(64*var(--u))}
 .pk .pkb{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:calc(46*var(--u)) calc(10*var(--u)) calc(11*var(--u));text-align:center;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 55%,rgba(0,0,0,0) 100%);color:#fff}
 .pk .pkn{color:#fff;font-size:calc(13.5*var(--u));text-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -3523,6 +3526,7 @@ document.documentElement.classList.remove('boot');
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){camKo();return}
     try{CAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:FM,width:{ideal:720},height:{ideal:1280},aspectRatio:{ideal:9/16}},audio:true});NATIVE=false;
       if(!$('cam-v')||pst!=='pick'){CAM.getTracks().forEach(t=>t.stop());CAM=null;return}
+      v.style.opacity='0';v.style.transition='opacity .18s';v.classList.add('cfull');v.classList.remove('cland');setTimeout(()=>{if($('cam-v')===v)v.style.opacity='1'},2200);
       v.srcObject=CAM;v.style.transform=FM==='user'?'scaleX(-1)':'none';v.play().catch(()=>{});
       CTRK=CAM.getVideoTracks()[0];
       const att=ms=>new Promise(r=>setTimeout(r,ms));
@@ -3533,7 +3537,7 @@ document.documentElement.classList.remove('boot');
         const land=v.videoWidth>v.videoHeight;NATIVE=false;if(land){startCrop(v);v.classList.remove('cland')}else{stopCrop();v.classList.remove('cland')}
         {const vr=v.videoWidth/v.videoHeight,sr=innerWidth/innerHeight,cut=1-Math.min(vr,sr)/Math.max(vr,sr);v.classList.toggle('cfull',land||cut<=.08)}
         try{if(ZM&&ZM.cur>ZM.min+.01){CTRK.applyConstraints({advanced:[{zoom:ZM.min}]});ZM.cur=ZM.min}}catch(_){}
-        const m=$('pb-msg');if(m)m.textContent=''}catch(_){}};
+        const m=$('pb-msg');if(m)m.textContent='';v.style.opacity='1'}catch(_){v.style.opacity='1'}};
       v.onloadedmetadata=ajuster;setTimeout(ajuster,700);
       TON=false;ZM=null;let caps={};try{caps=CTRK.getCapabilities?CTRK.getCapabilities():{}}catch(_){}
       const tb=document.querySelector('.ctorch');if(tb&&caps.torch)tb.hidden=false;
