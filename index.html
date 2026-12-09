@@ -3374,9 +3374,29 @@ document.documentElement.classList.remove('boot');
       const d=devId();
       try{const r=await fetch(DB_URL+'/rest/v1/rpc/signaler_video',{method:'POST',headers:{apikey:DB_KEY,Authorization:'Bearer '+DB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:String(v.i).slice(2),p_motif:b.dataset.m,p_device:d})});
         toast(r.ok?'Merci, ODA SHOP va examiner cette vidéo.':'Signalement impossible, réessaie.',2600)}catch(x){toast('Pas de connexion.',2200)}}}
-  function partager(v){
+  /* image jointe au partage (comme TikTok) : image de la vidéo, sinon photo de profil */
+  async function imgPartage(v,av){
+    const blobDe=async u=>{const r=await fetch(u,{mode:'cors'});if(!r.ok)throw 0;return await r.blob()};
+    const tout=(pr,ms)=>Promise.race([pr,new Promise((_,ko)=>setTimeout(ko,ms))]);
+    const toFile=b=>new File([b],'oda-shop.jpg',{type:b.type||'image/jpeg'});
+    try{if(v&&v.img)return toFile(await tout(blobDe(v.img),4000))}catch(e){}
+    try{if(v&&v.vid)return await tout(new Promise((ok,ko)=>{const x=document.createElement('video');x.crossOrigin='anonymous';x.muted=true;x.playsInline=true;x.preload='auto';
+      x.onloadeddata=()=>{try{x.currentTime=Math.min(.5,(x.duration||1)/2)}catch(e){}};
+      x.onseeked=()=>{try{const w=480,h=Math.round(w*(x.videoHeight||16)/(x.videoWidth||9)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(x,0,0,w,h);c.toBlob(b=>{x.removeAttribute('src');b?ok(toFile(b)):ko()},'image/jpeg',.82)}catch(e){ko(e)}};
+      x.onerror=ko;x.src=v.vid}),6000)}catch(e){}
+    try{const a=av||(v&&v.ai);if(a)return toFile(await tout(blobDe(a),4000))}catch(e){}
+    return null}
+  async function partagerImg(titre,texte,url,v,av){
+    const full=texte+(url?'\n'+url:'');
+    try{if(navigator.share){
+      const f=await imgPartage(v,av);
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:titre,text:full});return true}
+      await navigator.share({title:titre,text:texte,url:url||undefined});return true}}catch(e){if(e&&e.name==='AbortError')return true}
+    return false}
+  async function partager(v){
     const t=(v?v.n+' | ':'')+'ODA SHOP Agadez',web=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname),u=web?location.href.split('#')[0]:'';
-    if(navigator.share){navigator.share({title:'ODA SHOP',text:t,url:u||undefined}).catch(()=>{});return}
+    toast('Préparation du partage…',1200);
+    if(await partagerImg('ODA SHOP',t,u,v,''))return;
     window.open('https://wa.me/?text='+encodeURIComponent(t+(u?'\n'+u:'')),'_blank');
   }
   function wa(v){
@@ -3470,7 +3490,7 @@ document.documentElement.classList.remove('boot');
     f.addEventListener('touchcancel',()=>{if(mode===1&&sl)sl.classList.remove('seek');mode=0},{passive:true});
     f.addEventListener('click',e=>{if(Date.now()-dragged<400){e.stopPropagation();e.preventDefault()}},true);
     document.addEventListener('timeupdate',e=>{const v=e.target;if(!v||v.tagName!=='VIDEO')return;const sl=v.closest&&v.closest('.vs');if(!sl||sl.classList.contains('seek'))return;const bar=sl.querySelector('.vprog i');if(bar&&v.duration>0&&isFinite(v.duration))bar.style.width=(v.currentTime/v.duration*100)+'%'},true)})();
-  function majBadges(){appliquerVT();document.querySelectorAll('i[data-vfol]').forEach(i=>{const id=i.dataset.vfol,on=FOL.has(id);i.textContent=on?'✓':'+';i.classList.toggle('ok',on);i.hidden=(id===ME.id)})}
+  function majBadges(){appliquerVT();document.querySelectorAll('i[data-vfol]').forEach(i=>{const id=i.dataset.vfol,on=FOL.has(id);i.textContent=on?'✓':'+';i.classList.toggle('ok',on);i.hidden=(on||id===ME.id)})}
   async function suivre(id){
     if(!tk()){toast('Connecte-toi pour suivre ce compte.',2200);pmode='login';ouvrirPub();return}
     const j=await capi({a:'follow',t:tk(),id:id});if(j.error){toast(j.error,2600);return}
@@ -3928,7 +3948,7 @@ document.documentElement.classList.remove('boot');
     if(t.closest('[data-pswitch]')){switcherComptes();return}
     if(t.closest('[data-ppub]')){ouvrirPub();return}
     if(t.closest('[data-pshare]')){const nm=(tk()&&getL('oda_cn'))||getL('oda_nom')||'ODA SHOP',u=location.origin+location.pathname.replace(/[^/]*$/,''),tx='Retrouve '+nm+' sur ODA SHOP';
-      (navigator.share?navigator.share({title:'ODA SHOP',text:tx,url:u}).catch(()=>{}):navigator.clipboard.writeText(tx+' : '+u).then(()=>toast('Lien copié')).catch(()=>{}));return}
+      partagerImg('ODA SHOP',tx,u,null,myAv()).then(ok=>{if(!ok)navigator.clipboard.writeText(tx+' : '+u).then(()=>toast('Lien copié')).catch(()=>{})});return}
     if(t.closest('[data-pvend]')){ouvrirVendeur();return}
     if(b=t.closest('[data-fl]')){if(!tk()){toast('Connecte-toi pour voir ta liste.',2200);return}listeFol(b.dataset.fl,b.dataset.flid);return}
     if(b=t.closest('[data-ptab]')){const pf=$('pfeed'),st=pf.scrollTop;ptab=b.dataset.ptab;profilVue();const tb=pf.querySelector('.vtabs');pf.scrollTop=Math.min(st,tb?tb.offsetTop:0);return}
