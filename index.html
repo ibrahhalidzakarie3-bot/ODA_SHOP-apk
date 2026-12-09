@@ -1733,6 +1733,12 @@ html,body{overscroll-behavior:none!important;overscroll-behavior-y:none!importan
 .vcam .cfxs i{width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:linear-gradient(135deg,#f5b800,#e0553a 55%,#4a6fe0)}
 .vcam .cfxs .on i{border-color:#f5b800;box-shadow:0 0 0 2px #f5b800}.vcam .cfxs .on span{color:#f5b800}
 .vcam .cmsg{bottom:calc(160px + env(safe-area-inset-bottom))}
+.vcam .cdur{position:absolute;left:0;right:0;bottom:calc(128px + env(safe-area-inset-bottom));z-index:3;display:flex;justify-content:center;gap:6px}
+.vcam .cdur button{border:0;background:none;color:rgba(255,255,255,.8);font-size:15px;font-weight:800;padding:7px 14px;border-radius:20px;text-shadow:0 1px 3px #000}
+.vcam .cdur button.on{background:rgba(255,255,255,.92);color:#111;text-shadow:none}
+.vcam .ccount{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;font-size:140px;font-weight:900;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6);pointer-events:none}
+.vcam .cfxs{bottom:calc(185px + env(safe-area-inset-bottom))!important}
+.vcam .cmsg{bottom:calc(190px + env(safe-area-inset-bottom))!important}
 </style>
 </head>
 <body class="lock">
@@ -3066,12 +3072,19 @@ document.documentElement.classList.remove('boot');
   }
   const rejouer=()=>{const sl=$('vf').children[actif],v=sl&&sl.querySelector('video');if(v&&$('vacc').hidden&&$('vsel').hidden&&!$('v-video').hidden)v.play().catch(()=>{})};
   window.majVideos=()=>{if(!$('v-video').hidden){if(!ordreFait&&VIDEOS.length){ordreFait=true;ordreNeuf();actif=0;rendre(true);const f=$('vf');if(f)f.scrollTop=0}else rendre();if(!$('vacc').hidden)compte()}else sig=''};
-  let ordreFait=false;
+  let ordreFait=false,RESORT=false,KEEPST=0,QUITTE=0;
+  $('vf').addEventListener('scroll',()=>{if(!$('v-video').hidden&&!PFILT)KEEPST=$('vf').scrollTop},{passive:true});
   window.vidVue=on=>{
-    if(on){const pf=PFONCE&&RANK;if(!PFONCE)PFILT=null;PFONCE=false;ordreFait=!!VIDEOS.length;if(!pf)ordreNeuf();actif=0;rendre(true);$('vf').scrollTop=0;const sl=$('vf').firstElementChild;if(sl){$('vf').scrollTop=sl.offsetTop;const v=sl.querySelector('video');if(v&&!ECO()){charger(sl);jouer(v)}else if(sl)sl.classList.add('paused')}}
+    if(on&&!PFONCE&&ordreFait&&!RESORT&&$('vf').children.length){PFILT=null;appliquerPF();$('vf').scrollTop=KEEPST;rejouer();setTimeout(()=>{$('vf').scrollTop=KEEPST;rejouer()},60);return} /* retour d'un autre onglet : on ne rafraîchit pas */
+    if(on){RESORT=false;const pf=PFONCE&&RANK;if(!PFONCE)PFILT=null;PFONCE=false;ordreFait=!!VIDEOS.length;if(!pf)ordreNeuf();actif=0;rendre(true);$('vf').scrollTop=0;const sl=$('vf').firstElementChild;if(sl){$('vf').scrollTop=sl.offsetTop;const v=sl.querySelector('video');if(v&&!ECO()){charger(sl);jouer(v)}else if(sl)sl.classList.add('paused')}}
     else{vids().forEach(v=>v.pause());$('vacc').hidden=true;$('vsel').hidden=true;PFILT=null;appliquerPF()}
   };
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)vids().forEach(v=>v.pause());else rejouer()});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){QUITTE=Date.now();vids().forEach(v=>v.pause());return}
+    /* retour dans l'application après une vraie absence : les vidéos déjà vues repartent tout en bas */
+    if(QUITTE&&Date.now()-QUITTE>15000&&ordreFait){RESORT=true;
+      if(!$('v-video').hidden&&$('vacc').hidden&&$('vsel').hidden&&!PFILT){window.vidVue(true);return}}
+    rejouer()});
   let PFILT=null,PFONCE=false,PFBACK='',PFSC=0;
   const retrouver=(box,sel)=>{if(!box)return;box.scrollTop=PFSC;const t=box.querySelector('['+sel+'="'+actif+'"]');if(t){const r=t.getBoundingClientRect(),q=box.getBoundingClientRect();if(r.top<q.top+60||r.bottom>q.bottom-20)t.scrollIntoView({block:'center'})}};
   let PFLIST=null;
@@ -3558,14 +3571,15 @@ document.documentElement.classList.remove('boot');
     if(pst==='done')return PPH?'<div class="vsf pctr">'+dots(3)+'<div class="pbig-ico">'+IC.check(40)+'</div><h2>Photo publiée !</h2><p>Elle est maintenant dans l’onglet Photos de ton profil vendeur.</p><button class="go" type="button" id="pb-see">Voir mon profil</button><button class="lnk" type="button" data-pagain>Publier autre chose</button></div>':'<div class="vsf pctr">'+dots(3)+'<div class="pbig-ico">'+IC.check(40)+'</div><h2>Vidéo publiée !</h2><p>Elle est maintenant visible par tout le monde dans l’onglet Vidéos.</p><button class="go" type="button" id="pb-see">'+(VMODE?'Voir mon profil':'▶ Voir dans Vidéos')+'</button><button class="lnk" type="button" data-pagain>Publier une autre vidéo</button></div>';
     return '<div class="vcam"><video id="cam-v" autoplay muted playsinline></video><div class="vsh"></div>'+
       '<button type="button" class="cx" data-vpback aria-label="Fermer">'+IC.x(22)+'</button><div class="czm" id="cam-z" hidden></div><div class="ctm" id="cam-t" hidden></div>'+
-      '<div class="crail"><button type="button" class="crb" data-cflip aria-label="Retourner"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg><span>Retourner</span></button><button type="button" class="crb ctorch" data-ctorch aria-label="Flash" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Flash</span></button></div>'+
+      '<div class="crail"><button type="button" class="crb" data-cflip aria-label="Retourner"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg><span>Retourner</span></button><button type="button" class="crb" data-ctmr aria-label="Minuterie"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span id="cam-tmr">'+(TMR?TMR+' s':'Minuterie')+'</span></button><button type="button" class="crb ctorch" data-ctorch aria-label="Flash" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Flash</span></button></div>'+
       '<div class="cmsg" id="pb-msg">'+esc(msg||'')+'</div>'+
       '<div class="cfxs" id="cam-fxs" hidden>'+FXL.map(f=>'<button type="button" data-cfx="'+f[0]+'" class="'+(FX===f[0]?'on':'')+'"><i style="filter:'+(f[1]||'none')+'"></i><span>'+f[2]+'</span></button>').join('')+'</div>'+
+      '<div class="cdur">'+[[15,'15 s'],[60,'60 s'],[180,'3 min']].map(d=>'<button type="button" data-cdur="'+d[0]+'" class="'+(CMAX===d[0]?'on':'')+'">'+d[1]+'</button>').join('')+'</div>'+
       '<div class="cbar"><button type="button" class="cside" data-cfxo aria-label="Effets"><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"/><circle cx="15.5" cy="9" r="5.5"/><circle cx="12.2" cy="15" r="5.5"/></svg></i><span>Effets</span></button>'+
       '<button type="button" class="crec" id="cam-rec" data-crec aria-label="Filmer"><i></i></button><label class="cside" id="cam-fb" for="pb-c" hidden aria-label="Filmer"><i>'+IC.video(26)+'</i><span>Filmer</span></label><input type="file" id="pb-c" accept="video/*" capture="environment" hidden>'+
       '<label class="cside cimp" for="pb-f" aria-label="Importer"><i>'+IC.gallery(26)+'</i><span>Importer</span></label><input type="file" id="pb-f" accept="video/mp4,video/webm,video/quicktime,video/3gpp,video/x-matroska,.mp4,.mov,.webm,.3gp,.mkv'+(VMODE?',image/*':'')+'" hidden></div></div>';
   }
-  let FX='none';const FXL=[['none','','Normal'],['vif','saturate(1.5) contrast(1.08)','Vif'],['chaud','sepia(.3) saturate(1.3) hue-rotate(-12deg)','Chaud'],['froid','saturate(1.1) hue-rotate(18deg) brightness(1.03)','Froid'],['nb','grayscale(1)','N&B'],['vintage','sepia(.55) contrast(.95) brightness(1.05)','Vintage'],['doux','brightness(1.1) contrast(.9) saturate(1.1)','Doux']];
+  let CMAX=180,TMR=0;let FX='none';const FXL=[['none','','Normal'],['vif','saturate(1.5) contrast(1.08)','Vif'],['chaud','sepia(.3) saturate(1.3) hue-rotate(-12deg)','Chaud'],['froid','saturate(1.1) hue-rotate(18deg) brightness(1.03)','Froid'],['nb','grayscale(1)','N&B'],['vintage','sepia(.55) contrast(.95) brightness(1.05)','Vintage'],['doux','brightness(1.1) contrast(.9) saturate(1.1)','Doux']];
   const FXC=()=>{const f=FXL.find(z=>z[0]===FX);return f?f[1]:''};
   const FXOK=(()=>{try{return 'filter' in CanvasRenderingContext2D.prototype}catch(e){return false}})();
   let CAM=null,REC=null,CH=[],CT=0,CTM=null,FM='user',CTRK=null,ZM=null,TON=false,NATIVE=false;
@@ -3616,7 +3630,7 @@ document.documentElement.classList.remove('boot');
     REC.onstop=()=>{clearInterval(CTM);const bl=new Blob(CH,{type:type});CH=[];if(bl.size<2000){formPub('Enregistrement trop court, réessaie.');return}
       const f=new File([bl],'oda.'+(/mp4/.test(type)?'mp4':'webm'),{type:type});f.cam=true;f.dur=CT;stopCam();libPU();PF=f;PU=URL.createObjectURL(f);ED=edNew();pst='editor';formPub()};
     REC.start(1000);CT=0;const t=$('cam-t'),r=$('cam-rec');if(t){t.hidden=false;t.textContent='0:00'}if(r)r.classList.add('on');
-    CTM=setInterval(()=>{CT++;const t=$('cam-t');if(t)t.textContent=Math.floor(CT/60)+':'+String(CT%60).padStart(2,'0');if(CT>=MAXS&&REC&&REC.state==='recording')REC.stop()},1000)}
+    CTM=setInterval(()=>{CT++;const t=$('cam-t');if(t)t.textContent=Math.floor(CT/60)+':'+String(CT%60).padStart(2,'0');if(CT>=Math.min(CMAX,MAXS)&&REC&&REC.state==='recording')REC.stop()},1000)}
   window.ouvrirPubV=()=>{VMODE=true;resetPub();formPub();$('vpub').hidden=false;$('vpub').scrollTop=0};
   window.ouvrirPub=()=>{VMODE=false;resetPub();formPub();$('vpub').hidden=false;$('vpub').scrollTop=0};
   (function(){const nz=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),q=$('vsq'),R=$('vres');
@@ -3817,7 +3831,13 @@ document.documentElement.classList.remove('boot');
     libPU();PF=f;PU=URL.createObjectURL(f);ED=edNew();pst='editor';formPub();$('vpub').scrollTop=0});
   $('vpub').addEventListener('click',async e=>{const t=e.target;
     if(t.closest('[data-vpback]')){if(pst==='photo'){resetPub();formPub();return}if(ptk()&&pst==='editor'){resetPub();formPub();return}if(pst==='edit'){pst='editor';formPub();return}if(pst==='send')return;fermerPub();return}
-    if(t.closest('[data-crec]')){if(NATIVE&&!REC){const pc=$('pb-c');if(pc)pc.click();return}recCam();return}
+    {const d=t.closest('[data-cdur]');if(d){if(REC)return;CMAX=+d.dataset.cdur;document.querySelectorAll('[data-cdur]').forEach(x=>x.classList.toggle('on',x===d));return}}
+    if(t.closest('[data-ctmr]')){if(REC)return;TMR=TMR===0?3:TMR===3?10:0;const sp=$('cam-tmr');if(sp)sp.textContent=TMR?TMR+' s':'Minuterie';return}
+    if(t.closest('[data-crec]')){if(NATIVE&&!REC){const pc=$('pb-c');if(pc)pc.click();return}
+      if(!REC&&TMR){if(window.__cdn)return;let n=TMR;const o=document.createElement('div');o.className='ccount';o.textContent=n;$('cam-v').parentNode.appendChild(o);
+        window.__cdn=setInterval(()=>{n--;if(n<=0||!$('cam-v')){clearInterval(window.__cdn);window.__cdn=0;o.remove();if($('cam-v')&&pst==='pick')recCam();return}o.textContent=n},1000);return}
+      if(window.__cdn){clearInterval(window.__cdn);window.__cdn=0;const o=document.querySelector('.ccount');if(o)o.remove();return}
+      recCam();return}
     if(t.closest('[data-cfxo]')){const b=$('cam-fxs');if(!FXOK&&!/android/i.test(navigator.userAgent)){toast('Effets bientôt disponibles sur ton téléphone',2200);return}if(b)b.hidden=!b.hidden;return}
     {const fb=t.closest('[data-cfx]');if(fb){FX=fb.dataset.cfx;const v=$('cam-v');if(v){v.style.filter=FXC()||'';if(FXOK&&(FX!=='none'||CV)&&v.videoWidth){const vr=v.videoWidth/v.videoHeight,sr=innerWidth/innerHeight;if(FX!=='none'||(sr<vr&&1-sr/vr>.02)||v.videoWidth>v.videoHeight)startCrop(v);else stopCrop()}}document.querySelectorAll('[data-cfx]').forEach(x=>x.classList.toggle('on',x===fb));return}}
     if(t.closest('[data-ctorch]')){torche();return}
