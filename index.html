@@ -1715,6 +1715,25 @@ html,body{overscroll-behavior:none!important;overscroll-behavior-y:none!importan
 #pask .pmsg{margin:12px 0 0;font-size:13.5px;line-height:1.4;color:#555;text-align:center}#pask .pmsg.err{color:#b42318;font-weight:700}
 #pwv{position:fixed;inset:0;z-index:311;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px}#pwv[hidden]{display:none}#pwv .gbox{max-width:360px;width:100%}
 </style>
+<style id="cam2">
+.vcam video,.vcam video.fit,.vcam video.cland{object-fit:cover!important}
+.vcam .vsh{background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 18%,transparent 62%,rgba(0,0,0,.55))}
+.vcam .cx{top:calc(14px + env(safe-area-inset-top));left:14px;background:none;width:46px;height:46px}
+.vcam .crail{position:absolute;top:calc(14px + env(safe-area-inset-top));right:10px;z-index:3;display:flex;flex-direction:column;gap:18px}
+.vcam .crb{border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12.5px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.7);padding:0;width:70px}
+.vcam .crb[hidden]{display:none}.vcam .crb.on{color:#f5b800}
+.vcam .ctorch{position:static;width:70px;height:auto;border-radius:0;background:none}
+.vcam .cbar{bottom:calc(26px + env(safe-area-inset-bottom));padding:0 18px;justify-content:space-between}
+.vcam .cside{display:flex;flex-direction:column;align-items:center;gap:6px;width:78px;border:0;background:none;color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.7);cursor:pointer}
+.vcam .cside i{width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.2);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-style:normal;color:#fff;backdrop-filter:blur(6px)}
+.vcam .cside[hidden]{display:none}
+.vcam .cfxs{position:absolute;left:0;right:0;bottom:calc(150px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:12px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+.vcam .cfxs[hidden]{display:none}.vcam .cfxs::-webkit-scrollbar{display:none}
+.vcam .cfxs button{flex:none;border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:700;text-shadow:0 1px 3px #000}
+.vcam .cfxs i{width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:linear-gradient(135deg,#f5b800,#e0553a 55%,#4a6fe0)}
+.vcam .cfxs .on i{border-color:#f5b800;box-shadow:0 0 0 2px #f5b800}.vcam .cfxs .on span{color:#f5b800}
+.vcam .cmsg{bottom:calc(160px + env(safe-area-inset-bottom))}
+</style>
 </head>
 <body class="lock">
 
@@ -3538,17 +3557,23 @@ document.documentElement.classList.remove('boot');
     if(pst==='send')return '<div class="vsf pctr">'+dots(3)+'<div class="pbig-ico">⏳</div><h2>Publication en cours…</h2><p>Ne ferme pas cette page, l’allègement peut prendre un moment.</p><div class="pbar"><i id="pb-bi"></i></div><div class="vmsg" id="pb-msg" style="color:#555"></div></div>';
     if(pst==='done')return PPH?'<div class="vsf pctr">'+dots(3)+'<div class="pbig-ico">'+IC.check(40)+'</div><h2>Photo publiée !</h2><p>Elle est maintenant dans l’onglet Photos de ton profil vendeur.</p><button class="go" type="button" id="pb-see">Voir mon profil</button><button class="lnk" type="button" data-pagain>Publier autre chose</button></div>':'<div class="vsf pctr">'+dots(3)+'<div class="pbig-ico">'+IC.check(40)+'</div><h2>Vidéo publiée !</h2><p>Elle est maintenant visible par tout le monde dans l’onglet Vidéos.</p><button class="go" type="button" id="pb-see">'+(VMODE?'Voir mon profil':'▶ Voir dans Vidéos')+'</button><button class="lnk" type="button" data-pagain>Publier une autre vidéo</button></div>';
     return '<div class="vcam"><video id="cam-v" autoplay muted playsinline></video><div class="vsh"></div>'+
-      '<button type="button" class="cx" data-vpback aria-label="Fermer">'+IC.x(22)+'</button><button type="button" class="ctorch" data-ctorch aria-label="Lampe" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></button><div class="czm" id="cam-z" hidden></div><div class="ctm" id="cam-t" hidden></div>'+
+      '<button type="button" class="cx" data-vpback aria-label="Fermer">'+IC.x(22)+'</button><div class="czm" id="cam-z" hidden></div><div class="ctm" id="cam-t" hidden></div>'+
+      '<div class="crail"><button type="button" class="crb" data-cflip aria-label="Retourner"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg><span>Retourner</span></button><button type="button" class="crb ctorch" data-ctorch aria-label="Flash" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Flash</span></button></div>'+
       '<div class="cmsg" id="pb-msg">'+esc(msg||'')+'</div>'+
-      '<div class="cbar"><label class="cgal" for="pb-f" aria-label="Galerie"><i>'+IC.gallery(26)+'</i></label><input type="file" id="pb-f" accept="video/mp4,video/webm,video/quicktime,video/3gpp,video/x-matroska,.mp4,.mov,.webm,.3gp,.mkv'+(VMODE?',image/*':'')+'" hidden>'+
-      '<button type="button" class="crec" id="cam-rec" data-crec aria-label="Filmer"><i></i></button><label class="cgal" id="cam-fb" for="pb-c" hidden aria-label="Filmer"><i>'+IC.video(26)+'</i></label><input type="file" id="pb-c" accept="video/*" capture="environment" hidden><button type="button" class="cflip2" data-cflip aria-label="Changer de caméra"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><path d="M9.5 13.5a2.7 2.7 0 0 1 4.6-1.6M14.5 13.5a2.7 2.7 0 0 1-4.6 1.6"/><path d="M14.2 10.6v1.5h-1.5M9.8 16.4v-1.5h1.5"/></svg></button></div></div>';
+      '<div class="cfxs" id="cam-fxs" hidden>'+FXL.map(f=>'<button type="button" data-cfx="'+f[0]+'" class="'+(FX===f[0]?'on':'')+'"><i style="filter:'+(f[1]||'none')+'"></i><span>'+f[2]+'</span></button>').join('')+'</div>'+
+      '<div class="cbar"><button type="button" class="cside" data-cfxo aria-label="Effets"><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"/><circle cx="15.5" cy="9" r="5.5"/><circle cx="12.2" cy="15" r="5.5"/></svg></i><span>Effets</span></button>'+
+      '<button type="button" class="crec" id="cam-rec" data-crec aria-label="Filmer"><i></i></button><label class="cside" id="cam-fb" for="pb-c" hidden aria-label="Filmer"><i>'+IC.video(26)+'</i><span>Filmer</span></label><input type="file" id="pb-c" accept="video/*" capture="environment" hidden>'+
+      '<label class="cside cimp" for="pb-f" aria-label="Importer"><i>'+IC.gallery(26)+'</i><span>Importer</span></label><input type="file" id="pb-f" accept="video/mp4,video/webm,video/quicktime,video/3gpp,video/x-matroska,.mp4,.mov,.webm,.3gp,.mkv'+(VMODE?',image/*':'')+'" hidden></div></div>';
   }
+  let FX='none';const FXL=[['none','','Normal'],['vif','saturate(1.5) contrast(1.08)','Vif'],['chaud','sepia(.3) saturate(1.3) hue-rotate(-12deg)','Chaud'],['froid','saturate(1.1) hue-rotate(18deg) brightness(1.03)','Froid'],['nb','grayscale(1)','N&B'],['vintage','sepia(.55) contrast(.95) brightness(1.05)','Vintage'],['doux','brightness(1.1) contrast(.9) saturate(1.1)','Doux']];
+  const FXC=()=>{const f=FXL.find(z=>z[0]===FX);return f?f[1]:''};
+  const FXOK=(()=>{try{return 'filter' in CanvasRenderingContext2D.prototype}catch(e){return false}})();
   let CAM=null,REC=null,CH=[],CT=0,CTM=null,FM='user',CTRK=null,ZM=null,TON=false,NATIVE=false;
   let CV=null,CVT=0;
   function stopCrop(){clearInterval(CVT);CVT=0;CV=null}
   function startCrop(v){stopCrop();const R0=(v.clientWidth&&v.clientHeight)?v.clientWidth/v.clientHeight:innerWidth/innerHeight,R=Math.max(.4,Math.min(.5625,R0)),sh0=v.videoHeight,ch=Math.max(2,Math.round(Math.min(sh0,1280)/2)*2),cw=Math.max(2,Math.round(ch*R/2)*2);
     const c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d');CV=c;
-    CVT=setInterval(()=>{try{const sh=v.videoHeight,sw=Math.round(sh*R);if(!sh)return;x.drawImage(v,(v.videoWidth-sw)/2,0,sw,sh,0,0,cw,ch)}catch(_){}},33)}
+    CVT=setInterval(()=>{try{const sh=v.videoHeight,sw=Math.min(v.videoWidth,Math.round(sh*R));if(!sh)return;x.filter=(FXOK&&FXC())||'none';x.drawImage(v,(v.videoWidth-sw)/2,0,sw,sh,0,0,cw,ch)}catch(_){}},33)}
   function stopCam(){stopCrop();try{if(REC&&REC.state!=='inactive'){REC.onstop=null;REC.stop()}}catch(e){}REC=null;clearInterval(CTM);if(CAM){try{CAM.getTracks().forEach(t=>t.stop())}catch(e){}CAM=null}}
   async function startCam(){
     const v=$('cam-v');if(!v)return;
@@ -3556,15 +3581,16 @@ document.documentElement.classList.remove('boot');
     try{CAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:FM,width:{ideal:720},height:{ideal:1280},aspectRatio:{ideal:9/16}},audio:true});NATIVE=false;
       if(!$('cam-v')||pst!=='pick'){CAM.getTracks().forEach(t=>t.stop());CAM=null;return}
       v.style.opacity='0';v.style.transition='opacity .18s';v.classList.add('cfull');v.classList.remove('cland');setTimeout(()=>{if($('cam-v')===v)v.style.opacity='1'},2200);
-      v.srcObject=CAM;v.style.transform=FM==='user'?'scaleX(-1)':'none';v.play().catch(()=>{});
+      v.srcObject=CAM;v.style.transform=FM==='user'?'scaleX(-1)':'none';v.style.filter=FXC()||'';v.play().catch(()=>{});
       CTRK=CAM.getVideoTracks()[0];
       const att=ms=>new Promise(r=>setTimeout(r,ms));
       const ajuster=async()=>{try{if(!v.videoWidth||!CTRK)return;
         if(v.videoWidth>v.videoHeight){const w=v.videoWidth,h=v.videoHeight;
           for(const c of [{width:{exact:h},height:{exact:w}},{width:{ideal:h},height:{ideal:w},aspectRatio:{ideal:h/w}}]){try{await CTRK.applyConstraints(c);await att(500);if(v.videoWidth<=v.videoHeight)break}catch(_){}}}
         if(v.videoWidth>v.videoHeight&&v.videoHeight<1000){try{await CTRK.applyConstraints({width:{ideal:1920},height:{ideal:1080}});await att(600)}catch(_){}}
-        const land=v.videoWidth>v.videoHeight;NATIVE=false;if(land){startCrop(v);v.classList.remove('cland')}else{stopCrop();v.classList.remove('cland')}
-        {const vr=v.videoWidth/v.videoHeight,sr=innerWidth/innerHeight,cut=1-Math.min(vr,sr)/Math.max(vr,sr);v.classList.toggle('cfull',land||cut<=.08)}
+        const land=v.videoWidth>v.videoHeight;NATIVE=false;
+        {const vr=v.videoWidth/v.videoHeight,sr=innerWidth/innerHeight,cut=1-Math.min(vr,sr)/Math.max(vr,sr);
+         if(land||(cut>.02&&sr<vr)||(FX!=='none'&&FXOK))startCrop(v);else stopCrop();v.classList.remove('cland');v.classList.add('cfull')}
         try{if(ZM&&ZM.cur>ZM.min+.01){CTRK.applyConstraints({advanced:[{zoom:ZM.min}]});ZM.cur=ZM.min}}catch(_){}
         const m=$('pb-msg');if(m)m.textContent='';v.style.opacity='1'}catch(_){v.style.opacity='1'}};
       v.onloadedmetadata=ajuster;setTimeout(ajuster,700);
@@ -3792,6 +3818,8 @@ document.documentElement.classList.remove('boot');
   $('vpub').addEventListener('click',async e=>{const t=e.target;
     if(t.closest('[data-vpback]')){if(pst==='photo'){resetPub();formPub();return}if(ptk()&&pst==='editor'){resetPub();formPub();return}if(pst==='edit'){pst='editor';formPub();return}if(pst==='send')return;fermerPub();return}
     if(t.closest('[data-crec]')){if(NATIVE&&!REC){const pc=$('pb-c');if(pc)pc.click();return}recCam();return}
+    if(t.closest('[data-cfxo]')){const b=$('cam-fxs');if(!FXOK&&!/android/i.test(navigator.userAgent)){toast('Effets bientôt disponibles sur ton téléphone',2200);return}if(b)b.hidden=!b.hidden;return}
+    {const fb=t.closest('[data-cfx]');if(fb){FX=fb.dataset.cfx;const v=$('cam-v');if(v){v.style.filter=FXC()||'';if(FXOK&&(FX!=='none'||CV)&&v.videoWidth){const vr=v.videoWidth/v.videoHeight,sr=innerWidth/innerHeight;if(FX!=='none'||(sr<vr&&1-sr/vr>.02)||v.videoWidth>v.videoHeight)startCrop(v);else stopCrop()}}document.querySelectorAll('[data-cfx]').forEach(x=>x.classList.toggle('on',x===fb));return}}
     if(t.closest('[data-ctorch]')){torche();return}
     if(t.closest('[data-cflip]')){FM=FM==='user'?'environment':'user';formPub();return}
     let tg=t.closest('[data-tag]');if(tg){const d=$('pb-d');if(d){const x=tg.dataset.tag;if(!d.value.includes(x)){d.value=(d.value.trim()+' '+x+' ').trimStart().slice(0,200)}d.focus()}return}
