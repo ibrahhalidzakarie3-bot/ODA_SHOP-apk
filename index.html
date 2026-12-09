@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<link rel="preconnect" href="https://svnpllwupkfxgmxvankl.supabase.co" crossorigin><link rel="preconnect" href="https://oda-video.ibrahhalidzakarie3.workers.dev" crossorigin><link rel="preconnect" href="https://oda-photos.ibrahhalidzakarie3.workers.dev" crossorigin>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover, interactive-widget=overlays-content">
 <title>ODA SHOP</title>
@@ -344,7 +345,7 @@ body.lock.sr .search{display:block;height:46px;margin:0;font-size:13.5px}
 .sl::-webkit-scrollbar{display:none}
 .sl>img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;cursor:zoom-in}
 .pn{position:absolute;right:8px;bottom:8px;background:rgba(15,15,15,.8);color:var(--y2);font-size:11px;font-weight:800;padding:3px 8px;border-radius:10px;pointer-events:none;z-index:2}
-#zs{display:flex;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#zs{display:flex;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;direction:rtl}#zs img{direction:ltr}
 #zs[hidden]{display:none}
 #zs img{flex:0 0 100%;max-width:100%;max-height:70vh;object-fit:contain;scroll-snap-align:center}
 #imm{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.8);display:flex;align-items:flex-end;justify-content:center}
@@ -810,7 +811,8 @@ html[data-theme=dark] .pki,html[data-theme=dark] .pki>img{background:#1c1c1c}
 .pk .pki{position:absolute;inset:0;height:auto!important;width:100%;background:linear-gradient(160deg,#3a3320,#1d1d1d)}
 .pk .pki>img,.pk .pki .sl,.pk .pki>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important}
 .pk .pki .sl{display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory;touch-action:pan-x pan-y}
-.pk .pki .sl>img{position:relative!important;inset:auto!important;flex:0 0 100%!important;width:100%!important;min-width:100%;height:100%!important;object-fit:cover!important;scroll-snap-align:center;scroll-snap-stop:always}
+.pk .pki .sl{direction:rtl}
+.pk .pki .sl>img{direction:ltr;position:relative!important;inset:auto!important;flex:0 0 100%!important;width:100%!important;min-width:100%;height:100%!important;object-fit:cover!important;scroll-snap-align:center;scroll-snap-stop:always}
 .pk .pkb{pointer-events:none}.pk .pkb button,.pk .pkb a{pointer-events:auto}
 .pk .pki .pe2{position:absolute;left:0;right:0;top:calc(34*var(--u));text-align:center;font-size:calc(64*var(--u))}
 .pk .pkb{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:calc(46*var(--u)) calc(10*var(--u)) calc(11*var(--u));text-align:center;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 55%,rgba(0,0,0,0) 100%);color:#fff}
@@ -819,6 +821,7 @@ html[data-theme=dark] .pki,html[data-theme=dark] .pki>img{background:#1c1c1c}
 .pk .pkd{color:#e2e2e2;font-size:calc(10.5*var(--u))}
 .pk .pks{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.55)}
 .pk .pcode,.pk .ptag,.pk .pn{z-index:4}
+.pk .pki .pn{top:36px!important;bottom:auto!important;right:8px!important;left:auto!important;font-size:10px!important;padding:2px 7px!important;min-width:0!important;width:auto!important;height:auto!important;border:0!important;border-radius:9px!important;background:rgba(15,15,15,.7)!important;line-height:1.2!important}
 html[data-theme=dark] .pk .pkn{color:#fff}html[data-theme=dark] .pk .pkd{color:#ddd}html[data-theme=dark] .pk .pkp{color:#FFC400}
 
 /* case « Maison Longrich » : la photo couvre toute la case */
@@ -2078,7 +2081,8 @@ const cdn=u=>{if(!VIDOK||typeof u!=='string')return u;const m=TGRE.exec(u);retur
 async function pingVid(){try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),2500);const r=await fetch(VID_BASE+'/?ping=1',{signal:ac.signal,cache:'no-store'});clearTimeout(to);const j=await r.json();VIDOK=!!(r.ok&&j&&j.ok)}catch(e){VIDOK=false}try{localStorage.setItem('oda_vidok',VIDOK?'1':'0')}catch(e){}}
 function appliquerBase(rows,info){
   if(info&&info.whatsapp){const d=String(info.whatsapp).replace(/\D/g,'');if(d.length>=8)NUM=d}
-  const indispo=REGION==='agadez'?!!(info&&info.active===false):(rows.length===0||!!(info&&info.active===false));
+  const indispo=REGION==='agadez'?!!(info&&info.active===false):true; // autres régions : vidéos + comptes oui, produits non
+  if(REGION!=='agadez')rows=[];
   REG_ETAT=indispo?'non':'ok';document.body.classList.toggle('indispo',indispo);
   if(REGION!=='agadez'){TRAVAUX.length=0;TRANSP.length=0}
   const par={};
@@ -2107,7 +2111,11 @@ function prechauffer(rows){
   setTimeout(next,6000)}
 let pingFait=false;
 async function chargerBase(){
-  if(!pingFait){pingFait=true;if(!VIDOK)await pingVid();else pingVid()}
+  if(!pingFait){pingFait=true;
+    let c0=null;try{c0=JSON.parse(localStorage.getItem('oda_db_'+REGION)||'null')}catch(e){}
+    if(c0&&c0.rows&&c0.rows.length){try{appliquerBase(c0.rows,c0.info||null);neufEtat='ok';if(cur===0)showService(0);bnames(si)}catch(e){}
+      const v0=VIDOK;pingVid().then(()=>{if(VIDOK!==v0){lastSig='';chargerBase()}})}
+    else{if(!VIDOK)await pingVid();else pingVid()}}
   try{
     const hd={cache:'no-cache',headers:{apikey:DB_KEY,Authorization:'Bearer '+DB_KEY}};
     const [r,ri]=await Promise.all([fetch(DB_URL+'/rest/v1/products?select=id,name,description,price,sell_price,photo,image_url,section,code,status,video_url,photos,sous_categorie,seller_code,abonnement_fin,auteur,client_id,vues,nb_comm,nb_likes,epingle,auteur_img,auteur_cert&region=eq.'+REGION+'&order=created_at.desc&limit=500',hd),
@@ -2631,14 +2639,14 @@ document.addEventListener('click',e=>{
   const p=allItems().find(x=>x.i===im.dataset.zoom);
   if(p&&p.imgs&&p.imgs.length>1){const k=p.imgs.indexOf(im.getAttribute('src'));
     $('zs').innerHTML=p.imgs.map(u=>'<img src="'+esc(u)+'" alt="">').join('');$('zs').hidden=false;$('zimg').hidden=true;
-    $('zoom').hidden=false;$('zs').scrollLeft=Math.max(0,k)*$('zs').clientWidth;
+    $('zoom').hidden=false;$('zs').scrollLeft=-Math.max(0,k)*$('zs').clientWidth;
   }else{$('zs').hidden=true;$('zimg').hidden=false;$('zimg').src=im.src;}
   $('zcap').innerText=p?p.n+(p.p>0?' · '+fmt(p.p):'')+(p.d?'\n'+p.d:''):'';
   $('zoom').hidden=false;
 });
 $('zoom').onclick=()=>{$('zoom').hidden=true};
 document.addEventListener('scroll',e=>{const t=e.target;if(!t.classList||!t.classList.contains('sl'))return;
-  const n=t.querySelectorAll('img').length,k=Math.round(t.scrollLeft/t.clientWidth)+1,b=t.parentNode.querySelector('.pn');if(b)b.textContent=Math.min(k,n)+'/'+n},true);
+  const n=t.querySelectorAll('img').length,k=Math.round(Math.abs(t.scrollLeft)/t.clientWidth)+1,b=t.parentNode.querySelector('.pn');if(b)b.textContent=Math.min(k,n)+'/'+n},true);
 document.addEventListener('error',e=>{
   const im=e.target;
   if(im&&im.tagName==='IMG'&&im.matches('.pc>img,.pki>img,.sl>img')){const d=document.createElement('div');d.className='pe2';d.textContent=im.dataset.e||'🛍️';im.replaceWith(d)}
@@ -3062,7 +3070,7 @@ document.documentElement.classList.remove('boot');
     PFILT=null;appliquerPF();$('vacc').hidden=false;retrouver($('vacc'),'data-vgo');setTimeout(()=>retrouver($('vacc'),'data-vgo'),200)};
   function aller(v){$('vacc').hidden=true;const k=LV.indexOf(v),sl=$('vf').children[k];if(sl){$('vf').scrollTo({top:sl.offsetTop})}}
   function compte(){
-    const pf=prof(cur),own=LV.filter(v=>keyOf(v)===cur).sort((a,b)=>(b.ep||0)-(a.ep||0)),mine=LV.filter(v=>likes.includes(v.i)),G=own;
+    const pf=prof(cur),own=LV.filter(v=>keyOf(v)===cur).sort((a,b)=>(b.ep||0)-(a.ep||0)||VIDEOS.indexOf(a)-VIDEOS.indexOf(b)),mine=LV.filter(v=>likes.includes(v.i)),G=own;
     const cid=String(cur).startsWith('u:')?((own.find(v=>v.cid)||{}).cid||CIDN[String(cur).slice(2)]||''):'',S=cid?(cid===ME.id?ME:(STAT[cid]||{})):null;
     const grid=G.length?G.map(v=>'<button type="button" data-vgo="'+LV.indexOf(v)+'">'+(v.img?'<img src="'+esc(v.img)+'" alt="" loading="lazy">':'<video muted playsinline preload="metadata" src="'+esc(v.vid)+'#t=0.2"></video>')+(v.ep?'<b class="pinb">'+IC.pin(12)+' Épinglée</b>':'')+'<em>'+IC.eye(13)+' '+nbv(v.vw)+'</em><span>'+esc(v.n)+'</span></button>').join('')
       :'<div class="vgn">'+'Aucune vidéo pour le moment.'+'</div>';
