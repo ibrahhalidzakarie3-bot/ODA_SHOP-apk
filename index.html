@@ -3056,7 +3056,8 @@ document.documentElement.classList.remove('boot');
   let PFILT=null,PFONCE=false,PFBACK='',PFSC=0;
   const retrouver=(box,sel)=>{if(!box)return;box.scrollTop=PFSC;const t=box.querySelector('['+sel+'="'+actif+'"]');if(t){const r=t.getBoundingClientRect(),q=box.getBoundingClientRect();if(r.top<q.top+60||r.bottom>q.bottom-20)t.scrollIntoView({block:'center'})}};
   let PFLIST=null;
-  function appliquerPF(){const f=$('vf');if(!f)return;[...f.children].forEach(sl=>{const v=LV[+sl.dataset.i],id=v&&v.i;sl.style.display=(!PFILT||PFILT.has(id))?'':'none';const ix=PFILT&&PFLIST?PFLIST.indexOf(id):-1;sl.style.order=ix>=0?ix:''});document.body.classList.toggle('pfmode',!!PFILT)}
+  const estMienne=v=>{try{if(!v)return false;if(ME&&ME.id&&v.cid&&v.cid===ME.id)return true;const n=(getL('oda_vn')||'').trim().toLowerCase();return !!(n&&v.au&&String(v.au).trim().toLowerCase()===n&&VTK&&VTK.get&&VTK.get())}catch(e){return false}};
+  function appliquerPF(){const f=$('vf');if(!f)return;[...f.children].forEach(sl=>{const v=LV[+sl.dataset.i],id=v&&v.i;sl.style.display=(PFILT?PFILT.has(id):!estMienne(v))?'':'none';const ix=PFILT&&PFLIST?PFLIST.indexOf(id):-1;sl.style.order=ix>=0?ix:''});document.body.classList.toggle('pfmode',!!PFILT)}
   window.ouvrirFeedProfil=(liste,debut,retour)=>{
     PFSC=retour==='profil'?($('pfeed')?$('pfeed').scrollTop:0):retour==='vendeur'?$('vsel').scrollTop:$('vacc').scrollTop;if(retour==='vendeur')$('vsel').hidden=true;PFLIST=liste.map(k=>LV[k]&&LV[k].i).filter(Boolean);PFILT=new Set(PFLIST);const IDD=LV[debut]&&LV[debut].i;PFBACK=retour;PFONCE=true;$('vacc').hidden=true;
     if($('v-video').hidden)show('video');else{PFONCE=false}
@@ -3450,7 +3451,7 @@ document.documentElement.classList.remove('boot');
   }
   async function chargerMoi(){
     if(!tk()){FOL=new Set();ME={id:'',followers:0,following:0,videos:0};majBadges();return}
-    const j=await capi({a:'me',t:tk()});if(j.error)return;ME=j;bioDe(j.id);{const ph=getL('oda_photo');if(ph&&getL('oda_avup')!==ph.length+'')window.__avUp(ph)}FOL=new Set(j.ids||[]);majBadges();if(window.lierPush)lierPush();if(window.proposerNotif)proposerNotif();if(!$('v-profil').hidden)profilVue();majPset()}
+    const j=await capi({a:'me',t:tk()});if(j.error)return;ME=j;bioDe(j.id);try{appliquerPF()}catch(e){}{const ph=getL('oda_photo');if(ph&&getL('oda_avup')!==ph.length+'')window.__avUp(ph)}FOL=new Set(j.ids||[]);majBadges();if(window.lierPush)lierPush();if(window.proposerNotif)proposerNotif();if(!$('v-profil').hidden)profilVue();majPset()}
   let VT='all';
   function appliquerVT(){const f=$('vf');if(!f)return;let n=0;const tot=f.children.length;
     [...f.children].forEach(sl=>{const ok=VT==='all'||(sl.dataset.cid&&FOL.has(sl.dataset.cid));sl.style.display=ok?'':'none';if(ok)n++});
