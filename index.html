@@ -3072,7 +3072,7 @@ document.documentElement.classList.remove('boot');
   function compte(){
     const pf=prof(cur),own=LV.filter(v=>keyOf(v)===cur).sort((a,b)=>(b.ep||0)-(a.ep||0)||VIDEOS.indexOf(a)-VIDEOS.indexOf(b)),mine=LV.filter(v=>likes.includes(v.i)),G=own;
     const cid=String(cur).startsWith('u:')?((own.find(v=>v.cid)||{}).cid||CIDN[String(cur).slice(2)]||''):'',S=cid?(cid===ME.id?ME:(STAT[cid]||{})):null;
-    const grid=G.length?G.map(v=>'<button type="button" data-vgo="'+LV.indexOf(v)+'">'+(v.img?'<img src="'+esc(v.img)+'" alt="" loading="lazy">':'<video muted playsinline preload="metadata" src="'+esc(v.vid)+'#t=0.2"></video>')+(v.ep?'<b class="pinb">'+IC.pin(12)+' Épinglée</b>':'')+'<em>'+IC.eye(13)+' '+nbv(v.vw)+'</em><span>'+esc(v.n)+'</span></button>').join('')
+    const grid=G.length?G.map(v=>'<button type="button" data-vgo="'+LV.indexOf(v)+'">'+(v.img?'<img src="'+esc(v.img)+'" alt="" loading="lazy">':'<video muted playsinline preload="none" data-lz="'+esc(v.vid)+'#t=0.2"></video>')+(v.ep?'<b class="pinb">'+IC.pin(12)+' Épinglée</b>':'')+'<em>'+IC.eye(13)+' '+nbv(v.vw)+'</em><span>'+esc(v.n)+'</span></button>').join('')
       :'<div class="vgn">'+'Aucune vidéo pour le moment.'+'</div>';
     const ic1='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.600"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/></svg>',ic2='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7.500 7.500 12 3l4.500 4.500"/><path d="M5 12v8h14v-8"/></svg>';
     $('vacc').innerHTML='<div class="vabar"><button type="button" data-vback aria-label="Retour">‹</button><b>'+esc(pf.n)+'</b></div><div class="vpp">'+
@@ -3208,7 +3208,7 @@ document.documentElement.classList.remove('boot');
     cacheV();const j=VPJ,p=j.profil,ph=j.photos||[];
     const vds=j.videos||[],VB=VID_BASE+'/?f=';
     const corps=(VPT==='videos')?(vds.length?
-      '<div class="vpf-grid">'+vds.map(x=>'<button type="button" class="vpf-ph vid" data-vpvid="'+esc(x.id)+'"><video src="'+esc(VB+x.vid)+'#t=0.6" muted playsinline preload="metadata"></video><span class="pl">'+VPIC.play+'</span>'+(x.statut==='En attente'?'<span class="att">En attente</span>':'')+(x.titre?'<span class="t">'+esc(x.titre)+'</span>':'')+'<span class="e">'+VPIC.eye+' '+nbk(x.vues)+'</span></button>').join('')+'</div>'
+      '<div class="vpf-grid">'+vds.map(x=>'<button type="button" class="vpf-ph vid" data-vpvid="'+esc(x.id)+'"><video data-lz="'+esc(VB+x.vid)+'#t=0.6" muted playsinline preload="none"></video><span class="pl">'+VPIC.play+'</span>'+(x.statut==='En attente'?'<span class="att">En attente</span>':'')+(x.titre?'<span class="t">'+esc(x.titre)+'</span>':'')+'<span class="e">'+VPIC.eye+' '+nbk(x.vues)+'</span></button>').join('')+'</div>'
       :'<div class="vpf-empty">'+VPIC.vid+'<b>Aucune vidéo</b><span>Touche « Publier une vidéo » : tes vidéos publiées apparaîtront ici.</span></div>')
       :(ph.length?
       '<div class="vpf-grid">'+ph.map(x=>'<button type="button" class="vpf-ph" data-vpph="'+esc(x.id)+'"><img src="'+esc(x.img)+'" alt="" loading="lazy">'+(x.titre?'<span class="t">'+esc(x.titre)+'</span>':'')+'<span class="e">'+VPIC.eye+' '+nbk(x.vues)+'</span></button>').join('')+'</div>':'<div class="vpf-empty">'+VPIC.cam+'<b>Aucune photo</b><span>Touche « Publier une vidéo », puis choisis une photo dans la galerie.</span><button type="button" class="vpf-btn2" data-vppub>Publier une photo</button></div>');
@@ -3598,7 +3598,7 @@ document.documentElement.classList.remove('boot');
     async function srchRun(){const o=SEL;if(!o)return;const L=o.querySelector('#srl'),q=o.querySelector('#srq').value.trim(),n=++SQ;
       if(!q){L.innerHTML='<div class="sem"><b>Recherche</b><span>Écris le nom d’un compte pour voir son profil et ses vidéos, ou le titre d’une vidéo.</span></div>';return}
       if(ST==='v'){const t=nz(q),R=LV.map((v,i)=>({v:v,i:i})).filter(x=>nz(x.v.n+' '+(x.v.au||'')+' '+(x.v.d||'')).includes(t)).slice(0,30);
-        L.innerHTML=R.length?R.map(x=>'<button type="button" class="sr" data-sv="'+x.i+'"><span class="sav v"><video muted playsinline preload="metadata" src="'+esc(x.v.vid||'')+'#t=0.3"></video></span><span class="sit"><b>'+esc(x.v.n)+'</b><small>'+esc(x.v.au||'ODA SHOP')+'</small></span></button>').join(''):'<div class="sem"><b>Aucune vidéo trouvée</b><span>Essaie un autre mot.</span></div>';return}
+        L.innerHTML=R.length?R.map(x=>'<button type="button" class="sr" data-sv="'+x.i+'"><span class="sav v"><video muted playsinline preload="none" data-lz="'+esc(x.v.vid||'')+'#t=0.3"></video></span><span class="sit"><b>'+esc(x.v.n)+'</b><small>'+esc(x.v.au||'ODA SHOP')+'</small></span></button>').join(''):'<div class="sem"><b>Aucune vidéo trouvée</b><span>Essaie un autre mot.</span></div>';return}
       if(q.length<2){L.innerHTML='<div class="sem"><span>Écris au moins 2 lettres.</span></div>';return}
       L.innerHTML='<div class="sem"><span>Recherche…</span></div>';
       let j=null;try{const r=await fetch(DB_URL+'/functions/v1/client-search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q})});j=await r.json();if(!r.ok)j={error:j.error||'Erreur'}}catch(e){j={error:'Pas de connexion. Réessaie.'}}
@@ -3816,7 +3816,7 @@ document.documentElement.classList.remove('boot');
     let d=null;try{d=JSON.parse(localStorage.getItem('oda_vdemande')||'null')}catch(e){}
     const own=(MYV||[]).slice().sort((a,b)=>((LV.find(x=>x.i==='db'+b.id)||{}).ep||0)-((LV.find(x=>x.i==='db'+a.id)||{}).ep||0));
     const G=ptab==='l'?mine:own;
-    const grid=ptab==='v'?(own.length?'<div class="vgrid">'+own.map(m=>{const ix=LV.findIndex(v=>v.i==='db'+m.id);const ep=((LV.find(x=>x.i==='db'+m.id)||{}).ep)?1:0;return '<button type="button" '+(ix>=0?'data-pgo="'+ix+'"':'')+'><video muted playsinline preload="metadata" src="'+esc(m.video_url)+'#t=0.2"></video>'+(ep?'<b class="pinb" style="top:auto;bottom:52px">'+IC.pin(12)+' Épinglée</b>':'')+'<em>'+IC.eye(13)+' '+nbv((LV.find(x=>x.i==='db'+m.id)||{}).vw)+'</em><span>'+(m.status==='En stock'?'':'⏳ En attente · ')+esc(m.name)+'</span></button>'}).join('')+'</div>':'<div class="vgn">'+(tk()?'Tu n’as pas encore publié de vidéo.':'Crée un compte gratuit pour publier tes vidéos sur ODA SHOP.')+'</div>'):G.length?G.map(v=>'<button type="button" data-pgo="'+LV.indexOf(v)+'">'+(v.img?'<img src="'+esc(v.img)+'" alt="" loading="lazy">':'<video muted playsinline preload="metadata" src="'+esc(v.vid)+'#t=0.2"></video>')+'<em>'+IC.eye(13)+' '+nbv(v.vw)+'</em><span>'+esc(v.n)+'</span></button>').join('')
+    const grid=ptab==='v'?(own.length?'<div class="vgrid">'+own.map(m=>{const ix=LV.findIndex(v=>v.i==='db'+m.id);const ep=((LV.find(x=>x.i==='db'+m.id)||{}).ep)?1:0;return '<button type="button" '+(ix>=0?'data-pgo="'+ix+'"':'')+'><video muted playsinline preload="metadata" src="'+esc(m.video_url)+'#t=0.2"></video>'+(ep?'<b class="pinb" style="top:auto;bottom:52px">'+IC.pin(12)+' Épinglée</b>':'')+'<em>'+IC.eye(13)+' '+nbv((LV.find(x=>x.i==='db'+m.id)||{}).vw)+'</em><span>'+(m.status==='En stock'?'':'⏳ En attente · ')+esc(m.name)+'</span></button>'}).join('')+'</div>':'<div class="vgn">'+(tk()?'Tu n’as pas encore publié de vidéo.':'Crée un compte gratuit pour publier tes vidéos sur ODA SHOP.')+'</div>'):G.length?G.map(v=>'<button type="button" data-pgo="'+LV.indexOf(v)+'">'+(v.img?'<img src="'+esc(v.img)+'" alt="" loading="lazy">':'<video muted playsinline preload="none" data-lz="'+esc(v.vid)+'#t=0.2"></video>')+'<em>'+IC.eye(13)+' '+nbv(v.vw)+'</em><span>'+esc(v.n)+'</span></button>').join('')
       :'<div class="vgn">'+(ptab==='l'?'Tu n’as encore aimé aucune vidéo.<br>Touche le cœur dans l’onglet Vidéos.':'Tu n’as pas encore de vidéo publiée.<br>Touche « Publier une vidéo » pour commencer.')+'</div>';
     $('ptitle').textContent=nom;
     $('pfeed').innerHTML='<div class="vah">'+(f?'<img src="'+esc(f)+'" alt="">':'<div class="pav2">'+DEFP+'</div>')+'<div class="nrow"><button type="button" class="nsw" data-pswitch aria-label="Changer de compte"><h2>'+esc(nom)+'</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>'+(($('nbmsg')&&!$('nbmsg').hidden)?'<i class="rd"></i>':'')+'</button><button type="button" class="ned" data-pedit aria-label="Modifier le profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19.500 8.500a2.100 2.100 0 0 0-3-3L5 17z"/><path d="M14.500 7.500l3 3"/></svg></button></div>'+(tk()?'<small class="hd">'+esc(slug(nom))+'</small>':'')+'<small class="ct">'+esc(ville)+'</small>'+
@@ -3889,7 +3889,7 @@ document.documentElement.classList.remove('boot');
     document.body.appendChild(o);o.onclick=e=>{if(e.target.closest('[data-back]')){ouvrirInbox()}}}
   function ouvrirInboxListe(){
     let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';
-    const thumb=v=>v?(v.img?'<img src="'+esc(v.img)+'" alt="">':'<video muted playsinline preload="metadata" src="'+esc(v.vid)+'#t=0.3"></video>'):'';
+    const thumb=v=>v?(v.img?'<img src="'+esc(v.img)+'" alt="">':'<video muted playsinline preload="none" data-lz="'+esc(v.vid)+'#t=0.3"></video>'):'';
     const ago=d=>{const m=Math.max(0,Math.round((Date.now()-new Date(d).getTime())/60000));return m<1?'à l’instant':m<60?m+' min':m<1440?Math.floor(m/60)+' h':Math.floor(m/1440)+' j'};
     const vu=inbSeen();const MG=[...INB.map((c,n)=>({t:'c',c,n,d:c.created_at})),...NOT.lik.map(l=>({t:'l',l,d:l.at}))].sort((a,b)=>new Date(b.d)-new Date(a.d));
     const ban=()=>{if(typeof pushOK!=='function')return '';if(!pushOK())return '<div class="ibn">'+IC.bell(18)+' Pour être prévenu sur ton téléphone, ouvre ODA SHOP depuis le site installé sur ton écran d’accueil.</div>';
@@ -3980,6 +3980,15 @@ document.documentElement.classList.remove('boot');
     if(dy>0&&d.scrollTop<=0)e.preventDefault();
     else if(dy<0&&d.scrollTop+window.innerHeight>=d.scrollHeight-1)e.preventDefault()},{passive:false});
 })();
+</script>
+<script>
+/* miniatures vidéo : chargées seulement quand visibles, jamais en mode économie de données */
+(function(){let io=null;const eco=()=>{try{if(localStorage.getItem('oda_eco')==='1')return true;const c=navigator.connection;return !!(c&&c.saveData)}catch(e){return false}};
+function go(v){if(v.dataset.lz&&!v.getAttribute('src')){v.src=v.dataset.lz}}
+function scan(r){if(!io||eco())return;(r.querySelectorAll?r.querySelectorAll('video[data-lz]:not([src])'):[]).forEach(v=>io.observe(v))}
+try{io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);go(e.target)}}),{rootMargin:'80px'});
+new MutationObserver(m=>{m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches('video[data-lz]'))io.observe(n);else scan(n)}}))}).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('DOMContentLoaded',()=>scan(document))}catch(e){}})();
 </script>
 </body>
 </html>
