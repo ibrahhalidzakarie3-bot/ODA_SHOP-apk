@@ -1739,6 +1739,54 @@ html,body{overscroll-behavior:none!important;overscroll-behavior-y:none!importan
 .vcam .ccount{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;font-size:140px;font-weight:900;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6);pointer-events:none}
 .vcam .cfxs{bottom:calc(185px + env(safe-area-inset-bottom))!important}
 .vcam .cmsg{bottom:calc(190px + env(safe-area-inset-bottom))!important}
+/* ===== fluidité : réactions instantanées, moins de travail pour le téléphone ===== */
+html,body,button,a,label,input,select,textarea,[data-v],[data-vgo],[data-vacc],[data-vshare]{touch-action:manipulation}
+button,.nav a,.pk,.sr,.swi,.cside,.crb{transition:transform .09s ease,opacity .09s ease}
+button:active,.nav a:active,.pk:active,.sr:active,.swi:active,.cside:active,.crb:active{transform:scale(.96);opacity:.85}
+.nav a:active{transform:scale(.9)}
+.vs{contain:layout paint style}
+#vf{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+img{-webkit-user-drag:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* ===== artiste & sons ===== */
+.vatype{display:inline-block;background:#161616;color:#f5b800;font-weight:800;font-size:13px;border-radius:20px;padding:6px 14px;margin:0 auto 10px}
+.vau .vatype{display:block;width:max-content}
+.vcam .cson{position:absolute;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:3;max-width:56%;display:flex;align-items:center;gap:7px;border:0;background:rgba(40,40,40,.62);color:#fff;font-weight:700;font-size:15px;padding:9px 16px;border-radius:24px;backdrop-filter:blur(6px)}
+.vcam .cson span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vcam .cson.on{background:rgba(245,184,0,.92);color:#161616}
+.vson{display:flex;align-items:center;gap:6px;max-width:78%;margin-top:7px;border:0;background:none;color:#fff;font-weight:700;font-size:13.5px;padding:0;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.vson span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sonb,#sonp{position:fixed;inset:0;z-index:400}
+#sonb{background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+#sonb .sonx{background:#fff;color:#161616;width:100%;max-width:520px;height:78dvh;border-radius:20px 20px 0 0;padding:10px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+#sonb .swg{width:38px;height:4px;border-radius:2px;background:#ddd;margin:0 auto 8px}
+.sonh{display:flex;align-items:center;justify-content:space-between;font-size:17px;margin-bottom:8px}.sonh button{border:0;background:none;font-size:20px;padding:6px 10px}
+#son-q{width:100%;border:1.5px solid #e6e6e6;background:#f6f6f6;border-radius:14px;padding:12px 14px;font-size:15px;outline:none;margin-bottom:6px}
+.sonl{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.sonr{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid #f0f0f0;cursor:pointer}.sonr:active{background:#f7f7f7}
+.sonc,.sonpc,.vpsc{flex:none;width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#f5b800,#e0553a);color:#fff;display:flex;align-items:center;justify-content:center}
+.sont,.vpst{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.sont b,.vpst b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sont small,.vpst small{font-size:12.5px;color:#777}
+.sonp{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#f1f1f1;color:#161616;display:flex;align-items:center;justify-content:center}.sonp.on{background:#f5b800}
+.sonv{text-align:center;color:#777;padding:30px 12px;font-size:14px}
+#sonp{background:#fff;color:#161616;overflow-y:auto}
+.sonpg{max-width:520px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px 30px}
+.sonph{display:flex;align-items:center;gap:10px;font-size:17px;margin-bottom:14px}.sonph button{border:0;background:#f1f1f1;width:38px;height:38px;border-radius:50%;font-size:22px}
+.sonpt{display:flex;gap:14px;align-items:center}.sonpc{width:92px;height:92px;border-radius:18px}.sonpc svg{width:40px;height:40px}.sonpt h2{font-size:19px;margin:0 0 4px}.sonpt p{margin:0 0 4px;color:#555}.sonpt small{color:#888}
+.sonpb{display:flex;gap:10px;margin:18px 0}.sonpb button{flex:1;border:0;border-radius:14px;padding:13px;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:7px}
+.sonpl{background:#f1f1f1;color:#161616}.sonpu{background:#f5b800;color:#161616}
+.sonpg2{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.sonpv{aspect-ratio:3/4;border:0;padding:0;background:#111;overflow:hidden}.sonpv video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vps{display:flex;flex-direction:column;gap:2px;padding:6px 2px}.vpsr{display:flex;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid #f0f0f0}
+.vpsd{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:#fdeaea;color:#c62828;font-size:15px}
+.vpf-son{display:flex;align-items:center;justify-content:center;cursor:pointer}
+#sonprog{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
+#sonprog>div{background:#fff;color:#161616;border-radius:18px;padding:22px 24px;width:min(86vw,340px);text-align:center;display:flex;flex-direction:column;gap:12px}
+#sonprog i{display:block;height:8px;border-radius:4px;background:#eee;overflow:hidden}#sonprog u{display:block;height:100%;width:0;background:#f5b800;transition:width .2s}
+#sonprog small{color:#777}
+.vcam.nocam .crail,.vcam.nocam .cdur,.vcam.nocam [data-cfxo],.vcam.nocam .cfxs{display:none!important}
+.vcam.nocam{background:#111}
+.vcam.nocam .cmsg{position:absolute;top:42%;left:22px;right:22px;bottom:auto;transform:translateY(-50%);text-align:center;font-size:15.5px;line-height:1.45;color:#fff;background:rgba(255,255,255,.1);border-radius:16px;padding:18px}
+.vcam .cretry{display:none;position:absolute;top:calc(42% + 90px);left:50%;transform:translateX(-50%);z-index:5;border:0;border-radius:24px;background:#f5b800;color:#161616;font-weight:800;font-size:15px;padding:12px 26px}
+.vcam.nocam .cretry:not([hidden]){display:block}
+.vcam.nocam .cbar{justify-content:center;gap:46px}
 </style>
 </head>
 <body class="lock">
@@ -1818,7 +1866,7 @@ html,body{overscroll-behavior:none!important;overscroll-behavior-y:none!importan
   <button class="prow" id="notif" type="button" hidden><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span><b>Notifications</b><i class="sw"></i></button>
   <div id="notifmsg" style="font-size:12px;color:#888;text-align:center;margin:-4px 0 8px"></div>
   <button class="prow" id="pbioset" type="button" hidden><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg></span><b>Ma bio<small id="pbiotx" style="display:block;font-weight:600;color:#888;font-size:12px;margin-top:2px"></small></b><i class="chev">›</i></button>
-  <button class="prow" id="pvend" type="button"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M5 12v8h14v-8"/></svg></span><b>Devenir vendeur</b><i class="chev">›</i></button>
+  <button class="prow" id="pvend" type="button"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M5 12v8h14v-8"/></svg></span><b>Ajouter un compte</b><i class="chev">›</i></button>
   <div id="pvmsg"></div>
   <button class="prow" id="cout" type="button" hidden><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v16h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg></span><b>Me déconnecter du compte vidéo</b><i class="chev">›</i></button>
   <button class="out" id="out" type="button">Se déconnecter</button>
@@ -2114,7 +2162,7 @@ function appliquerBase(rows,info){
   rows.forEach(r=>{if(!DB_SEC[r.section])return;if(r.status&&r.status!=='En stock')return;
     const im=(Array.isArray(r.photos)&&r.photos.length?r.photos:[r.photo||r.image_url]).filter(Boolean).map(cdn);
     (par[r.section]=par[r.section]||[]).push({n:r.name,p:Number(r.sell_price||r.price)||0,img:im[0]||'',imgs:im,d:r.description||'',
-      au:r.auteur||'',cid:r.client_id||'',vw:Number(r.vues)||0,nc:Number(r.nb_comm)||0,nl:Number(r.nb_likes)||0,ai:cdn(r.auteur_img||''),cz:r.auteur_cert?1:0,ep:r.epingle?1:0,i:'db'+r.id,e:DB_SEC[r.section][1],code:r.code||'',sc:r.seller_code||'',abo:r.abonnement_fin||'',sec:r.section,sub:r.sous_categorie||(r.section==='transport'?'camion':(r.section==='longrich'?'longrich':(r.section==='gaz'||r.section==='patisserie'?r.section:''))),vid:cdn(r.video_url||''),devis:(Number(r.sell_price||r.price)||0)>0?0:1,v:(r.section==='vivrier'||r.section==='longrich'||r.section==='gaz'||r.section==='patisserie')?1:0})});
+      au:r.auteur||'',cid:r.client_id||'',vw:Number(r.vues)||0,nc:Number(r.nb_comm)||0,nl:Number(r.nb_likes)||0,ai:cdn(r.auteur_img||''),cz:r.auteur_cert?1:0,ep:r.epingle?1:0,so:(r.son_id&&r.chansons)?{id:r.son_id,t:r.chansons.titre,a:r.chansons.artiste,u:r.chansons.url}:null,i:'db'+r.id,e:DB_SEC[r.section][1],code:r.code||'',sc:r.seller_code||'',abo:r.abonnement_fin||'',sec:r.section,sub:r.sous_categorie||(r.section==='transport'?'camion':(r.section==='longrich'?'longrich':(r.section==='gaz'||r.section==='patisserie'?r.section:''))),vid:cdn(r.video_url||''),devis:(Number(r.sell_price||r.price)||0)>0?0:1,v:(r.section==='vivrier'||r.section==='longrich'||r.section==='gaz'||r.section==='patisserie')?1:0})});
   Object.keys(dbSeen).forEach(k=>{if(!par[k]&&DB_SEC[k]&&!(REGION==='agadez'&&(k==='travaux'||k==='transport')))DB_SEC[k][0].length=0});
   Object.keys(par).forEach(k=>dbSeen[k]=1);
   Object.keys(par).forEach(k=>{const a=DB_SEC[k][0];
@@ -2143,7 +2191,7 @@ async function chargerBase(){
     else{if(!VIDOK)await pingVid();else pingVid()}}
   try{
     const hd={cache:'no-cache',headers:{apikey:DB_KEY,Authorization:'Bearer '+DB_KEY}};
-    const [r,ri]=await Promise.all([fetch(DB_URL+'/rest/v1/products?select=id,name,description,price,sell_price,photo,image_url,section,code,status,video_url,photos,sous_categorie,seller_code,abonnement_fin,auteur,client_id,vues,nb_comm,nb_likes,epingle,auteur_img,auteur_cert&region=eq.'+REGION+'&order=created_at.desc&limit=500',hd),
+    const [r,ri]=await Promise.all([fetch(DB_URL+'/rest/v1/products?select=id,name,description,price,sell_price,photo,image_url,section,code,status,video_url,photos,sous_categorie,seller_code,abonnement_fin,auteur,client_id,vues,nb_comm,nb_likes,epingle,auteur_img,auteur_cert,son_id,chansons(titre,artiste,url)&region=eq.'+REGION+'&order=created_at.desc&limit=500',hd),
       fetch(DB_URL+'/rest/v1/regions?select=slug,name,whatsapp,active&slug=eq.'+REGION,hd).catch(()=>null)]);
     if(!r.ok)throw new Error('HTTP '+r.status);
     const rows=await r.json();let info=null;try{if(ri&&ri.ok){const a=await ri.json();info=a[0]||null}}catch(e){}
@@ -2425,7 +2473,7 @@ $('pfile').onchange=e=>{
 drawAv();
 
 // ===== INSCRIPTION / CONNEXION (le compte est gardé sur le téléphone, Supabase plus tard) =====
-const setL=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const setL=(k,v)=>{try{const o=k==='oda_acct'?localStorage.getItem(k):null;localStorage.setItem(k,v);if(k==='oda_acct'&&o!==v&&window.__acctChange)setTimeout(window.__acctChange,0)}catch(e){}};
 const delL=k=>{try{localStorage.removeItem(k)}catch(e){}};
 const auth=$('auth');let mode='in';
 function appliquer(){
@@ -3003,9 +3051,13 @@ document.documentElement.classList.remove('boot');
     snd:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4H4zm11.5 2.5a3.5 3.5 0 0 0-2-3.1v6.2a3.5 3.5 0 0 0 2-3.1zM13.5 4.2v2.1a6 6 0 0 1 0 11.4v2.1a8 8 0 0 0 0-15.6z"/></svg>',
     mut:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4H4zm12.3 .6l-1.4 1.4 1.9 1.9-1.9 1.9 1.4 1.4 1.9-1.9 1.9 1.9 1.4-1.4-1.9-1.9 1.9-1.9-1.4-1.4-1.9 1.9-1.9-1.9z"/></svg>'};
   let muted=false,io=null,sig='',actif=0,tab='v',cur='',LV=[];
-  const lg=()=>{try{return JSON.parse(localStorage.getItem('oda_vlikes')||'[]')}catch(e){return[]}};
+  /* deux comptes séparés : le compte vendeur a ses propres j'aime et abonnements */
+  const modeV=()=>getL('oda_acct')==='vendeur'&&!!getL('oda_vt');
+  const kL=()=>modeV()?'oda_vlikes_v':'oda_vlikes',kF=()=>'oda_fol_v';
+  const lg=()=>{try{return JSON.parse(localStorage.getItem(kL())||'[]')}catch(e){return[]}};
   let likes=lg();
-  const svl=()=>{try{localStorage.setItem('oda_vlikes',JSON.stringify(likes))}catch(e){}};
+  const svl=()=>{try{localStorage.setItem(kL(),JSON.stringify(likes))}catch(e){}};
+  const lgF=()=>{try{return JSON.parse(localStorage.getItem(kF())||'[]')}catch(e){return[]}};
   const odaImg=()=>($('hlogo')&&$('hlogo').src)||'icon-192.png';
   const today=()=>new Date().toISOString().slice(0,10);
   const selr=c=>c?VENDEURS.find(x=>x.code===c):null;
@@ -3024,7 +3076,7 @@ document.documentElement.classList.remove('boot');
   const lien=v=>v.sub?allItems().find(x=>x.code&&x.code===v.sub):null;
   document.addEventListener('loadedmetadata',e=>{const v=e.target;if(v&&v.tagName==='VIDEO'&&v.closest&&v.closest('.vs,.ved')&&v.videoWidth&&v.videoHeight){const r=v.videoWidth/v.videoHeight,z=v.closest('.vs,.ved'),q=z&&z.clientHeight?z.clientWidth/z.clientHeight:.5625;v.classList.toggle('fit',Math.abs(r-q)>0.07)}},true);
   function jouer(vd){vd.muted=muted;const p=vd.play();if(p&&p.catch)p.catch(()=>{if(!vd.muted){vd.muted=true;vd.play().catch(()=>{})}})}
-  document.addEventListener('pointerdown',()=>{if(muted)return;const sl=$('vf')&&$('vf').children[actif],v=sl&&sl.querySelector('video');if(v&&v.muted&&!v.paused)v.muted=false},{passive:true});
+  document.addEventListener('pointerdown',()=>{if(muted)return;const sl=$('vf')&&$('vf').children[actif],v=sl&&sl.querySelector('video');if(v&&v.muted&&!v.paused&&!(sl&&LV[+sl.dataset.i]&&LV[+sl.dataset.i].so))v.muted=false},{passive:true});
   const vids=()=>[...document.querySelectorAll('#vf video')];
   function slide(v,k){
     const lk=lien(v),pf=prof(keyOf(v)),poster=v.img?' poster="'+esc(v.img)+'"':'';
@@ -3039,7 +3091,7 @@ document.documentElement.classList.remove('boot');
       '<button type="button" data-vshare="'+k+'">'+ICO.share+'<small>Partager</small></button>'+
       (String(v.i).startsWith('db')?'<button type="button" data-vmore="'+k+'" aria-label="Plus d’options">'+ICO.dots+'<small>Plus</small></button>':'')+
       ''+'</div>'+
-      '<div class="vinfo"><b>'+esc(pf.n)+(pf.cert?BADGE:'')+'</b>'+(v.d&&String(v.i).startsWith('db')&&v.d.startsWith(String(v.n).replace(/…$/,''))?'':'<h3>'+esc(v.n)+'</h3>')+(v.d?'<p>'+esc(v.d)+'</p>':'')+'</div>'+
+      '<div class="vinfo"><b>'+esc(pf.n)+(pf.cert?BADGE:'')+'</b>'+(v.d&&String(v.i).startsWith('db')&&v.d.startsWith(String(v.n).replace(/…$/,''))?'':'<h3>'+esc(v.n)+'</h3>')+(v.d?'<p>'+esc(v.d)+'</p>':'')+(v.so?'<button type="button" class="vson" data-vson="'+k+'"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="6.5" cy="18" r="3"/><circle cx="17.5" cy="16" r="3"/></svg><span>'+esc(v.so.t)+' · '+esc(v.so.a)+'</span></button>':'')+'</div>'+
       (solo?'':btn)+'</section>';
   }
   function charger(sl,pre){const vd=sl&&sl.querySelector('video');if(vd&&!vd.getAttribute('src')&&vd.dataset.src){vd.preload=pre?'metadata':'auto';vd.src=vd.dataset.src}}
@@ -3070,6 +3122,19 @@ document.documentElement.classList.remove('boot');
     if(sg===sig&&!force)return;sig=sg;
     $('vf').innerHTML=LV.map(slide).join('');observer();majBadges();appliquerPF();
   }
+  /* son d'une vidéo : la chanson remplace le son d'origine et reste calée sur la vidéo */
+  const SA=new Audio();SA.loop=true;SA.preload='auto';let SAid='';
+  const sonSl=sl=>{const v=sl&&LV[+sl.dataset.i];return v&&v.so||null};
+  function majSon(){const sl=$('vf').children[actif],so=sonSl(sl),vd=sl&&sl.querySelector('video');
+    if(!so||!vd){try{SA.pause()}catch(e){}return}
+    vd.muted=true;if(SAid!==so.id){SAid=so.id;SA.src=so.u}
+    SA.muted=muted;
+    const sync=()=>{try{const d=SA.duration;SA.currentTime=d&&isFinite(d)?(vd.currentTime||0)%d:(vd.currentTime||0)}catch(e){}};
+    if(SA.readyState>0)sync();else SA.addEventListener('loadedmetadata',sync,{once:true});
+    if(!vd.paused)SA.play().catch(()=>{})}
+  $('vf').addEventListener('play',e=>{if(e.target.tagName==='VIDEO')setTimeout(majSon,0)},true);
+  $('vf').addEventListener('pause',e=>{const sl=$('vf').children[actif];if(sl&&e.target===sl.querySelector('video'))try{SA.pause()}catch(x){}},true);
+  $('vf').addEventListener('seeked',e=>{const sl=$('vf').children[actif];if(sl&&e.target===sl.querySelector('video')&&sonSl(sl)&&e.target.currentTime<.4)majSon()},true);
   const rejouer=()=>{const sl=$('vf').children[actif],v=sl&&sl.querySelector('video');if(v&&$('vacc').hidden&&$('vsel').hidden&&!$('v-video').hidden)v.play().catch(()=>{})};
   window.majVideos=()=>{if(!$('v-video').hidden){if(!ordreFait&&VIDEOS.length){ordreFait=true;ordreNeuf();actif=0;rendre(true);const f=$('vf');if(f)f.scrollTop=0}else rendre();if(!$('vacc').hidden)compte()}else sig=''};
   let ordreFait=false,RESORT=false,KEEPST=0,QUITTE=0;
@@ -3119,7 +3184,7 @@ document.documentElement.classList.remove('boot');
       '<div class="pgs"><div class="vgrid">'+grid+'</div></div></div>';
   }
   const VAPI=DB_URL+'/functions/v1/vendeur-api',VPRO=DB_URL+'/functions/v1/vendeur-profil';
-  const VTK={get:()=>getL('oda_vt'),set:t=>{try{if(t)localStorage.setItem('oda_vt',t);else{localStorage.removeItem('oda_vt');localStorage.removeItem('oda_vn');localStorage.removeItem('oda_vpc')}}catch(e){}}};
+  const VTK={get:()=>getL('oda_vt'),set:t=>{try{if(t)localStorage.setItem('oda_vt',t);else{localStorage.removeItem('oda_vt');localStorage.removeItem('oda_vn');localStorage.removeItem('oda_vpc');localStorage.removeItem('oda_vtype')}}catch(e){}}};
   async function vapi(b,u){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
     try{const r=await fetch(u||VAPI,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',apikey:DB_KEY,Authorization:'Bearer '+DB_KEY},body:JSON.stringify(b)});clearTimeout(to);
       const j=await r.json().catch(()=>({}));if(!r.ok)return{error:j.error||'Erreur, réessaie.',code:j.code};return j}
@@ -3154,11 +3219,25 @@ document.documentElement.classList.remove('boot');
    <button class="lnk" id="vacback" type="button">Changer d'e-mail</button>
   </div>
  </div>`;
-  let VAMAIL='',VAMODE='login',VACT=0;
+  let VAMAIL='',VAMODE='login',VACT=0,VATYPE='vendeur',SON=null;
+  const typeV=()=>getL('oda_vtype')||(VPJ&&VPJ.vendeur&&VPJ.vendeur.type)||'vendeur';
+  const SAPI=DB_URL+'/functions/v1/son-api';
+  function choixCompte(){
+    let o=$('swb');if(o)o.remove();o=document.createElement('div');o.id='swb';
+    o.innerHTML='<div class="swx"><div class="swg"></div><h3>Ajouter un compte</h3>'+
+      '<button type="button" class="swi" data-cc="vendeur"><span class="swa">'+IC.store(22)+'</span><span class="swt"><b>Compte vendeur</b><small>Vendre des produits et publier des vidéos</small></span></button>'+
+      '<button type="button" class="swi" data-cc="artiste"><span class="swa">♪</span><span class="swt"><b>Compte artiste</b><small>Publier des vidéos et tes chansons (sons)</small></span></button></div>';
+    o.onclick=e=>{const b=e.target.closest('[data-cc]');if(!b){if(e.target===o)o.remove();return}o.remove();const w=b.dataset.cc;
+      if(VTK.get()&&typeV()!==w){toast('Déconnecte-toi de ton compte '+(typeV()==='artiste'?'artiste':'vendeur')+' pour ajouter un compte '+(w==='artiste'?'artiste':'vendeur')+'.',3600);return}
+      VATYPE=w;ouvrirVendeur()};
+    document.body.appendChild(o)}
+  window.choixCompte=choixCompte;window.__typeV=typeV;
   function authVendeur(){VPJ=null;
     $('vsel').innerHTML='<div class="vau"><button type="button" class="vaback" data-vsback aria-label="Retour">‹</button>'+VAHTML+'</div>';
     const g=i=>$('va'+i),vl=(typeof VILLES_NE!=='undefined'&&VILLES_NE.length)?VILLES_NE:['Agadez','Arlit','Tchirozérine','Bilma','Aderbissinat','Diffa','Dosso','Maradi','Niamey','Tahoua','Tillabéri','Zinder'];
     g('rv').innerHTML=vl.map(v=>'<option>'+esc(v)+'</option>').join('');g('rv').value='Agadez';
+    if(VATYPE==='artiste'){const t=document.querySelector('#vsel .tag');if(t)t.innerHTML='Musique<i>•</i>Vidéos<i>•</i>Fans';const l=document.querySelector('label[for="varn"]');if(l)l.textContent="Nom d'artiste";
+      const h=document.createElement('div');h.className='vatype';h.textContent='♪ Compte artiste';const sg=$('vaaseg');if(sg)sg.parentNode.insertBefore(h,sg)}
     const msg=(m,ok)=>{g('amsg').className='amsg'+(ok?' ok':'');g('amsg').textContent=m};
     const mode=m=>{VAMODE=m;document.querySelectorAll('#vaaseg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
       const reg=m==='reg';g('a-reg').hidden=!reg;g('a-reg2').hidden=!reg;g('rp').autocomplete=reg?'new-password':'current-password';
@@ -3177,19 +3256,19 @@ document.documentElement.classList.remove('boot');
         if(tl.length<8||tl.length>15){msg('Numéro de téléphone invalide.');return}
         if(pw.length<6){msg('Le mot de passe doit avoir au moins 6 caractères.');return}
         g('ago').disabled=true;msg('');
-        const j=await vapi({a:'register',nom,email,phone:tl,ville,region:regionDe(ville),password:pw});
+        const j=await vapi({a:'register',nom,email,phone:tl,ville,region:regionDe(ville),password:pw,type:VATYPE});
         g('ago').disabled=false;if(j.error){msg(j.error);return}code(email);return}
       if(!pw){msg('Écris ton mot de passe.');return}
       g('ago').disabled=true;msg('');
       const j=await vapi({a:'login',email,password:pw});g('ago').disabled=false;
       if(j.code==='non_verifie'){code(email);g('cmsg').textContent=j.error;return}
       if(j.error){msg(j.error);return}
-      VTK.set(j.token);VAMAIL=email;ecranVendeur(j.vendeur)};
+      VTK.set(j.token);setL('oda_vtype',(j.vendeur&&j.vendeur.type)||'vendeur');VAMAIL=email;ecranVendeur(j.vendeur)};
     g('cgo').onclick=async()=>{
       const c=g('rc').value.replace(/\D/g,'');if(c.length!==6){g('cmsg').className='amsg';g('cmsg').textContent='Écris le code à 6 chiffres.';return}
       g('cgo').disabled=true;const j=await vapi({a:'verify',email:VAMAIL,code:c});g('cgo').disabled=false;
       if(j.error){g('cmsg').className='amsg';g('cmsg').textContent=j.error;return}
-      VTK.set(j.token);ecranVendeur(j.vendeur)};
+      VTK.set(j.token);setL('oda_vtype',(j.vendeur&&j.vendeur.type)||'vendeur');ecranVendeur(j.vendeur)};
     g('rc').oninput=()=>{if(g('rc').value.replace(/\D/g,'').length===6)g('cgo').click()};
     g('cre').onclick=async()=>{g('cre').disabled=true;const j=await vapi({a:'resend',email:VAMAIL});
       g('cmsg').className='amsg'+(j.error?'':' ok');g('cmsg').textContent=j.error||'Un nouveau code a été envoyé.';if(!j.error)cool();else g('cre').disabled=false};
@@ -3197,9 +3276,16 @@ document.documentElement.classList.remove('boot');
     ['re','rp','rn','rt'].forEach(i=>g(i).addEventListener('keydown',e=>{if(e.key==='Enter')g('ago').click()}));
   }
   function entete(titre){return '<div class="vabar"><button type="button" data-vsback aria-label="Retour">‹</button><b>'+titre+'</b></div>'}
+  function ecranArtisteAttente(v){
+    const ref=v.paiement==='refuse';
+    $('vsel').innerHTML=entete('Compte artiste')+'<div class="vsf vpay"><div class="vhd"><span>Compte : <b>'+esc(v.nom||'')+'</b></span><button type="button" id="vs-out">Déconnexion</button></div>'+
+      '<div class="vbig">'+(ref?'⚠️':'🎤')+'</div><h2 style="text-align:center">'+(ref?'Demande non validée':'Compte artiste en cours de validation')+'</h2>'+
+      '<p style="text-align:center">'+(ref?esc(v.note||'ODA SHOP n’a pas validé ton compte. Contacte-nous sur WhatsApp.'):'Ton compte est créé. ODA SHOP le vérifie, puis l’ouvre : tu pourras alors publier des vidéos et tes chansons. Reviens ici dans un moment.')+'</p>'+
+      '<button class="go" type="button" id="vp-refresh">Actualiser</button><div class="vmsg" id="vp-msg"></div></div>';$('vsel').scrollTop=0}
   function ecranVendeur(v){
-    v=v||{};
+    v=v||{};VPS=null;try{if(v.type)setL('oda_vtype',v.type)}catch(e){}
     if(v.paiement==='valide'){ecranActif(v);return}
+    if(v.type==='artiste'){ecranArtisteAttente(v);return}
     if(v.paiement==='en_attente'){ecranAttente(v);return}
     ecranPaiement(v)}
   const fcfa=n=>String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' FCFA';
@@ -3229,6 +3315,101 @@ document.documentElement.classList.remove('boot');
     vid:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path fill-rule="evenodd" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm3.200 5.200v7.600a.6.6 0 0 0 .9.5l6-3.800a.6.6 0 0 0 0-1l-6-3.800a.6.6 0 0 0-.9.5z"/></svg>',
     user:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><circle cx="12" cy="7.500" r="4.300"/><path d="M3.500 21c0-4.600 3.800-7 8.500-7s8.500 2.400 8.500 7z"/></svg>',
     chat:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 3C6.500 3 2 6.600 2 11.200c0 2.500 1.300 4.700 3.400 6.200L4.500 21l4-2c1.100.3 2.300.5 3.500.5 5.500 0 10-3.600 10-8.200S17.500 3 12 3zm-4 9.100a1.200 1.200 0 1 1 0-2.400 1.200 1.200 0 0 1 0 2.400zm4 0a1.200 1.200 0 1 1 0-2.400 1.200 1.200 0 0 1 0 2.400zm4 0a1.200 1.200 0 1 1 0-2.400 1.200 1.200 0 0 1 0 2.400z"/></svg>'};
+  /* ===== SONS : chansons des artistes (compte artiste) ===== */
+  const nbs=n=>Number(n)||0,dur=sec=>{sec=Math.max(0,Math.round(Number(sec)||0));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')};
+  const PA=new Audio();PA.preload='none';let PAid='';
+  const stopPA=()=>{try{PA.pause()}catch(e){}PAid='';document.querySelectorAll('[data-sonp].on').forEach(b=>{b.classList.remove('on');b.innerHTML=SIC.play})};
+  const SIC={play:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>',note:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="3"/><circle cx="17.5" cy="16" r="3"/></svg>'};
+  function jouerPrev(so,btn){
+    if(PAid===so.id&&!PA.paused){stopPA();return}
+    stopPA();PAid=so.id;PA.src=so.u;PA.currentTime=0;PA.play().catch(()=>{});
+    if(btn){btn.classList.add('on');btn.innerHTML=SIC.pause}}
+  PA.addEventListener('ended',stopPA);
+  function majPillSon(){const t=$('cam-son');if(t)t.textContent=SON?SON.t:'Sons';const p=document.querySelector('.cson');if(p)p.classList.toggle('on',!!SON)}
+  const sonDe=r=>({id:r.id,t:r.titre,a:r.artiste,u:r.url,d:r.duree,n:r.utilisations});
+  let SONL=[];
+  function rangeeSon(r,i){return '<div class="sonr" data-sons="'+i+'"><span class="sonc">'+SIC.note+'</span><span class="sont"><b>'+esc(r.titre)+'</b><small>'+esc(r.artiste)+' · '+dur(r.duree)+' · '+nbs(r.utilisations)+' vidéo'+(nbs(r.utilisations)>1?'s':'')+'</small></span><button type="button" class="sonp" data-sonp="'+i+'" aria-label="Écouter">'+SIC.play+'</button></div>'}
+  async function chargerSons(q){
+    const l=$('son-l');if(!l)return;
+    const j=await vapi({a:'liste',q:q||''},SAPI);if(!$('son-l'))return;
+    if(j.error){l.innerHTML='<p class="sonv">'+esc(j.error)+'</p>';return}
+    SONL=j.list||[];
+    l.innerHTML=(SON?'<div class="sonr" data-sonclr><span class="sonc">✕</span><span class="sont"><b>Retirer le son</b><small>Garder le son d’origine de la vidéo</small></span></div>':'')+
+      (SONL.length?SONL.map(rangeeSon).join(''):'<p class="sonv">'+(q?'Aucun son trouvé.':'Aucun son pour le moment. Les chansons des artistes apparaîtront ici.')+'</p>')}
+  function ouvrirSons(){
+    let o=$('sonb');if(o)o.remove();o=document.createElement('div');o.id='sonb';
+    o.innerHTML='<div class="sonx"><div class="swg"></div><div class="sonh"><b>Sons</b><button type="button" data-sonx aria-label="Fermer">✕</button></div><input id="son-q" type="search" placeholder="Rechercher un son ou un artiste" maxlength="60" autocomplete="off"><div id="son-l" class="sonl"><p class="sonv">Chargement…</p></div></div>';
+    let tm=0;
+    o.onclick=e=>{
+      if(e.target===o||e.target.closest('[data-sonx]')){stopPA();o.remove();return}
+      const pb=e.target.closest('[data-sonp]');if(pb){const r=SONL[+pb.dataset.sonp];if(r)jouerPrev(sonDe(r),pb);return}
+      if(e.target.closest('[data-sonclr]')){SON=null;stopPA();o.remove();majPillSon();return}
+      const rw=e.target.closest('[data-sons]');if(rw){const r=SONL[+rw.dataset.sons];if(r){SON=sonDe(r);stopPA();o.remove();majPillSon();toast('Son choisi : '+r.titre,1800)}}};
+    o.addEventListener('input',e=>{if(e.target.id==='son-q'){clearTimeout(tm);tm=setTimeout(()=>chargerSons(e.target.value.trim()),300)}});
+    document.body.appendChild(o);chargerSons('')}
+  /* page d'un son : écouter, voir les vidéos, « Utiliser ce son » */
+  function pageSon(so){
+    if(!so)return;let o=$('sonp');if(o)o.remove();o=document.createElement('div');o.id='sonp';
+    const vids=LV.map((v,i)=>({v,i})).filter(x=>x.v.so&&x.v.so.id===so.id);
+    o.innerHTML='<div class="sonpg"><div class="sonph"><button type="button" data-sonpx aria-label="Retour">‹</button><b>Son</b></div>'+
+      '<div class="sonpt"><span class="sonpc">'+SIC.note+'</span><div><h2>'+esc(so.t)+'</h2><p>'+esc(so.a)+'</p><small>'+vids.length+' vidéo'+(vids.length>1?'s':'')+' sur cette page</small></div></div>'+
+      '<div class="sonpb"><button type="button" class="sonpl" data-sonpl>'+SIC.play+' Écouter</button><button type="button" class="sonpu" data-sonpu>♪ Utiliser ce son</button></div>'+
+      '<div class="sonpg2">'+(vids.length?vids.map(x=>'<button type="button" class="sonpv" data-sonpg="'+x.i+'"><video data-lz="'+esc(x.v.vid||'')+'#t=0.4" muted playsinline preload="none"></video></button>').join(''):'<p class="sonv">Sois le premier à utiliser ce son !</p>')+'</div></div>';
+    o.onclick=e=>{
+      if(e.target.closest('[data-sonpx]')){stopPA();o.remove();return}
+      const pl=e.target.closest('[data-sonpl]');if(pl){jouerPrev(so,null);pl.innerHTML=(PAid===so.id&&!PA.paused?SIC.pause+' Pause':SIC.play+' Écouter');return}
+      if(e.target.closest('[data-sonpu]')){stopPA();o.remove();SON=so;
+        if(!tk()&&!VTK.get()){toast('Crée un compte ou connecte-toi pour publier une vidéo.',2800);pmode='login';ouvrirPub();return}
+        if(getL('oda_acct')==='vendeur'&&VTK.get()&&window.ouvrirPubV)ouvrirPubV();else ouvrirPub();return}
+      const g=e.target.closest('[data-sonpg]');if(g){stopPA();o.remove();const f=$('vf'),sl=f&&f.children[+g.dataset.sonpg];if(sl){PFILT=null;appliquerPF();f.scrollTop=sl.offsetTop}}};
+    document.body.appendChild(o)}
+  /* compression : mono, 32 kHz, MP3 64 kb/s (≈ 0,5 Mo par minute) */
+  async function lameLib(){if(window.lamejs)return window.lamejs;await new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js';s.onload=ok;s.onerror=()=>ko(new Error('lib'));document.head.appendChild(s)});return window.lamejs}
+  async function compresserSon(file,prog){
+    const SR=32000,AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('audio');
+    const ab=await file.arrayBuffer(),ctx=new AC();let buf;
+    try{buf=await new Promise((ok,ko)=>{const p=ctx.decodeAudioData(ab,ok,ko);if(p&&p.catch)p.catch(ko)})}finally{try{ctx.close()}catch(e){}}
+    const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext,off=new OAC(1,Math.max(1,Math.ceil(buf.duration*SR)),SR),src=off.createBufferSource();
+    src.buffer=buf;src.connect(off.destination);src.start();
+    const r=await new Promise((ok,ko)=>{const p=off.startRendering();if(p&&p.then)p.then(ok,ko);else off.oncomplete=e=>ok(e.renderedBuffer)});
+    const f=r.getChannelData(0),pcm=new Int16Array(f.length);
+    for(let i=0;i<f.length;i++){const x=Math.max(-1,Math.min(1,f[i]));pcm[i]=x<0?x*32768:x*32767}
+    const L=await lameLib(),enc=new L.Mp3Encoder(1,SR,64),out=[],B=1152*16;
+    for(let i=0,k=0;i<pcm.length;i+=B,k++){const d=enc.encodeBuffer(pcm.subarray(i,i+B));if(d.length)out.push(new Int8Array(d));if(k%25===0){prog&&prog(Math.round(i/pcm.length*100));await new Promise(r=>setTimeout(r,0))}}
+    const e=enc.flush();if(e.length)out.push(new Int8Array(e));
+    return {blob:new Blob(out,{type:'audio/mpeg'}),duree:Math.round(buf.duration)}}
+  function envoyerSonXHR(blob,titre,duree,prog){return new Promise((ok,ko)=>{const x=new XMLHttpRequest();x.open('POST',SAPI);
+    x.setRequestHeader('Content-Type','audio/mpeg');x.setRequestHeader('apikey',DB_KEY);x.setRequestHeader('Authorization','Bearer '+DB_KEY);
+    x.setRequestHeader('x-vt',VTK.get());x.setRequestHeader('x-titre',encodeURIComponent(titre));x.setRequestHeader('x-duree',String(duree||0));
+    x.upload.onprogress=e=>{if(e.lengthComputable)prog&&prog(Math.round(e.loaded/e.total*100))};
+    x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}if(x.status===200&&j.ok)ok(j);else{const er=new Error(j.error||'Envoi impossible, réessaie.');er.code=j.code;ko(er)}};
+    x.onerror=()=>ko(new Error('Connexion coupée. Réessaie.'));x.send(blob)})}
+  let VPS=null;
+  async function chargerMesSons(){const j=await vapi({a:'mes',t:VTK.get()},SAPI);if(j.code==='auth'){VTK.set('');authVendeur();return}if(!j.error){VPS=j.list||[];if(!$('vsel').hidden&&VPT==='chansons'&&$('vsel').querySelector('.vpf')&&!$('vsel').querySelector('.vpf-sheet'))rendreProfilV()}else toast(j.error,2400)}
+  async function ajouterSon(file){
+    if(!file)return;
+    if(file.size>60*1024*1024){toast('Fichier trop gros (60 Mo maximum avant compression).',3200);return}
+    const base=(file.name||'').replace(/\.[^.]+$/,'').slice(0,60),titre=(prompt('Titre de la chanson',base)||'').trim().slice(0,80);
+    if(titre.length<2){toast('Titre trop court.',2000);return}
+    let b=$('sonprog');if(b)b.remove();b=document.createElement('div');b.id='sonprog';b.innerHTML='<div><b id="sonpm">Compression…</b><i><u id="sonpb"></u></i><small>Ne ferme pas cette page</small></div>';document.body.appendChild(b);
+    const mj=(m,p)=>{const a=$('sonpm'),u=$('sonpb');if(a)a.textContent=m;if(u)u.style.width=p+'%'};
+    try{
+      let blob,duree=0;
+      try{const r=await compresserSon(file,p=>mj('Compression… '+p+'%',p*.5));blob=r.blob;duree=r.duree}
+      catch(e){if(file.size<=8*1024*1024&&/audio\/(mpeg|mp3|mp4|aac|x-m4a|ogg|webm)/i.test(file.type||'')){blob=file;duree=0}else throw new Error("Impossible de lire ce fichier audio. Essaie un MP3 ou M4A.")}
+      if(blob.size>8*1024*1024)throw new Error('Chanson trop longue : 8 Mo maximum après compression.');
+      mj('Envoi…',50);
+      const j=await envoyerSonXHR(blob,titre,duree,p=>mj('Envoi… '+p+'%',50+p*.5));
+      if(j.chanson){VPS=[j.chanson].concat(VPS||[])}
+      toast('Chanson publiée ♪',2200)
+    }catch(e){if(e.code==='auth'){VTK.set('');authVendeur()}else alert(e.message||'Erreur')}
+    finally{const x=$('sonprog');if(x)x.remove();VPT='chansons';if(VPJ&&!$('vsel').hidden)rendreProfilV()}}
+  async function supprimerSon(id){if(!confirm('Supprimer cette chanson ? Les vidéos qui l’utilisent garderont leur son d’origine.'))return;
+    const j=await vapi({a:'del',t:VTK.get(),id},SAPI);if(j.error){toast(j.error,2400);return}VPS=(VPS||[]).filter(x=>x.id!==id);if(PAid===id)stopPA();rendreProfilV()}
+  function corpsSons(){
+    if(VPS===null){chargerMesSons();return '<div class="vpf-empty"><b>Chargement…</b></div>'}
+    return (VPS.length?'<div class="vps">'+VPS.map((x,i)=>'<div class="vpsr"><span class="vpsc">'+SIC.note+'</span><div class="vpst"><b>'+esc(x.titre)+'</b><small>'+dur(x.duree)+' · utilisée dans '+nbs(x.utilisations)+' vidéo'+(nbs(x.utilisations)>1?'s':'')+'</small></div><button type="button" class="sonp" data-vpsp="'+i+'" aria-label="Écouter">'+SIC.play+'</button><button type="button" class="vpsd" data-vpsdel="'+esc(x.id)+'" aria-label="Supprimer">✕</button></div>').join('')+'</div>'
+      :'<div class="vpf-empty">'+SIC.note+'<b>Aucune chanson</b><span>Touche « Ajouter une chanson » : elle sera compressée puis proposée à tous les utilisateurs comme son pour leurs vidéos.</span></div>')}
   async function ecranActif(v){
     $('vsel').innerHTML='<div class="vpf"><div class="vpf-load">Chargement…</div></div>';
     const j=await vapi({a:'profil',t:VTK.get()},VPRO);
@@ -3240,7 +3421,7 @@ document.documentElement.classList.remove('boot');
   function rendreProfilV(){
     cacheV();const j=VPJ,p=j.profil,ph=j.photos||[];
     const vds=j.videos||[],VB=VID_BASE+'/?f=';
-    const corps=(VPT==='videos')?(vds.length?
+    const art=(j.vendeur&&j.vendeur.type)==='artiste',corps=(VPT==='chansons'&&art)?corpsSons():(VPT==='videos')?(vds.length?
       '<div class="vpf-grid">'+vds.map(x=>'<button type="button" class="vpf-ph vid" data-vpvid="'+esc(x.id)+'"><video data-lz="'+esc(VB+x.vid)+'#t=0.6" muted playsinline preload="none"></video><span class="pl">'+VPIC.play+'</span>'+(x.statut==='En attente'?'<span class="att">En attente</span>':'')+(x.titre?'<span class="t">'+esc(x.titre)+'</span>':'')+'<span class="e">'+VPIC.eye+' '+nbk(x.vues)+'</span></button>').join('')+'</div>'
       :'<div class="vpf-empty">'+VPIC.vid+'<b>Aucune vidéo</b><span>Touche « Publier une vidéo » : tes vidéos publiées apparaîtront ici.</span></div>')
       :(ph.length?
@@ -3248,11 +3429,11 @@ document.documentElement.classList.remove('boot');
     $('vsel').innerHTML='<div class="vpf">'+VPDEC+
       '<div class="vpf-top"><span></span><button type="button" class="vpf-menu" data-vpmenu aria-label="Menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#161616" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>'+
       '<div class="vpf-head"><div class="vpf-av">'+(p.avatar?'<img src="'+esc(p.avatar)+'" alt="">':'<span>'+esc((p.nom||'?')[0].toUpperCase())+'</span>')+'</div>'+
-      '<div class="vpf-id"><h1>'+esc(p.nom)+VPBADGE+'<button type="button" class="vpf-sw" data-vpswitch aria-label="Changer de compte"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#161616" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button></h1><span class="vpf-pill">Marchand vérifié</span><div class="vpf-h">@'+esc(p.handle)+'</div><div class="vpf-loc">'+VPIC.pin+' '+esc(p.ville||'')+' Niger</div></div></div>'+
+      '<div class="vpf-id"><h1>'+esc(p.nom)+VPBADGE+'<button type="button" class="vpf-sw" data-vpswitch aria-label="Changer de compte"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#161616" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button></h1><span class="vpf-pill">'+(art?'Artiste vérifié':'Marchand vérifié')+'</span><div class="vpf-h">@'+esc(p.handle)+'</div><div class="vpf-loc">'+VPIC.pin+' '+esc(p.ville||'')+' Niger</div></div></div>'+
       '<div class="vpf-stats"><div><b>'+nbk(p.suivis)+'</b><small>Suivis</small></div><i></i><div><b>'+nbk(p.followers)+'</b><small>Followers</small></div><i></i><div><b>'+nbk(p.jaime)+'</b><small>J’aime</small></div></div>'+
       '<p class="vpf-bio">'+(p.bio?esc(p.bio):'<span style="opacity:.6">Touche le menu ≡ puis « Modifier le profil » pour décrire ta boutique.</span>')+'</p>'+
-      '<div class="vpf-btns"><button type="button" class="vpf-pub" data-vppub>'+VPIC.play+' Publier une vidéo</button><button type="button" class="vpf-sh" data-vpshare>'+VPIC.up+' Partager</button></div>'+
-      '<div class="vpf-tabs"><button type="button" data-vptab="videos" class="'+(VPT==='videos'?'on':'')+'">'+VPIC.vid+'Vidéos</button><button type="button" data-vptab="photos" class="'+(VPT==='photos'?'on':'')+'">'+VPIC.cam+'Photos</button></div>'+
+      '<div class="vpf-btns"><button type="button" class="vpf-pub" data-vppub>'+VPIC.play+' Publier une vidéo</button><button type="button" class="vpf-sh" data-vpshare>'+VPIC.up+' Partager</button>'+(art?'<label class="vpf-sh vpf-son" for="vp-son">♪ Chanson</label><input type="file" id="vp-son" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg" hidden>':'')+'</div>'+
+      '<div class="vpf-tabs"><button type="button" data-vptab="videos" class="'+(VPT==='videos'?'on':'')+'">'+VPIC.vid+'Vidéos</button><button type="button" data-vptab="photos" class="'+(VPT==='photos'?'on':'')+'">'+VPIC.cam+'Photos</button>'+(art?'<button type="button" data-vptab="chansons" class="'+(VPT==='chansons'?'on':'')+'">'+SIC.note+'Chansons</button>':'')+'</div>'+
       '<div class="vpf-body">'+corps+'</div><input type="file" id="vp-addfile" accept="image/*" hidden>'+
       '<nav class="vpf-nav"><button type="button" data-vpnav="accueil">'+VPIC.home+'<small>Accueil</small></button><button type="button" data-vpnav="panier">'+VPIC.cart+'<small>Panier</small></button><button type="button" data-vpnav="video">'+VPIC.vid+'<small>Vidéo</small></button><button type="button" data-vpmsg>'+VPIC.chat+'<small>Message</small></button><button type="button" class="on" data-vpnav="profil">'+VPIC.user+'<small>Profil</small></button></nav></div>'}
   function feuilleV(html){const f=document.createElement('div');f.className='vpf-sheet';f.innerHTML='<div class="box">'+html+'</div>';f.addEventListener('click',e=>{if(e.target===f)f.remove()});$('vsel').appendChild(f);return f}
@@ -3330,7 +3511,7 @@ document.documentElement.classList.remove('boot');
     const o=b.textContent;b.textContent='Copié ✓';setTimeout(()=>b.textContent=o,1600)}
   function formVendeur(v){
     v=v||{};
-    $('vsel').innerHTML='<div class="vabar"><button type="button" data-vsback aria-label="Retour">‹</button><b>Devenir vendeur</b></div>'+
+    $('vsel').innerHTML='<div class="vabar"><button type="button" data-vsback aria-label="Retour">‹</button><b>Mon compte</b></div>'+
       '<div class="vsf"><div class="vhd"><span>Compte : <b>'+esc(v.nom||'')+'</b></span><button type="button" id="vs-out">Déconnexion</button></div>'+
       '<h2>Demande de compte vendeur</h2><p>Ton compte est créé. Complète ces informations puis contacte ODA SHOP sur WhatsApp. Après vérification et abonnement, tes vidéos seront publiées sur ton profil.</p>'+
       '<label>Nom de ta boutique ou ton nom *</label><input type="text" id="vs-nom" maxlength="60" value="'+esc(v.nom||getL('oda_nom')||'')+'">'+
@@ -3458,6 +3639,8 @@ document.documentElement.classList.remove('boot');
     if(z=q('[data-vpdel]')){const id=z.dataset.vpdel;q('.vpf-sheet').remove();if(!confirm('Supprimer cette photo ?'))return;
       vapi({a:'photo_del',t:VTK.get(),id},VPRO).then(j=>{if(j.profil){VPJ=j;rendreProfilV()}else toast(j.error||'Erreur')});return}
     if(z=q('[data-vptab]')){VPT=z.dataset.vptab;rendreProfilV();return}
+    if(z=q('[data-vpsp]')){const r=(VPS||[])[+z.dataset.vpsp];if(r)jouerPrev({id:r.id,u:r.url},z);return}
+    if(z=q('[data-vpsdel]')){supprimerSon(z.dataset.vpsdel);return}
     if(q('[data-vpshare]')){partagerV();return}
     if(q('[data-vppub]')){$('vsel').hidden=true;if(window.ouvrirPubV)ouvrirPubV();return}
     if(z=q('[data-vpnav]')){if(z.dataset.vpnav==='profil'){$('vsel').scrollTop=0;return}$('vsel').hidden=true;const a=document.querySelector('.nav a[data-v="'+z.dataset.vpnav+'"]');if(a)a.click();return}
@@ -3466,7 +3649,7 @@ document.documentElement.classList.remove('boot');
   function majPV(){let d=null;try{d=JSON.parse(localStorage.getItem('oda_vdemande')||'null')}catch(e){}
     const m=$('pvmsg'),b=$('pvend');if(!m||!b)return;
     m.textContent=d?'Demande envoyée à ODA SHOP le '+new Date(d.t).toLocaleDateString('fr-FR')+'. Réponse sur WhatsApp.':'';
-    b.innerHTML='<span class="ico">'+IC.store(22)+'</span><b>'+(d?'Renvoyer ma demande vendeur':'Devenir vendeur')+'</b><i class="chev">›</i>'}
+    b.innerHTML='<span class="ico">'+IC.store(22)+'</span><b>Ajouter un compte</b><i class="chev">›</i>'}
   window.ouvrirVendeur=async()=>{
     $('vsel').hidden=false;$('vsel').scrollTop=0;
     if(!VTK.get()){authVendeur();return}
@@ -3476,11 +3659,12 @@ document.documentElement.classList.remove('boot');
       if(j.code==='auth'){VTK.set('');VPJ=null;authVendeur();return}
       if(j.profil){VPJ=j;if(!$('vsel').hidden&&$('vsel').querySelector('.vpf')&&!$('vsel').querySelector('.vpf-sheet'))rendreProfilV()}
       return}
-    $('vsel').innerHTML='<div class="vabar"><button type="button" data-vsback aria-label="Retour">‹</button><b>Devenir vendeur</b></div><div class="vsf"><p>Chargement…</p></div>';
+    $('vsel').innerHTML='<div class="vabar"><button type="button" data-vsback aria-label="Retour">‹</button><b>Mon compte</b></div><div class="vsf"><p>Chargement…</p></div>';
     const j=await vapi({a:'me',t:VTK.get()});
     if(j.vendeur){ecranVendeur(j.vendeur);return}
     if(j.code==='auth'){VTK.set('');authVendeur();return}
     $('vsel').innerHTML='<div class="vabar"><button type="button" data-vsback aria-label="Retour">‹</button><b>Compte vendeur</b></div><div class="vsf"><p style="text-align:center">'+esc(j.error||'Connexion impossible.')+'</p><p style="text-align:center">Tu restes connecté à ton compte vendeur.</p><button class="go" type="button" id="vp-refresh">Réessayer</button></div>'};
+  document.addEventListener('change',e=>{const t=e.target;if(t&&t.id==='vp-son'){const f=t.files&&t.files[0];t.value='';if(f)ajouterSon(f)}});
   const CAPI=DB_URL+'/functions/v1/client-api';
   const tk=()=>getL('oda_ct')||'';
   const sTk=(t,n)=>{try{if(t){localStorage.setItem('oda_ct',t);localStorage.setItem('oda_cn',n||'')}else{localStorage.removeItem('oda_ct');localStorage.removeItem('oda_cn')}}catch(e){}};
@@ -3502,6 +3686,7 @@ document.documentElement.classList.remove('boot');
     if($('cout'))$('cout').hidden=!log;
   }
   async function chargerMoi(){
+    if(modeV()){FOL=new Set(lgF());ME={id:'',followers:0,following:FOL.size,videos:0};majBadges();return}
     if(!tk()){FOL=new Set();ME={id:'',followers:0,following:0,videos:0};majBadges();return}
     const j=await capi({a:'me',t:tk()});if(j.error)return;ME=j;bioDe(j.id);try{appliquerPF()}catch(e){}{const ph=getL('oda_photo');if(ph&&getL('oda_avup')!==ph.length+'')window.__avUp(ph)}FOL=new Set(j.ids||[]);majBadges();if(window.lierPush)lierPush();if(window.proposerNotif)proposerNotif();if(!$('v-profil').hidden)profilVue();majPset()}
   let VT='all';
@@ -3524,6 +3709,7 @@ document.documentElement.classList.remove('boot');
     document.addEventListener('timeupdate',e=>{const v=e.target;if(!v||v.tagName!=='VIDEO')return;const sl=v.closest&&v.closest('.vs');if(!sl||sl.classList.contains('seek'))return;const bar=sl.querySelector('.vprog i');if(bar&&v.duration>0&&isFinite(v.duration))bar.style.width=(v.currentTime/v.duration*100)+'%'},true)})();
   function majBadges(){appliquerVT();document.querySelectorAll('i[data-vfol]').forEach(i=>{const id=i.dataset.vfol,on=FOL.has(id);i.textContent=on?'✓':'+';i.classList.toggle('ok',on);i.hidden=(on||id===ME.id)})}
   async function suivre(id){
+    if(modeV()){const on=!FOL.has(id);if(on)FOL.add(id);else FOL.delete(id);try{localStorage.setItem(kF(),JSON.stringify([...FOL]))}catch(e){}ME.following=FOL.size;majBadges();toast(on?'Tu suis ce compte':'Tu ne suis plus ce compte',1600);return}
     if(!tk()){toast('Connecte-toi pour suivre ce compte.',2200);pmode='login';ouvrirPub();return}
     const j=await capi({a:'follow',t:tk(),id:id});if(j.error){toast(j.error,2600);return}
     if(j.suivi)FOL.add(id);else FOL.delete(id);
@@ -3570,9 +3756,9 @@ document.documentElement.classList.remove('boot');
     if(pst==='send')return '<div class="vsf pctr">'+dots(3)+'<div class="pbig-ico">⏳</div><h2>Publication en cours…</h2><p>Ne ferme pas cette page, l’allègement peut prendre un moment.</p><div class="pbar"><i id="pb-bi"></i></div><div class="vmsg" id="pb-msg" style="color:#555"></div></div>';
     if(pst==='done')return PPH?'<div class="vsf pctr">'+dots(3)+'<div class="pbig-ico">'+IC.check(40)+'</div><h2>Photo publiée !</h2><p>Elle est maintenant dans l’onglet Photos de ton profil vendeur.</p><button class="go" type="button" id="pb-see">Voir mon profil</button><button class="lnk" type="button" data-pagain>Publier autre chose</button></div>':'<div class="vsf pctr">'+dots(3)+'<div class="pbig-ico">'+IC.check(40)+'</div><h2>Vidéo publiée !</h2><p>Elle est maintenant visible par tout le monde dans l’onglet Vidéos.</p><button class="go" type="button" id="pb-see">'+(VMODE?'Voir mon profil':'▶ Voir dans Vidéos')+'</button><button class="lnk" type="button" data-pagain>Publier une autre vidéo</button></div>';
     return '<div class="vcam"><video id="cam-v" autoplay muted playsinline></video><div class="vsh"></div>'+
-      '<button type="button" class="cx" data-vpback aria-label="Fermer">'+IC.x(22)+'</button><div class="czm" id="cam-z" hidden></div><div class="ctm" id="cam-t" hidden></div>'+
+      '<button type="button" class="cx" data-vpback aria-label="Fermer">'+IC.x(22)+'</button><button type="button" class="cson'+(SON?' on':'')+'" data-cson><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="6.5" cy="18" r="3"/><circle cx="17.5" cy="16" r="3"/></svg><span id="cam-son">'+esc(SON?SON.t:'Sons')+'</span></button><div class="czm" id="cam-z" hidden></div><div class="ctm" id="cam-t" hidden></div>'+
       '<div class="crail"><button type="button" class="crb" data-cflip aria-label="Retourner"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg><span>Retourner</span></button><button type="button" class="crb" data-ctmr aria-label="Minuterie"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span id="cam-tmr">'+(TMR?TMR+' s':'Minuterie')+'</span></button><button type="button" class="crb ctorch" data-ctorch aria-label="Flash" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Flash</span></button></div>'+
-      '<div class="cmsg" id="pb-msg">'+esc(msg||'')+'</div>'+
+      '<div class="cmsg" id="pb-msg">'+esc(msg||'')+'</div><button type="button" class="cretry" id="cam-retry" data-cretry hidden>Réessayer la caméra</button>'+
       '<div class="cfxs" id="cam-fxs" hidden>'+FXL.map(f=>'<button type="button" data-cfx="'+f[0]+'" class="'+(FX===f[0]?'on':'')+'"><i style="filter:'+(f[1]||'none')+'"></i><span>'+f[2]+'</span></button>').join('')+'</div>'+
       '<div class="cdur">'+[[15,'15 s'],[60,'60 s'],[180,'3 min']].map(d=>'<button type="button" data-cdur="'+d[0]+'" class="'+(CMAX===d[0]?'on':'')+'">'+d[1]+'</button>').join('')+'</div>'+
       '<div class="cbar"><button type="button" class="cside" data-cfxo aria-label="Effets"><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"/><circle cx="15.5" cy="9" r="5.5"/><circle cx="12.2" cy="15" r="5.5"/></svg></i><span>Effets</span></button>'+
@@ -3588,7 +3774,7 @@ document.documentElement.classList.remove('boot');
   function startCrop(v){stopCrop();const R0=(v.clientWidth&&v.clientHeight)?v.clientWidth/v.clientHeight:innerWidth/innerHeight,R=Math.max(.4,Math.min(.5625,R0)),sh0=v.videoHeight,ch=Math.max(2,Math.round(Math.min(sh0,1280)/2)*2),cw=Math.max(2,Math.round(ch*R/2)*2);
     const c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d');CV=c;
     CVT=setInterval(()=>{try{const sh=v.videoHeight,sw=Math.min(v.videoWidth,Math.round(sh*R));if(!sh)return;x.filter=(FXOK&&FXC())||'none';x.drawImage(v,(v.videoWidth-sw)/2,0,sw,sh,0,0,cw,ch)}catch(_){}},33)}
-  function stopCam(){stopCrop();try{if(REC&&REC.state!=='inactive'){REC.onstop=null;REC.stop()}}catch(e){}REC=null;clearInterval(CTM);if(CAM){try{CAM.getTracks().forEach(t=>t.stop())}catch(e){}CAM=null}}
+  function stopCam(){try{PA.pause()}catch(_){}stopCrop();try{if(REC&&REC.state!=='inactive'){REC.onstop=null;REC.stop()}}catch(e){}REC=null;clearInterval(CTM);if(CAM){try{CAM.getTracks().forEach(t=>t.stop())}catch(e){}CAM=null}}
   async function startCam(){
     const v=$('cam-v');if(!v)return;
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){camKo();return}
@@ -3612,7 +3798,7 @@ document.documentElement.classList.remove('boot');
       const tb=document.querySelector('.ctorch');if(tb&&caps.torch)tb.hidden=false;
       if(caps.zoom&&caps.zoom.max>caps.zoom.min){let cur=1;try{cur=(CTRK.getSettings().zoom)||caps.zoom.min}catch(_){}ZM={min:caps.zoom.min,max:caps.zoom.max,cur:cur};if(cur>caps.zoom.min+.01){try{CTRK.applyConstraints({advanced:[{zoom:caps.zoom.min}]});ZM.cur=caps.zoom.min}catch(_){}}}}
     catch(e){camKo()}}
-  function camKo(){const m=$('pb-msg');if(m)m.textContent='Caméra indisponible : autorise-la dans ton navigateur, ou utilise « Galerie » / « Filmer ».';const f=$('cam-fb');if(f)f.hidden=false;const r=$('cam-rec');if(r)r.style.display='none'}
+  function camKo(){const m=$('pb-msg');if(m)m.textContent='La caméra ne démarre pas. Autorise la caméra pour ODA SHOP dans les réglages du téléphone, puis touche « Réessayer ». Tu peux aussi filmer avec l’appareil photo du téléphone ou importer une vidéo.';const f=$('cam-fb');if(f)f.hidden=false;const r=$('cam-rec');if(r)r.style.display='none';const c=document.querySelector('.vcam');if(c)c.classList.add('nocam');const rt=$('cam-retry');if(rt)rt.hidden=false}
   function torche(){if(!CTRK)return;TON=!TON;CTRK.applyConstraints({advanced:[{torch:TON}]}).then(()=>{const b=document.querySelector('.ctorch');if(b)b.classList.toggle('on',TON)}).catch(()=>{TON=false})}
   (function(){let d0=0,z0=1,tm=0;const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
     document.addEventListener('touchstart',e=>{if(!ZM||pst!=='pick'||!e.target.closest||!e.target.closest('.vcam')||e.touches.length!==2)return;d0=dist(e);z0=ZM.cur},{passive:true});
@@ -3627,9 +3813,9 @@ document.documentElement.classList.remove('boot');
     try{REC=new MediaRecorder(S,Object.assign({videoBitsPerSecond:S===CAM?1000000:2500000,audioBitsPerSecond:64000},mt?{mimeType:mt}:{}))}catch(e){camKo();return}
     CH=[];REC.ondataavailable=e=>{if(e.data&&e.data.size)CH.push(e.data)};
     const type=(REC.mimeType||mt||'video/webm').split(';')[0];
-    REC.onstop=()=>{clearInterval(CTM);const bl=new Blob(CH,{type:type});CH=[];if(bl.size<2000){formPub('Enregistrement trop court, réessaie.');return}
+    REC.onstop=()=>{try{PA.pause()}catch(_){}clearInterval(CTM);const bl=new Blob(CH,{type:type});CH=[];if(bl.size<2000){formPub('Enregistrement trop court, réessaie.');return}
       const f=new File([bl],'oda.'+(/mp4/.test(type)?'mp4':'webm'),{type:type});f.cam=true;f.dur=CT;stopCam();libPU();PF=f;PU=URL.createObjectURL(f);ED=edNew();pst='editor';formPub()};
-    REC.start(1000);CT=0;const t=$('cam-t'),r=$('cam-rec');if(t){t.hidden=false;t.textContent='0:00'}if(r)r.classList.add('on');
+    REC.start(1000);if(SON){try{PAid=SON.id;PA.src=SON.u;PA.currentTime=0;PA.play().catch(()=>{})}catch(_){}}CT=0;const t=$('cam-t'),r=$('cam-rec');if(t){t.hidden=false;t.textContent='0:00'}if(r)r.classList.add('on');
     CTM=setInterval(()=>{CT++;const t=$('cam-t');if(t)t.textContent=Math.floor(CT/60)+':'+String(CT%60).padStart(2,'0');if(CT>=Math.min(CMAX,MAXS)&&REC&&REC.state==='recording')REC.stop()},1000)}
   window.ouvrirPubV=()=>{VMODE=true;resetPub();formPub();$('vpub').hidden=false;$('vpub').scrollTop=0};
   window.ouvrirPub=()=>{VMODE=false;resetPub();formPub();$('vpub').hidden=false;$('vpub').scrollTop=0};
@@ -3808,8 +3994,8 @@ document.documentElement.classList.remove('boot');
   async function envoyerVideoCF(f,titre,desc,prix,photo){
     const id=await envoyerCF(f,/webm/i.test(f.type||'')?'video/webm':'video/mp4',p=>{const b=$('pb-bi');if(b)b.style.width=p+'%';const m=$('pb-msg');if(m)m.textContent=p<100?'Envoi… '+p+'%':'Traitement…'});
     const pid=(photo&&/f=([\w-]{20,250})$/.exec(photo)||[])[1]||'';
-    const j=VMODE?await capi({a:'video_publish',t:VTK.get(),titre,desc,vid:id},'vendeur-profil'):await capi({a:'publish',t:ptk(),titre,desc,prix,vid:id,photo:pid},'video-publish');
-    if(j.error){if(j.code==='auth'){if(VMODE)VTK.set('');else sTk('')}throw new Error(j.error)}if(VMODE&&j.profil){VPJ=j;VPT='videos'}return j}
+    const j=VMODE?await capi({a:'video_publish',t:VTK.get(),titre,desc,vid:id,son:(SON&&SON.id)||''},'vendeur-profil'):await capi({a:'publish',t:ptk(),titre,desc,prix,vid:id,photo:pid,son:(SON&&SON.id)||''},'video-publish');
+    if(j.error){if(j.code==='auth'){if(VMODE)VTK.set('');else sTk('')}throw new Error(j.error)}SON=null;if(VMODE&&j.profil){VPJ=j;VPT='videos'}return j}
   async function envoyerVideo(f,titre,desc,prix,photo){if(VMODE)return envoyerVideoCF(f,titre,desc,prix,photo);if(VIDOK){try{return await envoyerVideoCF(f,titre,desc,prix,photo)}catch(e){if(!/Connexion coupée/.test(e.message))throw e}}return envoyerVideoLegacy(f,titre,desc,prix,photo)}
   async function envoyerVideoLegacy(f,titre,desc,prix,photo){for(let i=1;;i++){try{return await envoyerVideo1(f,titre,desc,prix,photo)}catch(e){if(!/Connexion coupée/.test(e.message))throw e;if(i>=3)throw new Error('Connexion coupée pendant l’envoi. Vérifie ton réseau (Wi-Fi si possible) et réessaie.');const m=$('pb-msg');if(m)m.textContent='Connexion instable, nouvel essai '+(i+1)+'/3…';await new Promise(r=>setTimeout(r,1500*i))}}}
   function envoyerVideo1(f,titre,desc,prix,photo){return new Promise((ok,ko)=>{const x=new XMLHttpRequest();x.open('POST',CAPI);x.setRequestHeader('Content-Type',/webm/i.test(f.type||'')?'video/webm':'video/mp4');if(VMODE)x.setRequestHeader('x-vt',VTK.get());else x.setRequestHeader('x-token',tk());x.setRequestHeader('x-titre',encodeURIComponent(titre));x.setRequestHeader('x-desc',encodeURIComponent(desc));x.setRequestHeader('x-prix',String(prix||0));x.setRequestHeader('x-photo',photo||'');
@@ -3838,6 +4024,8 @@ document.documentElement.classList.remove('boot');
         window.__cdn=setInterval(()=>{n--;if(n<=0||!$('cam-v')){clearInterval(window.__cdn);window.__cdn=0;o.remove();if($('cam-v')&&pst==='pick')recCam();return}o.textContent=n},1000);return}
       if(window.__cdn){clearInterval(window.__cdn);window.__cdn=0;const o=document.querySelector('.ccount');if(o)o.remove();return}
       recCam();return}
+    if(t.closest('[data-cretry]')){const c=document.querySelector('.vcam');if(c)c.classList.remove('nocam');const m=$('pb-msg');if(m)m.textContent='';const r=$('cam-rec');if(r)r.style.display='';const f=$('cam-fb');if(f)f.hidden=true;const b=$('cam-retry');if(b)b.hidden=true;startCam();return}
+    if(t.closest('[data-cson]')){ouvrirSons();return}
     if(t.closest('[data-cfxo]')){const b=$('cam-fxs');if(!FXOK&&!/android/i.test(navigator.userAgent)){toast('Effets bientôt disponibles sur ton téléphone',2200);return}if(b)b.hidden=!b.hidden;return}
     {const fb=t.closest('[data-cfx]');if(fb){FX=fb.dataset.cfx;const v=$('cam-v');if(v){v.style.filter=FXC()||'';if(FXOK&&(FX!=='none'||CV)&&v.videoWidth){const vr=v.videoWidth/v.videoHeight,sr=innerWidth/innerHeight;if(FX!=='none'||(sr<vr&&1-sr/vr>.02)||v.videoWidth>v.videoHeight)startCrop(v);else stopCrop()}}document.querySelectorAll('[data-cfx]').forEach(x=>x.classList.toggle('on',x===fb));return}}
     if(t.closest('[data-ctorch]')){torche();return}
@@ -3901,11 +4089,13 @@ document.documentElement.classList.remove('boot');
     const av=(img,n)=>img?'<img src="'+esc(img)+'" alt="">':esc((n||'?')[0].toUpperCase());
     o.innerHTML='<div class="swx"><div class="swg"></div><h3>Changer de compte</h3>'+
       '<button type="button" class="swi" data-sw="simple"><span class="swa">'+av(f,nom)+'</span><span class="swt"><b>'+esc(nom)+'</b><small>Compte simple'+(tk()?' · '+esc(slug(nom)):'')+'</small></span>'+(cur==='simple'?'<span class="swc">✓</span>':'')+'</button>'+
-      (vt&&vn?'<button type="button" class="swi" data-sw="vendeur"><span class="swa">'+av(window.__vpav||'',vn)+'</span><span class="swt"><b>'+esc(vn)+'</b><small>Compte vendeur</small></span>'+(cur==='vendeur'?'<span class="swc">✓</span>':'')+'</button>'
-       :'<button type="button" class="swi swd" data-sw="vendeur"><span class="swa">+</span><span class="swt"><b>Compte vendeur</b><small>Se connecter ou en créer un</small></span></button>')+'</div>';
-    o.onclick=e=>{const b=e.target.closest('[data-sw]');if(!b){if(e.target===o)o.remove();return}o.remove();const w=b.dataset.sw;if(w===cur)return;if(w==='vendeur'&&window.ouvrirVendeur)ouvrirVendeur();else if(w==='simple'){setL('oda_acct','simple');$('vsel').hidden=true;show('profil')}};
+      (vt&&vn?'<button type="button" class="swi" data-sw="vendeur"><span class="swa">'+av(window.__vpav||'',vn)+'</span><span class="swt"><b>'+esc(vn)+'</b><small>'+(getL('oda_vtype')==='artiste'?'Compte artiste':'Compte vendeur')+'</small></span>'+(cur==='vendeur'?'<span class="swc">✓</span>':'')+'</button>'
+       :'<button type="button" class="swi swd" data-sw="vendeur"><span class="swa">+</span><span class="swt"><b>Ajouter un compte</b><small>Vendeur ou artiste</small></span></button>')+'</div>';
+    o.onclick=e=>{const b=e.target.closest('[data-sw]');if(!b){if(e.target===o)o.remove();return}o.remove();const w=b.dataset.sw;if(w===cur)return;if(w==='vendeur'&&window.ouvrirVendeur){if(getL('oda_vt'))ouvrirVendeur();else window.choixCompte()}else if(w==='simple'){setL('oda_acct','simple');$('vsel').hidden=true;show('profil')}};
     document.body.appendChild(o)}
   window.switcherComptes=switcherComptes;
+  window.__acctChange=()=>{likes=lg();document.querySelectorAll('.vlk').forEach(b=>{const v=LV[+b.dataset.vlike];if(v)b.classList.toggle('on',likes.includes(v.i))});
+    VT='all';chargerMoi().then(()=>{try{majBadges()}catch(e){}});if(!$('v-profil').hidden)profilVue()};
   window.majProfil=()=>{maj();$('pset').hidden=true;profilVue();chargerMyV();chargerMoi().then(()=>majInbox())};
   // ===== Boîte de réception : commentaires reçus sur mes vidéos =====
   let INB=[],NOT={abo:[],lik:[],sys:[]};
@@ -3997,7 +4187,7 @@ document.documentElement.classList.remove('boot');
     if(t.closest('[data-ppub]')){ouvrirPub();return}
     if(t.closest('[data-pshare]')){const nm=(tk()&&getL('oda_cn'))||getL('oda_nom')||'ODA SHOP',u=location.origin+location.pathname.replace(/[^/]*$/,''),tx='Retrouve '+nm+' sur ODA SHOP';
       partagerImg('ODA SHOP',tx,u,null,myAv()).then(ok=>{if(!ok)navigator.clipboard.writeText(tx+' : '+u).then(()=>toast('Lien copié')).catch(()=>{})});return}
-    if(t.closest('[data-pvend]')){ouvrirVendeur();return}
+    if(t.closest('[data-pvend]')){choixCompte();return}
     if(b=t.closest('[data-fl]')){if(!tk()){toast('Connecte-toi pour voir ta liste.',2200);return}listeFol(b.dataset.fl,b.dataset.flid);return}
     if(b=t.closest('[data-ptab]')){const pf=$('pfeed'),st=pf.scrollTop;ptab=b.dataset.ptab;profilVue();const tb=pf.querySelector('.vtabs');pf.scrollTop=Math.min(st,tb?tb.offsetTop:0);return}
     if(b=t.closest('[data-pgo]')){const ix=+b.dataset.pgo;if(LV[ix])ouvrirFeedProfil([...document.querySelectorAll('#pfeed [data-pgo]')].map(x=>+x.dataset.pgo),ix,'profil')}
@@ -4007,7 +4197,7 @@ document.documentElement.classList.remove('boot');
   if(tk())chargerMoi();
   function modifierBio(){const v=prompt('Ta bio (150 caractères max) :',BIO[ME.id]||'');if(v===null)return;fetch(DB_URL+'/functions/v1/client-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'set_bio',t:tk(),bio:v})}).then(r=>r.json()).then(j=>{if(j.error){toast(j.error,2600);return}BIO[ME.id]=j.bio;profilVue();majPset();toast('Bio enregistrée',1800)}).catch(()=>toast('Pas de connexion.',2200))}
   if($('pbioset'))$('pbioset').onclick=modifierBio;
-  if($('pvend'))$('pvend').onclick=()=>ouvrirVendeur();
+  if($('pvend'))$('pvend').onclick=()=>choixCompte();
   const TAP={t:0,x:0,y:0,h:0};
   function coeur(sl,x,y,on){const r=sl.getBoundingClientRect(),d=document.createElement('div');d.className='dbh'+(on?'':' off');
     d.style.left=(x-r.left)+'px';d.style.top=(y-r.top)+'px';
@@ -4016,8 +4206,9 @@ document.documentElement.classList.remove('boot');
   $('v-video').addEventListener('click',e=>{
     const t=e.target;let b;
     if(b=t.closest('[data-fl]')){listeFol(b.dataset.fl,b.dataset.flid);return}
-    if(b=t.closest('[data-vlike]')){const v=LV[+b.dataset.vlike];if(!v)return;const i=likes.indexOf(v.i);if(i<0)likes.push(v.i);else likes.splice(i,1);svl();if(tk()&&String(v.i).startsWith('db'))envoiLike(String(v.i).slice(2),i<0);v.nl=Math.max(0,(v.nl||0)+(i<0?1:-1));const sm=b.querySelector('small');if(sm)sm.textContent=nbv(v.nl);b.classList.toggle('on',i<0);return}
-    if(t.closest('[data-vmute]')){muted=!muted;vids().forEach(v=>v.muted=muted);document.querySelectorAll('[data-vmute]').forEach(x=>x.innerHTML=(muted?ICO.mut:ICO.snd)+'<small>Son</small>');
+    if(b=t.closest('[data-vson]')){const v=LV[+b.dataset.vson];if(v&&v.so)pageSon(v.so);return}
+    if(b=t.closest('[data-vlike]')){const v=LV[+b.dataset.vlike];if(!v)return;const i=likes.indexOf(v.i);if(i<0)likes.push(v.i);else likes.splice(i,1);svl();if(tk()&&!modeV()&&String(v.i).startsWith('db'))envoiLike(String(v.i).slice(2),i<0);v.nl=Math.max(0,(v.nl||0)+(i<0?1:-1));const sm=b.querySelector('small');if(sm)sm.textContent=nbv(v.nl);b.classList.toggle('on',i<0);return}
+    if(t.closest('[data-vmute]')){muted=!muted;vids().forEach(v=>v.muted=muted);SA.muted=muted;majSon();document.querySelectorAll('[data-vmute]').forEach(x=>x.innerHTML=(muted?ICO.mut:ICO.snd)+'<small>Son</small>');
       const sl=$('vf').children[actif],v=sl&&sl.querySelector('video');if(v&&!muted)v.play().catch(()=>{});return}
     if(b=t.closest('[data-vfol]')){e.stopPropagation();suivre(b.dataset.vfol);return}
     if(b=t.closest('[data-vacc]')){cur=b.dataset.vacc||'';tab='v';compte();$('vacc').hidden=false;$('vacc').scrollTop=0;vids().forEach(v=>v.pause());const o=LV.find(v=>keyOf(v)===cur&&v.cid);if(o&&o.cid!==ME.id)statsDe(o.cid);return}
@@ -4058,6 +4249,18 @@ function scan(r){if(!io||eco())return;(r.querySelectorAll?r.querySelectorAll('vi
 try{io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);go(e.target)}}),{rootMargin:'80px'});
 new MutationObserver(m=>{m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches('video[data-lz]'))io.observe(n);else scan(n)}}))}).observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener('DOMContentLoaded',()=>scan(document))}catch(e){}})();
+</script>
+<script>
+/* images : décodage hors du fil principal, chargement paresseux hors du premier écran */
+(function(){try{const fix=i=>{if(i.tagName!=='IMG')return;if(!i.hasAttribute('decoding'))i.decoding='async';if(!i.hasAttribute('loading')&&!i.closest('#pprod:first-child,.carousel'))i.loading='lazy'};
+document.querySelectorAll('img').forEach(fix);
+new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.tagName==='IMG')fix(n);else if(n.querySelectorAll)n.querySelectorAll('img').forEach(fix)}))).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
+</script>
+<script>
+/* barre d'état noire quand la caméra ou l'éditeur est plein écran */
+(function(){try{const m=document.querySelector('meta[name="theme-color"]'),vp=document.getElementById('vpub');if(!m||!vp)return;const J=m.getAttribute('content')||'#D9A21A';
+const maj=()=>{const noir=!vp.hidden&&!!vp.querySelector('.vcam,.ved');m.setAttribute('content',noir?'#000000':J)};
+new MutationObserver(maj).observe(vp,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});maj()}catch(e){}})();
 </script>
 </body>
 </html>
