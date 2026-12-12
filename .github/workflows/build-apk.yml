@@ -30,7 +30,10 @@ jobs:
       - name: Configurer Bubblewrap
         run: |
           mkdir -p ~/.bubblewrap
-          echo "{\"jdkPath\":\"$JAVA_HOME\",\"androidSdkPath\":\"$ANDROID_HOME\"}" > ~/.bubblewrap/config.json
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "SDK=$SDK"; ls -la "$SDK" "$SDK/cmdline-tools" "$SDK/build-tools" 2>&1 || true
+          mkdir -p "$SDK/tools"   # Bubblewrap vérifie la présence de ce dossier
+          echo "{\"jdkPath\":\"$JAVA_HOME\",\"androidSdkPath\":\"$SDK\"}" > ~/.bubblewrap/config.json
           cat ~/.bubblewrap/config.json
 
       - name: Clé de signature
@@ -65,10 +68,10 @@ jobs:
           bubblewrap --version || true
           ls -la
           # 1) génère le projet Android à partir de twa-manifest.json (réponses automatiques aux questions)
-          yes "" | bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json 2>&1 || echo "update: code $?"
+          printf "\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n" | bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json 2>&1 || echo "update: code $?"
           ls -la
           # 2) compile (le mot de passe de la clé vient des variables BUBBLEWRAP_*)
-          yes "" | bubblewrap build --skipPwaValidation 2>&1
+          printf "\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n" | bubblewrap build --skipPwaValidation 2>&1
           ls -la *.apk
           APK=$(ls *.apk | grep -i signed | head -1)
           [ -n "$APK" ] || APK=$(ls *.apk | head -1)
