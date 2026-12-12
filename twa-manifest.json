@@ -3,22 +3,33 @@
   "host": "ibrahhalidzakarie3-bot.github.io",
   "name": "ODA SHOP",
   "launcherName": "ODA SHOP",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
-  "themeColor": "#D9A21A",
-  "navigationColor": "#ffffff",
-  "backgroundColor": "#ffffff",
+  "themeColor": "#F7F5EF",
+  "themeColorDark": "#141414",
+  "navigationColor": "#F7F5EF",
+  "navigationColorDark": "#141414",
+  "navigationDividerColor": "#F7F5EF",
+  "navigationDividerColorDark": "#141414",
+  "backgroundColor": "#F7F5EF",
   "enableNotifications": true,
   "startUrl": "/ODA_SHOP-apk/index.html",
   "iconUrl": "https://ibrahhalidzakarie3-bot.github.io/ODA_SHOP-apk/icon-512.png",
   "maskableIconUrl": "https://ibrahhalidzakarie3-bot.github.io/ODA_SHOP-apk/icon-maskable-512.png",
   "webManifestUrl": "https://ibrahhalidzakarie3-bot.github.io/ODA_SHOP-apk/manifest.json",
-  "appVersion": "1",
-  "appVersionCode": 1,
+  "appVersion": "2",
+  "appVersionCode": 2,
   "fallbackType": "customtabs",
   "minSdkVersion": 21,
-  "signingKey": {"path": "./signing.keystore", "alias": "oda"},
-  "features": {},
+  "signingKey": {
+    "path": "./signing.keystore",
+    "alias": "oda"
+  },
+  "features": {
+    "locationDelegation": {
+      "enabled": true
+    }
+  },
   "isChromeOSOnly": false,
   "isMetaQuest": false,
   "generatorApp": "bubblewrap-cli"

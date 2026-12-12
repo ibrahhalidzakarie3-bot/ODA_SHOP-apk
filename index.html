@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover, interactive-widget=overlays-content">
 <title>ODA SHOP</title>
-<meta name="theme-color" content="#D9A21A">
+<meta name="theme-color" content="#F7F5EF">
 <link rel="manifest" href="manifest.json">
 <script>document.documentElement.className+=" boot";setTimeout(function(){document.documentElement.setAttribute("data-slow","1")},12000);setTimeout(function(){document.documentElement.classList.remove("boot")},120000);try{if(localStorage.getItem("oda_session")!=="1")document.documentElement.className+=" noauth"}catch(e){document.documentElement.className+=" noauth"}</script>
 <style>html.noauth body{background:#000}html.noauth body>*:not(#auth):not(script):not(style){visibility:hidden!important}html.noauth #auth[hidden]{display:flex!important}#pscroll{display:flex!important;flex-direction:column;overflow:hidden!important;padding-bottom:0!important;transform:none!important}
@@ -2191,8 +2191,10 @@ async function chargerBase(){
     else{if(!VIDOK)await pingVid();else pingVid()}}
   try{
     const hd={cache:'no-cache',headers:{apikey:DB_KEY,Authorization:'Bearer '+DB_KEY}};
-    const [r,ri]=await Promise.all([fetch(DB_URL+'/rest/v1/products?select=id,name,description,price,sell_price,photo,image_url,section,code,status,video_url,photos,sous_categorie,seller_code,abonnement_fin,auteur,client_id,vues,nb_comm,nb_likes,epingle,auteur_img,auteur_cert,son_id,chansons(titre,artiste,url)&region=eq.'+REGION+'&order=created_at.desc&limit=500',hd),
+    let [r,ri]=await Promise.all([fetch(DB_URL+'/rest/v1/products?select=id,name,description,price,sell_price,photo,image_url,section,code,status,video_url,photos,sous_categorie,seller_code,abonnement_fin,auteur,client_id,vues,nb_comm,nb_likes,epingle,auteur_img,auteur_cert,son_id,chansons(titre,artiste,url)&region=eq.'+REGION+'&order=created_at.desc&limit=500',hd),
       fetch(DB_URL+'/rest/v1/regions?select=slug,name,whatsapp,active&slug=eq.'+REGION,hd).catch(()=>null)]);
+    if(!r.ok){ /* protection : sans les sons, les produits et vidéos s'affichent quand même */
+      r=await fetch(DB_URL+'/rest/v1/products?select=id,name,description,price,sell_price,photo,image_url,section,code,status,video_url,photos,sous_categorie,seller_code,abonnement_fin,auteur,client_id,vues,nb_comm,nb_likes,epingle,auteur_img,auteur_cert&region=eq.'+REGION+'&order=created_at.desc&limit=500',hd)}
     if(!r.ok)throw new Error('HTTP '+r.status);
     const rows=await r.json();let info=null;try{if(ri&&ri.ok){const a=await ri.json();info=a[0]||null}}catch(e){}
     const sig=JSON.stringify([rows,info]);if(sig===lastSig)return; // rien n'a changé : on ne redessine pas
