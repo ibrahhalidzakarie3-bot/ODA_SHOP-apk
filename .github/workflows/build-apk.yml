@@ -67,9 +67,17 @@ jobs:
           set +o pipefail
           bubblewrap --version || true
           ls -la
+          # 0) complète le twa-manifest.json automatiquement (plus besoin de le modifier à la main)
+          python3 - <<'PY'
+          import json
+          m=json.load(open('twa-manifest.json'))
+          m.update({"splashScreenFadeOutDuration":300,"enableSiteSettingsShortcut":True,"shortcuts":[],"additionalTrustedOrigins":[],"retainedBundles":[],"fullScopeUrl":"https://ibrahhalidzakarie3-bot.github.io/ODA_SHOP-apk/","useBrowserOnChromeOS":True,"display":"fullscreen"})
+          json.dump(m,open('twa-manifest.json','w'),indent=2)
+          PY
           # 1) génère le projet Android à partir de twa-manifest.json (réponses automatiques aux questions)
           printf "\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n" | bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json 2>&1 || echo "update: code $?"
-          ls -la
+          sed -i 's/splashScreenFadeOutDuration: *,/splashScreenFadeOutDuration: 300,/' app/build.gradle || true
+          grep -n "splashScreenFadeOutDuration" app/build.gradle || true
           # 2) compile (le mot de passe de la clé vient des variables BUBBLEWRAP_*)
           printf "\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n" | bubblewrap build --skipPwaValidation > build.log 2>&1 || {
             echo "=========== RÉSUMÉ DE L'ERREUR ==========="
