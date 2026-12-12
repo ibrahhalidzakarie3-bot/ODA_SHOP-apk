@@ -7,7 +7,7 @@
 <title>ODA SHOP</title>
 <meta name="theme-color" content="#F7F5EF">
 <link rel="manifest" href="manifest.json">
-<script>document.documentElement.className+=" boot";setTimeout(function(){document.documentElement.setAttribute("data-slow","1")},12000);setTimeout(function(){document.documentElement.classList.remove("boot")},120000);try{if(localStorage.getItem("oda_session")!=="1"||!localStorage.getItem("oda_em"))document.documentElement.className+=" noauth"}catch(e){document.documentElement.className+=" noauth"}</script>
+<script>document.documentElement.className+=" boot";setTimeout(function(){document.documentElement.setAttribute("data-slow","1")},12000);setTimeout(function(){document.documentElement.classList.remove("boot")},120000);window.ODA_GATE=false;try{if(window.ODA_GATE&&(localStorage.getItem("oda_session")!=="1"||!localStorage.getItem("oda_em")))document.documentElement.className+=" noauth"}catch(e){if(window.ODA_GATE)document.documentElement.className+=" noauth"}</script>
 <style>html.noauth body{background:#000}html.noauth body>*:not(#auth):not(script):not(style){visibility:hidden!important}html.noauth #auth[hidden]{display:flex!important}#pscroll{display:flex!important;flex-direction:column;overflow:hidden!important;padding-bottom:0!important;transform:none!important}
 #pscroll>*{flex:none}
 #pscroll>#pprod{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:120px}
@@ -2186,7 +2186,7 @@ const DB_SEC={boutique:[NEUFS,'🛍️'],marketplace:[OCCAS,'♻️'],automobile
 const DEFB={};
 /* Vidéos et photos : servies par Cloudflare (rien ne passe par le quota Supabase). Si le service ne répond pas, on garde l'ancienne adresse. */
 const VID_BASE='https://oda-video.ibrahhalidzakarie3.workers.dev';
-let VIDOK=(()=>{try{return localStorage.getItem('oda_vidok')==='1'}catch(e){return false}})();
+let VIDOK=(()=>{try{return localStorage.getItem('oda_vidok')!=='0'}catch(e){return true}})();
 const TGRE=/^https:\/\/[a-z0-9]+\.supabase\.co\/functions\/v1\/tg-video\?f=([\w-]{20,250})$/;
 const cdn=u=>{if(!VIDOK||typeof u!=='string')return u;const m=TGRE.exec(u);return m?VID_BASE+'/?f='+m[1]:u};
 async function pingVid(){try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),2500);const r=await fetch(VID_BASE+'/?ping=1',{signal:ac.signal,cache:'no-store'});clearTimeout(to);const j=await r.json();VIDOK=!!(r.ok&&j&&j.ok)}catch(e){VIDOK=false}try{localStorage.setItem('oda_vidok',VIDOK?'1':'0')}catch(e){}}
@@ -2749,8 +2749,8 @@ if(LANG!=='fr')applyLang();
     try{localStorage.setItem('oda_ct',j.token);localStorage.setItem('oda_cn',j.name||'');localStorage.setItem('oda_nom',j.name||getL('oda_nom')||'')}catch(x){}
     gmode('migrer')};
   $('out').onclick=()=>{['oda_session','oda_em','oda_ct','oda_cn','oda_vts','oda_vt','oda_vn','oda_vtype','oda_vpc','oda_acct'].forEach(delL);location.reload()};
-  window.__gateKick=()=>{['oda_session','oda_em'].forEach(delL);window.__authOpen('login')};
-  if(getL('oda_session')!=='1'||!getL('oda_em'))window.__authOpen();else initGeo();
+  window.__gateKick=()=>{if(!window.ODA_GATE)return;['oda_session','oda_em'].forEach(delL);window.__authOpen('login')};
+  if(window.ODA_GATE&&(getL('oda_session')!=='1'||!getL('oda_em')))window.__authOpen();else initGeo();
 })();
 document.addEventListener('click',e=>{const a=e.target.closest('[data-wasvc]');if(a){e.preventDefault();envoyerCommande('Bonjour ODA SHOP, je suis intéressé par : '+a.dataset.wasvc+'\n\nNom : '+(getL('oda_nom')||'-')+'\nVille : '+(getL('oda_ville')||'Agadez'))}});
 if($('pubbtn'))$('pubbtn').onclick=()=>envoyerCommande('Bonjour ODA SHOP, je veux publier un produit.\n\nNom : '+(getL('oda_nom')||'-')+'\nTél : '+(getL('oda_tel')||'non renseigné')+'\nVille : '+(getL('oda_ville')||'Agadez')+'\n\nProduit à publier : ');
