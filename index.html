@@ -7,7 +7,7 @@
 <title>ODA SHOP</title>
 <meta name="theme-color" content="#F7F5EF">
 <link rel="manifest" href="manifest.json">
-<script>document.documentElement.className+=" boot";setTimeout(function(){document.documentElement.setAttribute("data-slow","1")},12000);setTimeout(function(){document.documentElement.classList.remove("boot")},120000);try{if(localStorage.getItem("oda_session")!=="1")document.documentElement.className+=" noauth"}catch(e){document.documentElement.className+=" noauth"}</script>
+<script>document.documentElement.className+=" boot";setTimeout(function(){document.documentElement.setAttribute("data-slow","1")},12000);setTimeout(function(){document.documentElement.classList.remove("boot")},120000);try{if(localStorage.getItem("oda_session")!=="1"||!localStorage.getItem("oda_em"))document.documentElement.className+=" noauth"}catch(e){document.documentElement.className+=" noauth"}</script>
 <style>html.noauth body{background:#000}html.noauth body>*:not(#auth):not(script):not(style){visibility:hidden!important}html.noauth #auth[hidden]{display:flex!important}#pscroll{display:flex!important;flex-direction:column;overflow:hidden!important;padding-bottom:0!important;transform:none!important}
 #pscroll>*{flex:none}
 #pscroll>#pprod{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:120px}
@@ -1787,6 +1787,14 @@ img{-webkit-user-drag:none}
 .vcam .cretry{display:none;position:absolute;top:calc(42% + 90px);left:50%;transform:translateX(-50%);z-index:5;border:0;border-radius:24px;background:#f5b800;color:#161616;font-weight:800;font-size:15px;padding:12px 26px}
 .vcam.nocam .cretry:not([hidden]){display:block}
 .vcam.nocam .cbar{justify-content:center;gap:46px}
+
+#auth .aseg{display:flex;gap:6px;background:rgba(255,255,255,.07);border-radius:30px;padding:5px;margin:0 0 22px}
+#auth .aseg button{flex:1;height:44px;border:0;border-radius:26px;background:transparent;color:#bbb;font-weight:800;font-size:15px}
+#auth .aseg button.on{background:#E3AE3C;color:#111}
+#auth .aupd{background:rgba(227,174,60,.12);border:1px solid rgba(227,174,60,.35);color:#f1d48a;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.45;margin:0 0 20px}
+#auth .alink{display:block;width:100%;background:none;border:0;color:#E3AE3C;font-weight:700;font-size:15px;padding:14px 0 4px;text-align:center}
+#auth #aerr,#auth #acmsg,#auth #aoerr{color:#ff8a80;font-size:14px;min-height:20px;margin:-8px 0 12px}
+#auth #acmsg.ok{color:#9be29b}
 </style>
 </head>
 <body class="lock">
@@ -1865,6 +1873,7 @@ img{-webkit-user-drag:none}
   <button class="prow" id="eco" type="button"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></span><div><b>Économie de données</b><small>Les vidéos démarrent quand tu les touches</small></div><i class="sw" id="ecosw"></i></button>
   <button class="prow" id="notif" type="button" hidden><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span><b>Notifications</b><i class="sw"></i></button>
   <div id="notifmsg" style="font-size:12px;color:#888;text-align:center;margin:-4px 0 8px"></div>
+  <button class="prow" id="pnomset" type="button" hidden><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.500-6 8-6s6.500 2 8 6"/></svg></span><b>Mon nom<small id="pnomtx" style="display:block;font-weight:600;color:#888;font-size:12px;margin-top:2px"></small></b><i class="chev">›</i></button>
   <button class="prow" id="pbioset" type="button" hidden><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg></span><b>Ma bio<small id="pbiotx" style="display:block;font-weight:600;color:#888;font-size:12px;margin-top:2px"></small></b><i class="chev">›</i></button>
   <button class="prow" id="pvend" type="button"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M5 12v8h14v-8"/></svg></span><b>Ajouter un compte</b><i class="chev">›</i></button>
   <div id="pvmsg"></div>
@@ -1942,15 +1951,44 @@ img{-webkit-user-drag:none}
 <div id="auth" hidden>
   <div class="aw">
     <div class="atop"><img class="alogo" src="oda-p02.jpg" alt="ODA SHOP"><div class="atit"><span>ODA SHOP</span><b>Agadez · Niger</b></div><button type="button" class="alang" id="alang"><i><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16.5 0 19M12 2.5c-3 3-3 16.5 0 19"/></svg></i>Langue</button></div>
-    <h2>Bienvenue sur <em>ODA SHOP</em></h2>
-    <p class="asub">Dites-nous qui vous êtes et où vous êtes, pour voir les produits livrables dans votre ville.</p>
-    <label for="anom">Nom et prénom</label>
-    <input id="anom" placeholder="Ex: Ibrahim Zakarie" autocomplete="name">
-    <label for="aville">Dans quelle ville es-tu ?</label>
-    <div class="avw"><span><svg viewBox="0 0 24 24" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><input id="aville" list="avl" placeholder="Dans quelle ville es-tu ?" autocomplete="off" value="Agadez"></div>
-    <datalist id="avl"><option>Agadez</option><option>Diffa</option><option>Dosso</option><option>Maradi</option><option>Niamey</option><option>Tahoua</option><option>Tillabéri</option><option>Zinder</option><option>Tchirozérine</option></datalist>
-    <div id="aerr" role="alert"></div>
-    <button class="btn" id="aok" type="button">COMMENCER</button>
+    <h2 id="ag-h">Bienvenue sur <em>ODA SHOP</em></h2>
+    <p class="asub" id="ag-sub">Crée ton compte avec ton e-mail : ça prend une minute.</p>
+    <div id="ag-main">
+      <div class="aseg" id="ag-seg"><button type="button" data-gm="login">Connexion</button><button type="button" data-gm="reg">Créer un compte</button></div>
+      <div class="aupd" id="ag-note" hidden></div>
+      <div id="ag-reg" hidden>
+        <label for="anom2">Nom et prénom</label>
+        <input id="anom2" placeholder="Ex: Ibrahim Zakarie" autocomplete="name" maxlength="40">
+        <label for="atel">Numéro de téléphone</label>
+        <input id="atel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Ex: 97 47 08 31">
+      </div>
+      <label for="aemail">E-mail</label>
+      <input id="aemail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" maxlength="200" placeholder="exemple@gmail.com">
+      <label for="apass" id="ag-pl">Mot de passe</label>
+      <input id="apass" type="password" maxlength="64" autocomplete="current-password" placeholder="••••••">
+      <div id="aerr" role="alert"></div>
+      <button class="btn" id="aok" type="button">SE CONNECTER</button>
+      <button class="alink" id="ag-forgot" type="button">Mot de passe oublié ?</button>
+      <button class="alink" id="ag-old" type="button" hidden>J’avais un compte avec mon numéro</button>
+    </div>
+    <div id="ag-code" hidden>
+      <label for="acode">Code reçu par e-mail</label>
+      <input id="acode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······" style="letter-spacing:10px;text-align:center">
+      <div id="acmsg" role="alert"></div>
+      <button class="btn" id="acgo" type="button">VALIDER</button>
+      <button class="alink" id="acre" type="button">Renvoyer le code</button>
+      <button class="alink" id="acback" type="button">Changer d’e-mail</button>
+    </div>
+    <div id="ag-oldbox" hidden>
+      <div class="aupd">Écris le numéro et le mot de passe de ton ancien compte. Tu garderas tes vidéos, tes j’aime et tes abonnés.</div>
+      <label for="aotel">Numéro de téléphone</label>
+      <input id="aotel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20">
+      <label for="aopw">Mot de passe</label>
+      <input id="aopw" type="password" maxlength="64" autocomplete="current-password">
+      <div id="aoerr" role="alert"></div>
+      <button class="btn" id="aogo" type="button">RETROUVER MON COMPTE</button>
+      <button class="alink" id="aoback" type="button">Retour</button>
+    </div>
   </div>
 </div>
 <div id="toast"></div>
@@ -2488,7 +2526,7 @@ function appliquer(){
   m.style.display='none';
 }
 function authMode(){}
-function authOpen(){auth.hidden=false;document.body.style.overflow='hidden';if(getL('oda_nom')){$('anom').value=getL('oda_nom');if(getL('oda_ville'))$('aville').value=getL('oda_ville')}}
+var authOpen=function(m){window.__authOpen&&window.__authOpen(m)};
 (function(){
 const REGIONS=["Agadez", "Diffa", "Dosso", "Maradi", "Niamey", "Tahoua", "Tillabéri", "Zinder", "Tchirozérine"];
 const LANGS=[['fr','Français'],['en','English'],['ar','العربية'],['ha','Hausa']];
@@ -2635,31 +2673,87 @@ const d=document.createElement('div');d.id='rgs';document.body.appendChild(d);
 function sheet(title,items,cur,cb){d.innerHTML='<div class="bx"><h3>'+title+'</h3>'+items.map(i=>'<button type="button" data-v="'+i[0]+'" class="'+(i[0]===cur?'on':'')+'">'+i[1]+'</button>').join('')+'</div>';d.classList.add('on');d.onclick=e=>{if(e.target===d){d.classList.remove('on');return}const b=e.target.closest('button');if(b){d.classList.remove('on');cb(b.dataset.v)}}}
 const ttl=k=>{const e=TR[k];return LANG==='fr'?k:e[LI[LANG]]};
 $('alang').onclick=()=>sheet(ttl('Choisis ta langue'),LANGS,LANG,l=>{setLang(l)});
-const av=$('aville');av.readOnly=true;av.removeAttribute('list');av.style.cursor='pointer';
+const av=$('aville');if(av){av.readOnly=true;av.removeAttribute('list');av.style.cursor='pointer';
 const openV=()=>{av.blur();sheet(ttl('Choisis ta ville'),REGIONS.map(r=>[r,r]),av.value,v=>{av.value=v})};
 av.onclick=av.onfocus=openV;
-const avw=av.closest('.avw');if(avw)avw.onclick=openV;
+const avw=av.closest('.avw');if(avw)avw.onclick=openV;}
 const pv=document.getElementById('pville');
 document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('Appel : +227 77 17 49 50');try{location.href='tel:+22777174950'}catch(x){}}));
 if(LANG!=='fr')applyLang();
 
 })();
-$('aok').onclick=()=>{
-  const nomv=$('anom').value.trim(),villev=$('aville').value.trim(),err=s=>{$('aerr').innerText=s};
-  if(nomv.length<2){err('Entre ton nom (2 lettres minimum).');return}
-  const ancien=getL('oda_nom');
-  if(ancien&&ancien.toLowerCase()!==nomv.toLowerCase())['oda_tel','oda_photo','oda_panier'].forEach(delL); // autre personne : on repart de zéro
-  setL('oda_nom',nomv);setL('oda_ville',villev||'Agadez');
-  setL('oda_session','1');
-  if(changerRegion(villev||'Agadez'))return;
-  auth.hidden=true;document.documentElement.classList.remove('noauth');document.body.style.overflow='';
-  appliquer();drawAv();show('accueil');
-  try{history.replaceState(null,'','#accueil')}catch(x){}
-};
+(function(){
+  const GURL=DB_URL+'/functions/v1/compte-api',$g=id=>document.getElementById(id);
+  let GM='reg',GEMAIL='',GCD=0;
+  const gp=async(b,u)=>{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+    try{const r=await fetch(u||GURL,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});clearTimeout(to);
+      const j=await r.json().catch(()=>({}));return r.ok?j:{error:j.error||'Erreur, réessaie.',code:j.code}}
+    catch(e){clearTimeout(to);return{error:navigator.onLine===false?'Pas de réseau. Réessaie.':'Connexion trop lente. Réessaie.'}}};
+  const vue=n=>{['ag-main','ag-code','ag-oldbox'].forEach(i=>$g(i).hidden=i!==n)};
+  const heritage=()=>getL('oda_session')==='1'&&!getL('oda_em');   // ancien utilisateur, pas encore d'e-mail
+  const ancienToken=()=>!!getL('oda_ct')&&!getL('oda_em');         // encore connecté avec l'ancien compte (numéro)
+  function gmode(m){GM=m;vue('ag-main');$g('aerr').textContent='';
+    const sg=$g('ag-seg'),lr=m==='login'||m==='reg';sg.hidden=!lr;
+    sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.gm===m));
+    $g('aok').textContent={login:'SE CONNECTER',reg:'CRÉER MON COMPTE',reset:'ENVOYER LE CODE',migrer:'CONTINUER'}[m];
+    $g('ag-pl').textContent=m==='login'?'Mot de passe':m==='reset'?'Nouveau mot de passe':'Choisis un mot de passe (6 caractères minimum)';
+    $g('apass').autocomplete=m==='login'?'current-password':'new-password';
+    $g('ag-forgot').hidden=m!=='login';$g('ag-reg').hidden=m!=='reg';
+    if(m==='reg'&&!$g('anom2').value&&getL('oda_nom'))$g('anom2').value=getL('oda_nom');
+    $g('ag-old').hidden=!(lr&&!ancienToken());
+    $g('ag-h').innerHTML=m==='reset'?'Mot de passe <em>oublié</em>':m==='migrer'?'Mise à jour <em>importante</em>':'Bienvenue sur <em>ODA SHOP</em>';
+    $g('ag-sub').textContent=m==='login'?'Connecte-toi avec ton e-mail. Un compte vendeur ou artiste existant marche tel quel.':m==='reset'?'Écris ton e-mail et ton nouveau mot de passe : nous t’envoyons un code.':m==='migrer'?'ODA SHOP fonctionne maintenant avec un e-mail.':'Crée ton compte : nom, e-mail, mot de passe et numéro.';
+    const n=$g('ag-note');
+    if(m==='migrer'){n.hidden=false;n.textContent='Ajoute ton e-mail et un mot de passe. Tu gardes tes vidéos, tes j’aime et tes abonnés.'}
+    else if(m==='reg'&&heritage()){n.hidden=false;n.textContent='Pour continuer, crée ton compte avec ton e-mail (obligatoire maintenant).'}
+    else n.hidden=true}
+  window.__authOpen=m=>{auth.hidden=false;document.body.style.overflow='hidden';
+    const dejaVu=getL('oda_vu')==='1';
+    gmode(m||(ancienToken()?'migrer':heritage()?'reg':dejaVu?'login':'reg'))};
+  function ouvrirSession(j){
+    const prev=getL('oda_em');
+    if(prev&&prev!==j.email)['oda_tel','oda_photo','oda_panier','oda_vts','oda_vt','oda_vn','oda_vtype','oda_vpc','oda_acct'].forEach(delL);
+    try{localStorage.setItem('oda_ct',j.token);localStorage.setItem('oda_cn',j.name||'');localStorage.setItem('oda_nom',j.name||'Client');localStorage.setItem('oda_em',j.email);localStorage.setItem('oda_session','1');localStorage.setItem('oda_vu','1');if(!localStorage.getItem('oda_ville'))localStorage.setItem('oda_ville','Agadez')}catch(e){}
+    location.reload()}
+  const cool=()=>{clearInterval(GCD);let n=60;const t=()=>{$g('acre').textContent=n>0?'Renvoyer le code ('+n+' s)':'Renvoyer le code';$g('acre').disabled=n>0;if(n--<=0)clearInterval(GCD)};t();GCD=setInterval(t,1000)};
+  function versCode(email){GEMAIL=email;vue('ag-code');$g('acode').value='';$g('acmsg').textContent='';$g('acmsg').className='';cool();setTimeout(()=>$g('acode').focus(),60)}
+  $g('ag-seg').onclick=e=>{const b=e.target.closest('[data-gm]');if(b)gmode(b.dataset.gm)};
+  $g('ag-forgot').onclick=()=>gmode('reset');
+  $g('aok').onclick=async()=>{
+    const email=$g('aemail').value.trim().toLowerCase(),pw=$g('apass').value,err=m=>{$g('aerr').textContent=m};err('');
+    if(!/^\S+@\S+\.\S{2,}$/.test(email)){err('Écris une adresse e-mail valide.');return}
+    if(!pw){err('Écris ton mot de passe.');return}
+    const nm=$g('anom2').value.trim(),tl=$g('atel').value.replace(/\D/g,'');
+    if(GM==='reg'){if(nm.length<2){err('Écris ton nom et prénom.');return}if(tl.length<8||tl.length>15){err('Numéro de téléphone invalide.');return}}
+    if(GM!=='login'&&pw.length<6){err('Le mot de passe doit avoir au moins 6 caractères.');return}
+    $g('aok').disabled=true;
+    if(GM==='login'){const j=await gp({a:'login',email,password:pw});$g('aok').disabled=false;if(j.error){err(j.error);return}ouvrirSession(j);return}
+    const j=await gp({a:'start',mode:GM,email,password:pw,nom:GM==='reg'?nm:undefined,phone:GM==='reg'?tl:undefined,ct:GM==='migrer'?getL('oda_ct'):undefined});$g('aok').disabled=false;
+    if(j.code==='auth'){delL('oda_ct');delL('oda_cn');err(j.error);gmode('reg');return}
+    if(j.error){err(j.error);return}versCode(email)};
+  ['anom2','atel','aemail','apass'].forEach(i=>$g(i).addEventListener('keydown',e=>{if(e.key==='Enter')$g('aok').click()}));
+  $g('acgo').onclick=async()=>{const c=$g('acode').value.replace(/\D/g,''),m=$g('acmsg');m.className='';
+    if(c.length!==6){m.textContent='Écris le code à 6 chiffres.';return}
+    $g('acgo').disabled=true;const j=await gp({a:'verify',email:GEMAIL,code:c});$g('acgo').disabled=false;
+    if(j.error){m.textContent=j.error;return}ouvrirSession(j)};
+  $g('acode').oninput=()=>{if($g('acode').value.replace(/\D/g,'').length===6)$g('acgo').click()};
+  $g('acre').onclick=async()=>{$g('acre').disabled=true;const j=await gp({a:'resend',email:GEMAIL}),m=$g('acmsg');
+    m.className=j.error?'':'ok';m.textContent=j.error||'Un nouveau code a été envoyé.';if(!j.error)cool();else $g('acre').disabled=false};
+  $g('acback').onclick=()=>{clearInterval(GCD);gmode(GM)};
+  $g('ag-old').onclick=()=>{vue('ag-oldbox');$g('aoerr').textContent=''};
+  $g('aoback').onclick=()=>gmode(GM);
+  $g('aogo').onclick=async()=>{const tel=$g('aotel').value.replace(/\D/g,''),pw=$g('aopw').value,e=$g('aoerr');e.textContent='';
+    if(tel.length<8||!pw){e.textContent='Écris ton numéro et ton mot de passe.';return}
+    $g('aogo').disabled=true;const j=await gp({a:'login',phone:tel,password:pw},DB_URL+'/functions/v1/client-api');$g('aogo').disabled=false;
+    if(j.error){e.textContent=j.error;return}
+    try{localStorage.setItem('oda_ct',j.token);localStorage.setItem('oda_cn',j.name||'');localStorage.setItem('oda_nom',j.name||getL('oda_nom')||'')}catch(x){}
+    gmode('migrer')};
+  $('out').onclick=()=>{['oda_session','oda_em','oda_ct','oda_cn','oda_vts','oda_vt','oda_vn','oda_vtype','oda_vpc','oda_acct'].forEach(delL);location.reload()};
+  window.__gateKick=()=>{['oda_session','oda_em'].forEach(delL);window.__authOpen('login')};
+  if(getL('oda_session')!=='1'||!getL('oda_em'))window.__authOpen();else initGeo();
+})();
 document.addEventListener('click',e=>{const a=e.target.closest('[data-wasvc]');if(a){e.preventDefault();envoyerCommande('Bonjour ODA SHOP, je suis intéressé par : '+a.dataset.wasvc+'\n\nNom : '+(getL('oda_nom')||'-')+'\nVille : '+(getL('oda_ville')||'Agadez'))}});
 if($('pubbtn'))$('pubbtn').onclick=()=>envoyerCommande('Bonjour ODA SHOP, je veux publier un produit.\n\nNom : '+(getL('oda_nom')||'-')+'\nTél : '+(getL('oda_tel')||'non renseigné')+'\nVille : '+(getL('oda_ville')||'Agadez')+'\n\nProduit à publier : ');
-$('out').onclick=()=>{delL('oda_session');authOpen()};
-if(getL('oda_session')!=='1')authOpen();else initGeo();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&getL('oda_session')==='1'&&!document.body.classList.contains('geo-on'))startGeo()});
 $('pin').addEventListener('click',e=>{e.preventDefault();toast('Mise à jour de ta position...',1500);startGeo()});
 
@@ -3187,6 +3281,21 @@ document.documentElement.classList.remove('boot');
   }
   const VAPI=DB_URL+'/functions/v1/vendeur-api',VPRO=DB_URL+'/functions/v1/vendeur-profil';
   const VTK={get:()=>getL('oda_vt'),set:t=>{try{if(t)localStorage.setItem('oda_vt',t);else{localStorage.removeItem('oda_vt');localStorage.removeItem('oda_vn');localStorage.removeItem('oda_vpc');localStorage.removeItem('oda_vtype')}}catch(e){}}};
+  // ===== Profils pro (vendeur / artiste) rattachés au compte client : un seul e-mail/téléphone + mot de passe =====
+  const PROF={get:()=>{try{const o=JSON.parse(localStorage.getItem('oda_vts')||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}},set:o=>{try{localStorage.setItem('oda_vts',JSON.stringify(o||{}))}catch(e){}}};
+  (function seedProfils(){try{const t=localStorage.getItem('oda_vt');if(t&&!localStorage.getItem('oda_vts')){const k=localStorage.getItem('oda_vtype')==='artiste'?'artiste':'vendeur',o={};o[k]={t:t,n:localStorage.getItem('oda_vn')||''};PROF.set(o)}}catch(e){}})();
+  function activerProfil(k){const p=PROF.get()[k];if(!p||!p.t)return false;try{VPJ=null}catch(e){}try{localStorage.setItem('oda_vt',p.t);localStorage.setItem('oda_vn',p.n||'');localStorage.setItem('oda_vtype',k);localStorage.removeItem('oda_vpc')}catch(e){}return true}
+  function memoProfil(j){const o=PROF.get(),k=(j.vendeur&&j.vendeur.type)==='artiste'?'artiste':'vendeur';o[k]={t:j.token,n:j.vendeur.nom||''};PROF.set(o)}
+  function reauthPro(){const k=getL('oda_vtype')==='artiste'?'artiste':'vendeur';VTK.set('');VPJ=null;try{$('vsel').hidden=true}catch(e){}
+    chargerProfils().then(()=>{if(PROF.get()[k]&&activerProfil(k))ouvrirVendeur();else choixCompte()})}
+  async function chargerProfils(){
+    if(!tk())return;const j=await capi({a:'liste',ct:tk()},'profil-api');if(!j||j.error)return;
+    const old=PROF.get(),o={};(j.profils||[]).forEach(p=>{const k=p.vendeur.type==='artiste'?'artiste':'vendeur';o[k]={t:p.token,n:p.vendeur.nom||''}});
+    // un ancien compte pas encore rattaché garde son jeton jusqu'au rattachement
+    ['vendeur','artiste'].forEach(k=>{if(!o[k]&&old[k]&&old[k].t&&old[k].t===getL('oda_vt'))o[k]=old[k]});
+    PROF.set(o);
+    const k=getL('oda_vtype')==='artiste'?'artiste':'vendeur';if(getL('oda_vt')&&o[k]&&(j.profils||[]).some(p=>(p.vendeur.type||'vendeur')===k)){try{localStorage.setItem('oda_vt',o[k].t)}catch(e){}}
+  }
   async function vapi(b,u){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
     try{const r=await fetch(u||VAPI,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',apikey:DB_KEY,Authorization:'Bearer '+DB_KEY},body:JSON.stringify(b)});clearTimeout(to);
       const j=await r.json().catch(()=>({}));if(!r.ok)return{error:j.error||'Erreur, réessaie.',code:j.code};return j}
@@ -3224,15 +3333,53 @@ document.documentElement.classList.remove('boot');
   let VAMAIL='',VAMODE='login',VACT=0,VATYPE='vendeur',SON=null;
   const typeV=()=>getL('oda_vtype')||(VPJ&&VPJ.vendeur&&VPJ.vendeur.type)||'vendeur';
   const SAPI=DB_URL+'/functions/v1/son-api';
+  const nomTypeV=t=>t==='artiste'?'artiste':'vendeur';
   function choixCompte(){
-    let o=$('swb');if(o)o.remove();o=document.createElement('div');o.id='swb';
+    if(!tk()){toast('Crée ton compte ou connecte-toi d’abord, puis reviens ici.',3800);$('vsel').hidden=true;setL('oda_acct','simple');show('profil');return}
+    const P=PROF.get();let o=$('swb');if(o)o.remove();o=document.createElement('div');o.id='swb';
+    const ligne=(k,ic,tit,sous)=>'<button type="button" class="swi" data-cc="'+k+'"><span class="swa">'+ic+'</span><span class="swt"><b>'+tit+'</b><small>'+sous+'</small></span>'+(P[k]?'<span class="swc">Ouvrir</span>':'')+'</button>';
     o.innerHTML='<div class="swx"><div class="swg"></div><h3>Ajouter un compte</h3>'+
-      '<button type="button" class="swi" data-cc="vendeur"><span class="swa">'+IC.store(22)+'</span><span class="swt"><b>Compte vendeur</b><small>Vendre des produits et publier des vidéos</small></span></button>'+
-      '<button type="button" class="swi" data-cc="artiste"><span class="swa">♪</span><span class="swt"><b>Compte artiste</b><small>Publier des vidéos et tes chansons (sons)</small></span></button></div>';
+      ligne('vendeur',IC.store(22),P.vendeur?esc(P.vendeur.n||'Compte vendeur'):'Compte vendeur',P.vendeur?'Ton compte vendeur':'Vendre des produits et publier des vidéos')+
+      ligne('artiste','♪',P.artiste?esc(P.artiste.n||'Compte artiste'):'Compte artiste',P.artiste?'Ton compte artiste':'Publier des vidéos et tes chansons (sons)')+
+      '<button type="button" class="swi swd" data-cc="lier"><span class="swa">↻</span><span class="swt"><b>J’ai un ancien compte</b><small>Récupérer un compte créé avec e-mail et mot de passe</small></span></button></div>';
     o.onclick=e=>{const b=e.target.closest('[data-cc]');if(!b){if(e.target===o)o.remove();return}o.remove();const w=b.dataset.cc;
-      if(VTK.get()&&typeV()!==w){toast('Déconnecte-toi de ton compte '+(typeV()==='artiste'?'artiste':'vendeur')+' pour ajouter un compte '+(w==='artiste'?'artiste':'vendeur')+'.',3600);return}
-      VATYPE=w;ouvrirVendeur()};
+      if(w==='lier'){formLier();return}
+      if(P[w]&&activerProfil(w)){setL('oda_acct','vendeur');ouvrirVendeur();return}
+      formProfil(w)};
     document.body.appendChild(o)}
+  function ecranFormPro(corps){$('vsel').hidden=false;$('vsel').innerHTML='<div class="vau"><button type="button" class="vaback" data-vsback aria-label="Retour">‹</button><div class="in"><div class="hal"><img src="logo-oda.png" alt="ODA SHOP"></div>'+corps+'</div></div>';$('vsel').scrollTop=0}
+  function formProfil(type){
+    VATYPE=nomTypeV(type);const art=VATYPE==='artiste';
+    const vl=(typeof VILLES_NE!=='undefined'&&VILLES_NE.length)?VILLES_NE:['Agadez','Arlit','Tchirozérine','Bilma','Aderbissinat','Diffa','Dosso','Maradi','Niamey','Tahoua','Tillabéri','Zinder'];
+    ecranFormPro('<div class="vatype">'+(art?'♪ Compte artiste':'Compte vendeur')+'</div>'+
+      '<p class="anote" style="margin:6px 0 10px">Tu es déjà connecté : pas besoin de nouvel e-mail ni de mot de passe.'+(art?' Ton compte sera validé par ODA SHOP.':' Il te restera le paiement à envoyer, puis la validation par ODA SHOP.')+'</p>'+
+      '<label for="fpn">'+(art?"Nom d'artiste":'Nom de la boutique ou du vendeur')+'</label><input id="fpn" maxlength="60" autocomplete="organization">'+
+      '<label for="fpt">Numéro de téléphone</label><input id="fpt" type="tel" inputmode="tel" autocomplete="tel" maxlength="20">'+
+      '<label for="fpv">Ville</label><select id="fpv">'+vl.map(v=>'<option>'+esc(v)+'</option>').join('')+'</select>'+
+      '<div class="amsg" id="fpmsg"></div><button class="ago" id="fpgo" type="button">'+(art?'Créer mon compte artiste':'Créer mon compte vendeur')+'</button>');
+    $('fpv').value='Agadez';
+    $('fpgo').onclick=async()=>{const nom=$('fpn').value.trim(),tl=$('fpt').value.replace(/\D/g,''),ville=$('fpv').value,m=$('fpmsg');
+      if(nom.length<2){m.textContent=art?"Écris ton nom d'artiste.":'Écris le nom de ta boutique ou ton nom.';return}
+      if(tl.length<8||tl.length>15){m.textContent='Numéro de téléphone invalide.';return}
+      $('fpgo').disabled=true;m.textContent='';
+      const j=await capi({a:'ajout',ct:tk(),type:VATYPE,nom,phone:tl,ville,region:regionDe(ville)},'profil-api');
+      $('fpgo').disabled=false;if(j.error){m.textContent=j.error;if(j.code==='auth'){$('vsel').hidden=true;show('profil')}return}
+      memoProfil(j);activerProfil(VATYPE);setL('oda_acct','vendeur');ecranVendeur(j.vendeur)};
+    $('fpn').focus&&setTimeout(()=>$('fpn')&&$('fpn').focus(),60)}
+  function formLier(){
+    ecranFormPro('<div class="vatype">Récupérer un ancien compte</div>'+
+      '<p class="anote" style="margin:6px 0 10px">Écris l’e-mail et le mot de passe de ton ancien compte vendeur ou artiste. Il sera rattaché à ton compte actuel, avec toutes tes données.</p>'+
+      '<label for="flm">E-mail de l’ancien compte</label><input id="flm" type="email" inputmode="email" autocomplete="email" autocapitalize="off" maxlength="200">'+
+      '<label for="flp">Mot de passe de l’ancien compte</label><input id="flp" type="password" maxlength="64" autocomplete="current-password">'+
+      '<div class="amsg" id="flmsg"></div><button class="ago" id="flgo" type="button">Récupérer mon compte</button>');
+    $('flgo').onclick=async()=>{const email=$('flm').value.trim().toLowerCase(),pw=$('flp').value,m=$('flmsg');
+      if(!/^\S+@\S+\.\S{2,}$/.test(email)){m.textContent='Écris une adresse e-mail valide.';return}
+      if(!pw){m.textContent='Écris le mot de passe.';return}
+      $('flgo').disabled=true;m.textContent='';
+      const j=await capi({a:'lier',ct:tk(),email,password:pw},'profil-api');
+      $('flgo').disabled=false;if(j.error){m.textContent=j.error;if(j.code==='auth'){$('vsel').hidden=true;show('profil')}return}
+      memoProfil(j);const k=nomTypeV(j.vendeur.type);activerProfil(k);setL('oda_acct','vendeur');ecranVendeur(j.vendeur)};
+    setTimeout(()=>$('flm')&&$('flm').focus(),60)}
   window.choixCompte=choixCompte;window.__typeV=typeV;
   function authVendeur(){VPJ=null;
     $('vsel').innerHTML='<div class="vau"><button type="button" class="vaback" data-vsback aria-label="Retour">‹</button>'+VAHTML+'</div>';
@@ -3387,7 +3534,7 @@ document.documentElement.classList.remove('boot');
     x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}if(x.status===200&&j.ok)ok(j);else{const er=new Error(j.error||'Envoi impossible, réessaie.');er.code=j.code;ko(er)}};
     x.onerror=()=>ko(new Error('Connexion coupée. Réessaie.'));x.send(blob)})}
   let VPS=null;
-  async function chargerMesSons(){const j=await vapi({a:'mes',t:VTK.get()},SAPI);if(j.code==='auth'){VTK.set('');authVendeur();return}if(!j.error){VPS=j.list||[];if(!$('vsel').hidden&&VPT==='chansons'&&$('vsel').querySelector('.vpf')&&!$('vsel').querySelector('.vpf-sheet'))rendreProfilV()}else toast(j.error,2400)}
+  async function chargerMesSons(){const j=await vapi({a:'mes',t:VTK.get()},SAPI);if(j.code==='auth'){reauthPro();return}if(!j.error){VPS=j.list||[];if(!$('vsel').hidden&&VPT==='chansons'&&$('vsel').querySelector('.vpf')&&!$('vsel').querySelector('.vpf-sheet'))rendreProfilV()}else toast(j.error,2400)}
   async function ajouterSon(file){
     if(!file)return;
     if(file.size>60*1024*1024){toast('Fichier trop gros (60 Mo maximum avant compression).',3200);return}
@@ -3404,7 +3551,7 @@ document.documentElement.classList.remove('boot');
       const j=await envoyerSonXHR(blob,titre,duree,p=>mj('Envoi… '+p+'%',50+p*.5));
       if(j.chanson){VPS=[j.chanson].concat(VPS||[])}
       toast('Chanson publiée ♪',2200)
-    }catch(e){if(e.code==='auth'){VTK.set('');authVendeur()}else alert(e.message||'Erreur')}
+    }catch(e){if(e.code==='auth'){reauthPro()}else alert(e.message||'Erreur')}
     finally{const x=$('sonprog');if(x)x.remove();VPT='chansons';if(VPJ&&!$('vsel').hidden)rendreProfilV()}}
   async function supprimerSon(id){if(!confirm('Supprimer cette chanson ? Les vidéos qui l’utilisent garderont leur son d’origine.'))return;
     const j=await vapi({a:'del',t:VTK.get(),id},SAPI);if(j.error){toast(j.error,2400);return}VPS=(VPS||[]).filter(x=>x.id!==id);if(PAid===id)stopPA();rendreProfilV()}
@@ -3415,7 +3562,7 @@ document.documentElement.classList.remove('boot');
   async function ecranActif(v){
     $('vsel').innerHTML='<div class="vpf"><div class="vpf-load">Chargement…</div></div>';
     const j=await vapi({a:'profil',t:VTK.get()},VPRO);
-    if(j.code==='auth'){VTK.set('');authVendeur();return}
+    if(j.code==='auth'){reauthPro();return}
     if(j.code==='inactif'&&j.vendeur){ecranVendeur(j.vendeur);return}
     if((j.error||!j.profil)&&VPJ&&VPJ.profil){rendreProfilV();return}
     if(j.error||!j.profil){$('vsel').innerHTML='<div class="vpf"><div class="vpf-load">'+esc(j.error||'Erreur')+'<br><button type="button" class="vpf-btn2" id="vp-refresh">Réessayer</button> <button type="button" class="vpf-btn2" data-vsback>Fermer</button></div></div>';return}
@@ -3450,7 +3597,7 @@ document.documentElement.classList.remove('boot');
   async function sauverProfilV(){const m=$('vpe-m'),b=$('vsel').querySelector('[data-vpsave]');m.textContent='';b.disabled=true;
     const d={a:'profil_maj',t:VTK.get(),nom:$('vpe-nom').value,handle:$('vpe-h').value,ville:$('vpe-v').value,bio:$('vpe-bio').value};if(VPAV!==undefined)d.avatar=VPAV;
     const j=await vapi(d,VPRO);b.disabled=false;
-    if(j.code==='auth'){VTK.set('');authVendeur();return}
+    if(j.code==='auth'){reauthPro();return}
     if(j.error||!j.profil){m.textContent=j.error||'Erreur';return}
     VPJ=j;rendreProfilV()}
   function voirVideoV(id){const x=(VPJ.videos||[]).find(y=>String(y.id)===String(id));if(!x)return;
@@ -3465,14 +3612,14 @@ document.documentElement.classList.remove('boot');
     let img;try{img=await reduire(file,800,150000)}catch(e){toast('Photo illisible');return}
     const titre=(prompt('Titre de la photo (facultatif)','')||'').slice(0,40);
     const j=await vapi({a:'photo_add',t:VTK.get(),titre,img},VPRO);
-    if(j.code==='auth'){VTK.set('');authVendeur();return}
+    if(j.code==='auth'){reauthPro();return}
     if(j.error||!j.profil){toast(j.error||'Erreur');return}
     VPJ=j;rendreProfilV()}
   let PAYRECU='';
   async function ecranPaiement(v){
     $('vsel').innerHTML=entete('Activer mon compte')+'<div class="vsf"><p>Chargement…</p></div>';
     const j=await vapi({a:'pay_info',t:VTK.get()});
-    if(j.code==='auth'){VTK.set('');authVendeur();return}
+    if(j.code==='auth'){reauthPro();return}
     if(j.error){$('vsel').innerHTML=entete('Activer mon compte')+'<div class="vsf vpay"><p>'+esc(j.error)+'</p><button class="go" type="button" id="vp-refresh">Réessayer</button></div>';return}
     v=j.vendeur||v;if(v.paiement==='valide'){ecranActif(v);return}if(v.paiement==='en_attente'){ecranAttente(v);return}
     const c=j.config||{},ops=[['wave','Wave',c.num_wave],['mynita','MyNITA',c.num_mynita],['amanata','AMANATA',c.num_amanata]].filter(o=>o[2]);
@@ -3480,7 +3627,7 @@ document.documentElement.classList.remove('boot');
     const pret=!!(c.montant&&ops.length);
     $('vsel').innerHTML=entete('Activer mon compte')+'<div class="vsf vpay"><div class="vhd"><span>Compte : <b>'+esc(v.nom||'')+'</b></span><button type="button" id="vs-out">Déconnexion</button></div>'+
       (v.note?'<div class="vref">Paiement refusé : '+esc(v.note)+'. Tu peux renvoyer une preuve.</div>':'')+
-      '<h2>Ton e-mail est vérifié ✓</h2><p>Le compte vendeur est payant. Fais un dépôt ou un transfert vers le numéro ODA SHOP, puis envoie la photo du reçu. ODA SHOP vérifie avant d’ouvrir ton compte.</p>'+
+      '<h2>'+(v.email?'Ton e-mail est vérifié ✓':'Ton compte est prêt ✓')+'</h2><p>Le compte vendeur est payant. Fais un dépôt ou un transfert vers le numéro ODA SHOP, puis envoie la photo du reçu. ODA SHOP vérifie avant d’ouvrir ton compte.</p>'+
       (pret?'<div class="pmont"><span>Montant à payer</span><b>'+fcfa(c.montant)+'</b></div>'+
       (c.nom_compte?'<div class="pnom">Au nom de : <b>'+esc(c.nom_compte)+'</b></div>':'')+
       ops.map(o=>'<div class="pop"><div><small>'+o[1]+'</small><strong>'+esc(o[2])+'</strong></div><button type="button" data-copy="'+esc(o[2])+'">Copier</button></div>').join('')+
@@ -3506,7 +3653,7 @@ document.documentElement.classList.remove('boot');
     const bt=g('vp-send');bt.disabled=true;say('Envoi en cours…');
     const j=await vapi({a:'pay_send',t:VTK.get(),operateur:g('vp-op').value,payeur:tl,ref:g('vp-ref').value.trim(),recu:PAYRECU});
     bt.disabled=false;
-    if(j.code==='auth'){VTK.set('');authVendeur();return}
+    if(j.code==='auth'){reauthPro();return}
     if(j.error){say(j.error);return}
     ouvrirVendeur()}
   async function copier(t,b){try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(_){}x.remove()}
@@ -3624,7 +3771,7 @@ document.documentElement.classList.remove('boot');
     try{PAYRECU=await reduire(e.target.files[0],1100,800000);const im=$('vp-img');im.src=PAYRECU;im.hidden=false;$('vp-pht').hidden=true;$('vp-ph').classList.add('has');if(m)m.textContent=''}
     catch(x){PAYRECU='';if(m)m.textContent='Photo illisible. Essaie une autre photo.'}});
   $('vsel').addEventListener('change',okForm);
-  $('vsel').addEventListener('click',e=>{if(e.target.closest('[data-vsback]')){setL('oda_acct','simple');$('vsel').hidden=true;return}if(e.target.closest('#vs-out')){setL('oda_acct','simple');VTK.set('');authVendeur();return}const cp=e.target.closest('[data-copy]');if(cp){copier(cp.dataset.copy,cp);return}
+  $('vsel').addEventListener('click',e=>{if(e.target.closest('[data-vsback]')){setL('oda_acct','simple');$('vsel').hidden=true;return}if(e.target.closest('#vs-out')){setL('oda_acct','simple');VTK.set('');VPJ=null;$('vsel').hidden=true;show('profil');return}const cp=e.target.closest('[data-copy]');if(cp){copier(cp.dataset.copy,cp);return}
     const q=s=>e.target.closest(s);let z;
     if(q('[data-vpmenu]')){menuProfilV();return}
     if(q('[data-vpclose]')){q('.vpf-sheet').remove();return}
@@ -3654,23 +3801,23 @@ document.documentElement.classList.remove('boot');
     b.innerHTML='<span class="ico">'+IC.store(22)+'</span><b>Ajouter un compte</b><i class="chev">›</i>'}
   window.ouvrirVendeur=async()=>{
     $('vsel').hidden=false;$('vsel').scrollTop=0;
-    if(!VTK.get()){authVendeur();return}
+    if(!VTK.get()){$('vsel').hidden=true;choixCompte();return}
     setL('oda_acct','vendeur');
     if(VPJ&&VPJ.vendeur&&VPJ.vendeur.paiement==='valide'){rendreProfilV();
       const j=await vapi({a:'profil',t:VTK.get()},VPRO);
-      if(j.code==='auth'){VTK.set('');VPJ=null;authVendeur();return}
+      if(j.code==='auth'){reauthPro();return}
       if(j.profil){VPJ=j;if(!$('vsel').hidden&&$('vsel').querySelector('.vpf')&&!$('vsel').querySelector('.vpf-sheet'))rendreProfilV()}
       return}
     $('vsel').innerHTML='<div class="vabar"><button type="button" data-vsback aria-label="Retour">‹</button><b>Mon compte</b></div><div class="vsf"><p>Chargement…</p></div>';
     const j=await vapi({a:'me',t:VTK.get()});
     if(j.vendeur){ecranVendeur(j.vendeur);return}
-    if(j.code==='auth'){VTK.set('');authVendeur();return}
+    if(j.code==='auth'){reauthPro();return}
     $('vsel').innerHTML='<div class="vabar"><button type="button" data-vsback aria-label="Retour">‹</button><b>Compte vendeur</b></div><div class="vsf"><p style="text-align:center">'+esc(j.error||'Connexion impossible.')+'</p><p style="text-align:center">Tu restes connecté à ton compte vendeur.</p><button class="go" type="button" id="vp-refresh">Réessayer</button></div>'};
   document.addEventListener('change',e=>{const t=e.target;if(t&&t.id==='vp-son'){const f=t.files&&t.files[0];t.value='';if(f)ajouterSon(f)}});
   const CAPI=DB_URL+'/functions/v1/client-api';
   const tk=()=>getL('oda_ct')||'';
   const sTk=(t,n)=>{try{if(t){localStorage.setItem('oda_ct',t);localStorage.setItem('oda_cn',n||'')}else{localStorage.removeItem('oda_ct');localStorage.removeItem('oda_cn')}}catch(e){}};
-  async function capi(b,fn){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);try{const r=await fetch(fn?DB_URL+'/functions/v1/'+fn:CAPI,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});clearTimeout(to);const j=await r.json().catch(()=>({}));if(!r.ok){if(j.code==='auth')sTk('');return{error:j.error||'Erreur, réessaie.',code:j.code}}return j}catch(e){clearTimeout(to);return{error:e&&e.name==='AbortError'?'Connexion trop lente. Réessaie.':'Pas de connexion. Réessaie.'}}}
+  async function capi(b,fn){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);try{const r=await fetch(fn?DB_URL+'/functions/v1/'+fn:CAPI,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});clearTimeout(to);const j=await r.json().catch(()=>({}));if(!r.ok){if(j.code==='auth'){sTk('');try{window.__gateKick&&window.__gateKick()}catch(e){}}return{error:j.error||'Erreur, réessaie.',code:j.code}}return j}catch(e){clearTimeout(to);return{error:e&&e.name==='AbortError'?'Connexion trop lente. Réessaie.':'Pas de connexion. Réessaie.'}}}
   async function chargerMyV(){if(!tk()){MYV=null;return}const j=await capi({a:'mine',t:tk()});MYV=j.error?null:(j.videos||[]);if(!$('v-profil').hidden)profilVue()}
   window.__supVid=id=>supprimerVideo(id);
   async function supprimerVideo(id){if(!confirm('Supprimer cette vidéo ?'))return;const j=await capi({a:'delete',t:tk(),id:id});if(j.error){alert(j.error);return}await chargerMyV();if(window.chargerBase)chargerBase()}
@@ -3679,7 +3826,7 @@ document.documentElement.classList.remove('boot');
   function majPset(){
     const log=!!tk(),nom=(log&&getL('oda_cn'))||getL('oda_nom')||'';
     const H=new Date(),hm=String(H.getHours()).padStart(2,'0')+':'+String(H.getMinutes()).padStart(2,'0');
-    if($('pbioset')){$('pbioset').hidden=!log;if($('pbiotx'))$('pbiotx').textContent=(ME&&ME.id&&BIO[ME.id])||'Ajouter ou modifier ma bio'}
+    if($('pnomset')){$('pnomset').hidden=!log;if($('pnomtx'))$('pnomtx').textContent=nom||''}if($('pbioset')){$('pbioset').hidden=!log;if($('pbiotx'))$('pbiotx').textContent=(ME&&ME.id&&BIO[ME.id])||'Ajouter ou modifier ma bio'}
     if($('gchip'))$('gchip').textContent='SOLDE';
     if($('gbig'))$('gbig').innerHTML=(log&&COINSHOW?nbv0(ME.coins||0)+' <small>Coins</small>':'••••••')+'';
     if($('gsub'))$('gsub').textContent=log?'Dernière mise à jour · aujourd’hui à '+hm:'Connecte-toi pour voir tes coins';
@@ -3690,7 +3837,7 @@ document.documentElement.classList.remove('boot');
   async function chargerMoi(){
     if(modeV()){FOL=new Set(lgF());ME={id:'',followers:0,following:FOL.size,videos:0};majBadges();return}
     if(!tk()){FOL=new Set();ME={id:'',followers:0,following:0,videos:0};majBadges();return}
-    const j=await capi({a:'me',t:tk()});if(j.error)return;ME=j;bioDe(j.id);try{appliquerPF()}catch(e){}{const ph=getL('oda_photo');if(ph&&getL('oda_avup')!==ph.length+'')window.__avUp(ph)}FOL=new Set(j.ids||[]);majBadges();if(window.lierPush)lierPush();if(window.proposerNotif)proposerNotif();if(!$('v-profil').hidden)profilVue();majPset()}
+    const j=await capi({a:'me',t:tk()});if(j.error)return;ME=j;chargerProfils();bioDe(j.id);try{appliquerPF()}catch(e){}{const ph=getL('oda_photo');if(ph&&getL('oda_avup')!==ph.length+'')window.__avUp(ph)}FOL=new Set(j.ids||[]);majBadges();if(window.lierPush)lierPush();if(window.proposerNotif)proposerNotif();if(!$('v-profil').hidden)profilVue();majPset()}
   let VT='all';
   function appliquerVT(){const f=$('vf');if(!f)return;let n=0;const tot=f.children.length;
     [...f.children].forEach(sl=>{const ok=VT==='all'||(sl.dataset.cid&&FOL.has(sl.dataset.cid));sl.style.display=ok?'':'none';if(ok)n++});
@@ -4085,15 +4232,20 @@ document.documentElement.classList.remove('boot');
       '<div class="vtabs"><button type="button" data-ptab="v" class="'+(ptab==='v'?'on':'')+'"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" style="vertical-align:-3px;margin-right:5px"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M16.5 10.2 22 7v10l-5.5-3.2z"/></svg>Vidéos</button><button type="button" data-ptab="l" class="'+(ptab==='l'?'on':'')+'">'+IC.heart(17)+' J’aime</button></div>'+
       '<div class="pgs">'+(ptab==='v'?grid:'<div class="vgrid">'+grid+'</div>')+'</div>';
   }
-  function switcherComptes(cur){cur=cur==='vendeur'?'vendeur':'simple';
+  function switcherComptes(){
+    const cur=getL('oda_acct')==='vendeur'&&getL('oda_vt')?(getL('oda_vtype')==='artiste'?'artiste':'vendeur'):'simple';
     let o=$('swb');if(o)o.remove();o=document.createElement('div');o.id='swb';
-    const nom=(tk()&&getL('oda_cn'))||getL('oda_nom')||'Mon compte',f=myAv(),vt=getL('oda_vt'),vn=getL('oda_vn');
+    const nom=(tk()&&getL('oda_cn'))||getL('oda_nom')||'Mon compte',f=myAv(),P=PROF.get();
     const av=(img,n)=>img?'<img src="'+esc(img)+'" alt="">':esc((n||'?')[0].toUpperCase());
+    const ent=(k,lab)=>P[k]?'<button type="button" class="swi" data-sw="'+k+'"><span class="swa">'+av(k===cur?(window.__vpav||''):'',P[k].n||lab)+'</span><span class="swt"><b>'+esc(P[k].n||lab)+'</b><small>'+lab+'</small></span>'+(cur===k?'<span class="swc">✓</span>':'')+'</button>':'';
     o.innerHTML='<div class="swx"><div class="swg"></div><h3>Changer de compte</h3>'+
       '<button type="button" class="swi" data-sw="simple"><span class="swa">'+av(f,nom)+'</span><span class="swt"><b>'+esc(nom)+'</b><small>Compte simple'+(tk()?' · '+esc(slug(nom)):'')+'</small></span>'+(cur==='simple'?'<span class="swc">✓</span>':'')+'</button>'+
-      (vt&&vn?'<button type="button" class="swi" data-sw="vendeur"><span class="swa">'+av(window.__vpav||'',vn)+'</span><span class="swt"><b>'+esc(vn)+'</b><small>'+(getL('oda_vtype')==='artiste'?'Compte artiste':'Compte vendeur')+'</small></span>'+(cur==='vendeur'?'<span class="swc">✓</span>':'')+'</button>'
-       :'<button type="button" class="swi swd" data-sw="vendeur"><span class="swa">+</span><span class="swt"><b>Ajouter un compte</b><small>Vendeur ou artiste</small></span></button>')+'</div>';
-    o.onclick=e=>{const b=e.target.closest('[data-sw]');if(!b){if(e.target===o)o.remove();return}o.remove();const w=b.dataset.sw;if(w===cur)return;if(w==='vendeur'&&window.ouvrirVendeur){if(getL('oda_vt'))ouvrirVendeur();else window.choixCompte()}else if(w==='simple'){setL('oda_acct','simple');$('vsel').hidden=true;show('profil')}};
+      ent('vendeur','Compte vendeur')+ent('artiste','Compte artiste')+
+      ((!P.vendeur||!P.artiste)?'<button type="button" class="swi swd" data-sw="add"><span class="swa">+</span><span class="swt"><b>Ajouter un compte</b><small>'+(!P.vendeur&&!P.artiste?'Vendeur ou artiste':(P.vendeur?'Artiste':'Vendeur'))+'</small></span></button>':'')+'</div>';
+    o.onclick=e=>{const b=e.target.closest('[data-sw]');if(!b){if(e.target===o)o.remove();return}o.remove();const w=b.dataset.sw;if(w===cur)return;
+      if(w==='add'){choixCompte();return}
+      if(w==='simple'){setL('oda_acct','simple');$('vsel').hidden=true;show('profil');return}
+      if(activerProfil(w)){setL('oda_acct','vendeur');ouvrirVendeur()}};
     document.body.appendChild(o)}
   window.switcherComptes=switcherComptes;
   window.__acctChange=()=>{likes=lg();document.querySelectorAll('.vlk').forEach(b=>{const v=LV[+b.dataset.vlike];if(v)b.classList.toggle('on',likes.includes(v.i))});
@@ -4180,7 +4332,7 @@ document.documentElement.classList.remove('boot');
     if(t.closest('#pgear')||t.closest('[data-pedit]')){majPset();$('pset').hidden=false;$('pset').scrollTop=0;return}
     if(t.closest('#gbig')){if(tk()){COINSHOW=!COINSHOW;majPset()}return}
     if(t.closest('#gbtn')){if(tk()){envoyerCommande('Bonjour ODA SHOP, je veux recharger mes coins.\n\nCompte : '+slug(getL('oda_cn')||'')+'\nTéléphone : '+(getL('oda_tel')||'-'))}else{$('pset').hidden=true;pmode='reg';ouvrirPub()}return}
-    if(t.closest('#cout')){if(confirm('Se déconnecter de ton compte vidéo ?')){sTk('');MYV=null;chargerMoi();$('pset').hidden=true;profilVue()}return}
+    if(t.closest('#cout')){if(confirm('Se déconnecter de ton compte ?')){$('out').click()}return}
     if(t.closest('#psback')){$('pset').hidden=true;return}
     if(t.closest('[data-pbio]')){e.stopPropagation();modifierBio();return}
     if(b=t.closest('[data-ppin]')){e.stopPropagation();e.preventDefault();fetch(DB_URL+'/functions/v1/client-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'pin',t:tk(),id:b.dataset.ppin})}).then(r=>r.json()).then(j=>{if(j.error){toast(j.error,2800);return}const x=LV.find(z=>z.i==='db'+b.dataset.ppin);if(x)x.ep=j.epingle?1:0;profilVue();toast(j.epingle?'Vidéo épinglée':'Vidéo désépinglée',1800);if(window.chargerBase)chargerBase()}).catch(()=>toast('Pas de connexion.',2200));return}
@@ -4199,6 +4351,7 @@ document.documentElement.classList.remove('boot');
   if(tk())chargerMoi();
   function modifierBio(){const v=prompt('Ta bio (150 caractères max) :',BIO[ME.id]||'');if(v===null)return;fetch(DB_URL+'/functions/v1/client-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'set_bio',t:tk(),bio:v})}).then(r=>r.json()).then(j=>{if(j.error){toast(j.error,2600);return}BIO[ME.id]=j.bio;profilVue();majPset();toast('Bio enregistrée',1800)}).catch(()=>toast('Pas de connexion.',2200))}
   if($('pbioset'))$('pbioset').onclick=modifierBio;
+  if($('pnomset'))$('pnomset').onclick=async()=>{const v=prompt('Ton nom (2 à 40 lettres) :',getL('oda_cn')||getL('oda_nom')||'');if(v===null)return;const j=await capi({a:'nom',ct:tk(),nom:v},'compte-api');if(j.error){toast(j.error,2600);return}sTk(j.token,j.name);setL('oda_nom',j.name);majPset();try{profilVue()}catch(e){}toast('Nom enregistré',1800)};
   if($('pvend'))$('pvend').onclick=()=>choixCompte();
   const TAP={t:0,x:0,y:0,h:0};
   function coeur(sl,x,y,on){const r=sl.getBoundingClientRect(),d=document.createElement('div');d.className='dbh'+(on?'':' off');
