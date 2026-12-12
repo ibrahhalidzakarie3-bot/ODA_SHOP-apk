@@ -60,10 +60,16 @@ jobs:
           BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ env.PASS }}
           BUBBLEWRAP_KEY_PASSWORD: ${{ env.PASS }}
         run: |
-          bubblewrap update --skipVersionUpgrade < <(yes "") || true
-          [ -d app ] || bubblewrap init --manifest="https://ibrahhalidzakarie3-bot.github.io/ODA_SHOP-apk/manifest.json" < <(yes "")
-          bubblewrap build --skipPwaValidation < <(yes "")
+          set -x
+          set +o pipefail
+          bubblewrap --version || true
           ls -la
+          # 1) génère le projet Android à partir de twa-manifest.json (réponses automatiques aux questions)
+          yes "" | bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json 2>&1 || echo "update: code $?"
+          ls -la
+          # 2) compile (le mot de passe de la clé vient des variables BUBBLEWRAP_*)
+          yes "" | bubblewrap build --skipPwaValidation 2>&1
+          ls -la *.apk
           APK=$(ls *.apk | grep -i signed | head -1)
           [ -n "$APK" ] || APK=$(ls *.apk | head -1)
           cp "$APK" oda-shop.apk
