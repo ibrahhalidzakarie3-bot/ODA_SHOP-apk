@@ -1,57 +1,89 @@
 name: Construire l'APK
 on: workflow_dispatch
 permissions:
-  contents: write
+  contents: read
 jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Vérifier que le site et les icônes existent
+        run: |
+          B=https://ibrahhalidzakarie3-bot.github.io/ODA_SHOP-apk
+          for f in manifest.json icon-192.png icon-512.png icon-maskable-512.png; do
+            code=$(curl -s -o /tmp/$f -w '%{http_code}' -L "$B/$f")
+            echo "$f -> $code"
+            [ "$code" = "200" ] || { echo "ERREUR : $B/$f introuvable."; exit 1; }
+          done
+
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
+
+      # Le SDK Android est installé par l'action officielle (licences acceptées) : c'est ce qui manquait avant.
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
+
       - run: npm i -g @bubblewrap/cli
+
       - name: Configurer Bubblewrap
         run: |
-          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-          echo "SDK=$SDK"; ls "$SDK" || true
-          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           mkdir -p ~/.bubblewrap
-          echo "{\"jdkPath\":\"$JAVA_HOME\",\"androidSdkPath\":\"$SDK\"}" > ~/.bubblewrap/config.json
+          echo "{\"jdkPath\":\"$JAVA_HOME\",\"androidSdkPath\":\"$ANDROID_HOME\"}" > ~/.bubblewrap/config.json
+          cat ~/.bubblewrap/config.json
+
       - name: Clé de signature
         id: cle
         env:
           KS: ${{ secrets.KEYSTORE_B64 }}
           PW: ${{ secrets.KEYSTORE_PASSWORD }}
+          AL: ${{ secrets.KEY_ALIAS }}
         run: |
           if [ -n "$KS" ] && [ -n "$PW" ]; then
-            echo "$KS" | base64 -d > signing.keystore; echo "PASS=$PW" >> $GITHUB_ENV; echo "neuve=0" >> $GITHUB_OUTPUT
+            ALIAS="${AL:-oda}"
+            echo "$KS" | base64 -d > signing.keystore
+            echo "neuve=0" >> $GITHUB_OUTPUT
           else
-            P=$(openssl rand -hex 12)
-            keytool -genkeypair -v -keystore signing.keystore -alias oda -keyalg RSA -keysize 2048 -validity 10000 -storepass "$P" -keypass "$P" -dname "CN=ODA SHOP, O=ODA SHOP, C=NE"
-            echo "PASS=$P" >> $GITHUB_ENV; echo "neuve=1" >> $GITHUB_OUTPUT
-            mkdir cle && cp signing.keystore cle/ && echo "$P" > cle/mot-de-passe.txt && base64 -w0 signing.keystore > cle/keystore-base64.txt
+            ALIAS=oda
+            PW=$(openssl rand -hex 12)
+            keytool -genkeypair -keystore signing.keystore -alias oda -keyalg RSA -keysize 2048 -validity 10000 -storepass "$PW" -keypass "$PW" -dname "CN=ODA SHOP, O=ODA SHOP, C=NE"
+            echo "neuve=1" >> $GITHUB_OUTPUT
+            mkdir cle && cp signing.keystore cle/ && echo "$PW" > cle/mot-de-passe.txt && base64 -w0 signing.keystore > cle/keystore-base64.txt
           fi
-      - name: Vérifier les fichiers
-        run: |
-          ls -la
-          test -f twa-manifest.json || (echo "ERREUR : twa-manifest.json manque à la racine du dépôt" && exit 1)
-      - name: Construire
+          echo "PASS=$PW" >> $GITHUB_ENV
+          echo "ALIAS=$ALIAS" >> $GITHUB_ENV
+          sed -i "s/\"alias\": *\"[^\"]*\"/\"alias\": \"$ALIAS\"/" twa-manifest.json
+
+      - name: Générer et construire l'APK
         env:
           BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ env.PASS }}
           BUBBLEWRAP_KEY_PASSWORD: ${{ env.PASS }}
         run: |
-          bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json < /dev/null
-          bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json < /dev/null
-          ls -la *.apk
-          cp app-release-signed.apk oda-shop.apk
-      - name: Empreinte SHA-256
+          bubblewrap update --skipVersionUpgrade < <(yes "") || true
+          [ -d app ] || bubblewrap init --manifest="https://ibrahhalidzakarie3-bot.github.io/ODA_SHOP-apk/manifest.json" < <(yes "")
+          bubblewrap build --skipPwaValidation < <(yes "")
+          ls -la
+          APK=$(ls *.apk | grep -i signed | head -1)
+          [ -n "$APK" ] || APK=$(ls *.apk | head -1)
+          cp "$APK" oda-shop.apk
+
+      - name: Empreinte SHA-256 et assetlinks
         run: |
-          F=$(keytool -list -v -keystore signing.keystore -alias oda -storepass "$PASS" | grep 'SHA256:' | head -1 | sed 's/.*SHA256: //')
+          F=$(keytool -list -v -keystore signing.keystore -alias "$ALIAS" -storepass "$PASS" | grep 'SHA256:' | head -1 | sed 's/.*SHA256: //')
           echo "$F" > empreinte.txt
           printf '[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.odashop.app","sha256_cert_fingerprints":["%s"]}}]\n' "$F" > assetlinks.json
           cat assetlinks.json
+
       - uses: actions/upload-artifact@v4
-        with: {name: apk-et-assetlinks, path: "oda-shop.apk\nassetlinks.json"}
+        with:
+          name: apk-et-assetlinks
+          path: |
+            oda-shop.apk
+            assetlinks.json
       - if: steps.cle.outputs.neuve == '1'
         uses: actions/upload-artifact@v4
-        with: {name: CLE-A-GARDER, path: cle/}
+        with:
+          name: CLE-A-GARDER
+          path: cle/
+          
