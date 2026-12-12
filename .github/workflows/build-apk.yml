@@ -71,7 +71,15 @@ jobs:
           printf "\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n" | bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json 2>&1 || echo "update: code $?"
           ls -la
           # 2) compile (le mot de passe de la clé vient des variables BUBBLEWRAP_*)
-          printf "\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n" | bubblewrap build --skipPwaValidation 2>&1
+          printf "\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n" | bubblewrap build --skipPwaValidation > build.log 2>&1 || {
+            echo "=========== RÉSUMÉ DE L'ERREUR ==========="
+            grep -n -B2 -A12 "What went wrong\|startup failed\|unexpected token\|Could not compile" build.log | head -60
+            echo "=========== app/build.gradle (début) ==========="
+            head -70 app/build.gradle
+            echo "=========== twa-manifest.json ==========="
+            cat twa-manifest.json
+            exit 1
+          }
           ls -la *.apk
           APK=$(ls *.apk | grep -i signed | head -1)
           [ -n "$APK" ] || APK=$(ls *.apk | head -1)
