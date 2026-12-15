@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<link rel="preconnect" href="https://svnpllwupkfxgmxvankl.supabase.co" crossorigin><link rel="preconnect" href="https://oda-video.ibrahhalidzakarie3.workers.dev" crossorigin><link rel="preconnect" href="https://oda-photos.ibrahhalidzakarie3.workers.dev" crossorigin>
+<link rel="preconnect" href="https://vfokqijavfordwrdhnfd.supabase.co" crossorigin><link rel="preconnect" href="https://oda-video.ibrahhalidzakarie3.workers.dev" crossorigin><link rel="preconnect" href="https://oda-photos.ibrahhalidzakarie3.workers.dev" crossorigin>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover, interactive-widget=overlays-content">
 <title>ODA SHOP</title>
@@ -2180,8 +2180,8 @@ async function chargerBoutique(){
   if($('q').value.trim())chercher();
 }
 // ===== Produits ajoutés depuis la page de gestion (admin.html) : base Supabase, lecture seule =====
-const DB_URL='https://svnpllwupkfxgmxvankl.supabase.co';
-const DB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN2bnBsbHd1cGtmeGdteHZhbmtsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMDMwMDEsImV4cCI6MjExMTU3OTAwMX0.sn5zTg881E5sjMYU-pvnXWV24-ZTSfsUd3vhI2rhzWs'; // clé publique (anon)
+const DB_URL='https://vfokqijavfordwrdhnfd.supabase.co';
+const DB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmb2txaWphdmZvcmR3cmRobmZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMTAzOTQsImV4cCI6MjExMjY4NjM5NH0.jy0S0DMM8kWe1_4Nkjp0si8gqKVAoHXXJbbVDvYzpVE'; // clé publique (anon)
 const DB_SEC={boutique:[NEUFS,'🛍️'],marketplace:[OCCAS,'♻️'],automobile:[AUTOS,'🚗'],vivrier:[VIVRIERS,'🌾'],immobilier:[IMMO,'🏢'],travaux:[TRAVAUX,'🛠️'],colis:[COLIS,'📦'],longrich:[LONGRICH,'🌿'],annonce:[ANNONCES,'📢'],video:[VIDEOS,'🎬'],vendeur:[VENDEURS,'🏪'],gaz:[GAZ,'🔥'],patisserie:[PATIS,'🎂'],transport:[TRANSP,'🚚']};
 const DEFB={};
 /* Vidéos et photos : servies par Cloudflare (rien ne passe par le quota Supabase). Si le service ne répond pas, on garde l'ancienne adresse. */
@@ -3866,7 +3866,7 @@ document.documentElement.classList.remove('boot');
     majBadges();if(!$('vacc').hidden)compte();if(!$('v-profil').hidden)profilVue();
     toast(j.suivi?'Tu suis ce compte':'Tu ne suis plus ce compte',1600)}
   window.__avUp=async function(d){if(!tk()||!d)return;let j=null;
-    if(VIDOK){try{const b=await (await fetch(d)).blob();const id=await envoyerCF(b,'image/jpeg');j={url:DB_URL+'/functions/v1/tg-video?f='+id}}catch(e){j=null}}
+    if(VIDOK){try{const b=await (await fetch(d)).blob();const id=await envoyerCF(b,'image/jpeg');j={url:'https://oda-video.ibrahhalidzakarie3.workers.dev/?f='+id}}catch(e){j=null}}
     if(!j)j=await capi({a:'photo',t:tk(),img:d});if(j.error||!j.url)return;
     try{const r=await fetch(DB_URL+'/functions/v1/client-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'set_avatar',t:tk(),url:j.url})});const k=await r.json();if(r.ok&&k.ok){try{localStorage.setItem('oda_avup',d.length+'')}catch(e){}LV.forEach(v=>{if(v.cid&&v.cid===ME.id)v.ai=j.url});rendre(true)}}catch(e){}};
   async function bioDe(id){if(!id)return;try{const r=await fetch(DB_URL+'/functions/v1/client-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'get',id:id})});const j=await r.json();if(r.ok&&typeof j.bio==='string'&&(BIO[id]!==j.bio||LIKES[id]!==j.likes||AV[id]!==cdn(j.avatar||''))){BIO[id]=j.bio;AV[id]=cdn(j.avatar||'');LIKES[id]=Number(j.likes)||0;if(!$('vacc').hidden)compte();if(!$('v-profil').hidden)profilVue()}}catch(e){}}
