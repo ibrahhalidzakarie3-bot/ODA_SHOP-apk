@@ -7,7 +7,7 @@
 <title>ODA SHOP</title>
 <meta name="theme-color" content="#F7F5EF">
 <link rel="manifest" href="manifest.json">
-<script>document.documentElement.className+=" boot";setTimeout(function(){document.documentElement.setAttribute("data-slow","1")},12000);setTimeout(function(){document.documentElement.classList.remove("boot")},120000);window.ODA_GATE=false;try{if(window.ODA_GATE&&(localStorage.getItem("oda_session")!=="1"||!localStorage.getItem("oda_em")))document.documentElement.className+=" noauth"}catch(e){if(window.ODA_GATE)document.documentElement.className+=" noauth"}</script>
+<script>document.documentElement.className+=" boot";setTimeout(function(){document.documentElement.setAttribute("data-slow","1")},12000);setTimeout(function(){document.documentElement.classList.remove("boot")},120000);window.ODA_GATE=true;try{window.__bloque=window.ODA_GATE&&!(localStorage.getItem("oda_em")||localStorage.getItem("oda_ct"));if(window.__bloque)document.documentElement.className+=" noauth"}catch(e){window.__bloque=!!window.ODA_GATE;if(window.__bloque)document.documentElement.className+=" noauth"}</script>
 <style>html.noauth body{background:#000}html.noauth body>*:not(#auth):not(script):not(style){visibility:hidden!important}html.noauth #auth[hidden]{display:flex!important}#pscroll{display:flex!important;flex-direction:column;overflow:hidden!important;padding-bottom:0!important;transform:none!important}
 #pscroll>*{flex:none}
 #pscroll>#pprod{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:120px}
@@ -1809,6 +1809,7 @@ img{-webkit-user-drag:none}
 #auth #aerr,#auth #acmsg,#auth #aoerr{color:#ff8a80;font-size:14px;min-height:20px;margin:-8px 0 12px}
 #auth #acmsg.ok{color:#9be29b}
 </style>
+<style>#emr{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}#emr .emx{background:#fff;color:#161616;width:100%;max-width:460px;border-radius:24px 24px 0 0;padding:12px 20px calc(22px + env(safe-area-inset-bottom))}#emr .emg{width:42px;height:4px;border-radius:4px;background:#ddd;margin:0 auto 14px}#emr h3{margin:0 0 8px;font-size:20px}#emr p{margin:0 0 8px;font-size:15px;line-height:1.45;color:#444}#emr .ems{color:#888;font-size:13.5px}#emr .emb{display:block;width:100%;margin-top:12px;border:0;border-radius:16px;padding:15px;font-weight:800;font-size:16px;color:#161616;background:linear-gradient(180deg,#ffd45a,#f5b800)}#emr .emn{display:block;width:100%;margin-top:6px;border:0;background:none;padding:12px;font-weight:700;font-size:15px;color:#777}html[data-theme=dark] #emr .emx{background:#1b1b1b;color:#eee}html[data-theme=dark] #emr p{color:#bbb}</style>
 </head>
 <body class="lock">
 
@@ -1861,6 +1862,7 @@ img{-webkit-user-drag:none}
   <div id="pset" hidden>
   <div class="vabar"><button type="button" id="psback" aria-label="Retour">‹</button><b>Tableau de bord • ODA</b></div>
   <div class="psin">
+  <button class="prow" id="remail" type="button" hidden><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><b>Ajouter mon e-mail<small style="display:block;font-weight:600;color:#d23;font-size:12px;margin-top:2px">Pour ne pas perdre ton compte</small></b><i class="chev">›</i></button>
   <button class="prow" id="rsolde" type="button"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h13v3"/><rect x="3" y="8" width="18" height="12" rx="3"/><circle cx="16.5" cy="14" r="1.2"/></svg></span><b>Solde<small id="rsoldetx" style="display:block;font-weight:600;color:#888;font-size:12px;margin-top:2px"></small></b><i class="chev">›</i></button>
   <button class="prow" id="rprofil" type="button"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.500-6 8-6s6.500 2 8 6"/></svg></span><b>Profil<small id="rprofiltx" style="display:block;font-weight:600;color:#888;font-size:12px;margin-top:2px"></small></b><i class="chev">›</i></button>
   <button class="prow" id="dlapp" type="button" hidden><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6"/><path d="M9.5 11.5L12 14l2.5-2.5"/></svg></span><div><b>Télécharger l’application</b><small>Installe ODA SHOP sur ton téléphone</small></div></button>
@@ -1997,6 +1999,7 @@ img{-webkit-user-drag:none}
       <button class="btn" id="aok" type="button">SE CONNECTER</button>
       <button class="alink" id="ag-forgot" type="button">Mot de passe oublié ?</button>
       <button class="alink" id="ag-old" type="button" hidden>J’avais un compte avec mon numéro</button>
+      <button class="alink" id="alater" type="button" hidden>Plus tard</button>
     </div>
     <div id="ag-code" hidden>
       <label for="acode">Code reçu par e-mail</label>
@@ -2725,13 +2728,13 @@ if(LANG!=='fr')applyLang();
     $g('aok').textContent={login:'SE CONNECTER',reg:'CRÉER MON COMPTE',reset:'ENVOYER LE CODE',migrer:'CONTINUER'}[m];
     $g('ag-pl').textContent=m==='login'?'Mot de passe':m==='reset'?'Nouveau mot de passe':'Choisis un mot de passe (6 caractères minimum)';
     $g('apass').autocomplete=m==='login'?'current-password':'new-password';
-    $g('ag-forgot').hidden=m!=='login';$g('ag-reg').hidden=m!=='reg';
+    $g('ag-forgot').hidden=m!=='login';$g('ag-reg').hidden=m!=='reg';$g('alater').hidden=!(m==='migrer'&&!window.__bloque);
     if(m==='reg'&&!$g('anom2').value&&getL('oda_nom'))$g('anom2').value=getL('oda_nom');
     $g('ag-old').hidden=!(lr&&!ancienToken());
     $g('ag-h').innerHTML=m==='reset'?'Mot de passe <em>oublié</em>':m==='migrer'?'Mise à jour <em>importante</em>':'Bienvenue sur <em>ODA SHOP</em>';
     $g('ag-sub').textContent=m==='login'?'Connecte-toi avec ton e-mail. Un compte vendeur ou artiste existant marche tel quel.':m==='reset'?'Écris ton e-mail et ton nouveau mot de passe : nous t’envoyons un code.':m==='migrer'?'ODA SHOP fonctionne maintenant avec un e-mail.':'Crée ton compte : nom, e-mail, mot de passe et numéro.';
     const n=$g('ag-note');
-    if(m==='migrer'){n.hidden=false;n.textContent='Ajoute ton e-mail et un mot de passe. Tu gardes tes vidéos, tes j’aime et tes abonnés.'}
+    if(m==='migrer'){n.hidden=false;n.textContent='Ajoute ton e-mail et un mot de passe pour ne pas perdre ton compte. Tu gardes tes vidéos, tes j’aime et tes abonnés.'}
     else if(m==='reg'&&heritage()){n.hidden=false;n.textContent='Pour continuer, crée ton compte avec ton e-mail (obligatoire maintenant).'}
     else n.hidden=true}
   window.__authOpen=m=>{auth.hidden=false;document.body.style.overflow='hidden';
@@ -2777,7 +2780,20 @@ if(LANG!=='fr')applyLang();
     gmode('migrer')};
   $('out').onclick=()=>{['oda_session','oda_em','oda_ct','oda_cn','oda_vts','oda_vt','oda_vn','oda_vtype','oda_vpc','oda_acct'].forEach(delL);location.reload()};
   window.__gateKick=()=>{if(!window.ODA_GATE)return;['oda_session','oda_em'].forEach(delL);window.__authOpen('login')};
-  if(window.ODA_GATE&&(getL('oda_session')!=='1'||!getL('oda_em')))window.__authOpen();else initGeo();
+  window.__rappelEmail=()=>{ // ancien compte (numéro) sans e-mail : on propose, sans bloquer
+    if(!ancienToken()||window.__bloque)return;
+    if(document.body.classList.contains('geo-on')){window.__rapN=(window.__rapN||0)+1;if(window.__rapN<8)setTimeout(window.__rappelEmail,4000);return}
+    let t=0;try{t=+localStorage.getItem('oda_em_later')||0}catch(e){}
+    if(Date.now()-t<86400000)return;
+    if(document.getElementById('emr'))return;
+    const o=document.createElement('div');o.id='emr';
+    o.innerHTML='<div class="emx"><div class="emg"></div><h3>Ajoute ton e-mail</h3><p>ODA SHOP passe à la connexion par e-mail. <b>Sans e-mail, tu risques de perdre ton compte</b>, tes vidéos, tes j’aime et tes abonnés.</p><p class="ems">Ça prend une minute et tu gardes tout.</p><button type="button" class="emb" id="emok">Ajouter mon e-mail</button><button type="button" class="emn" id="emno">Plus tard</button></div>';
+    const fermer=()=>{try{localStorage.setItem('oda_em_later',String(Date.now()))}catch(e){}o.remove()};
+    o.onclick=e=>{if(e.target===o)fermer()};
+    document.body.appendChild(o);
+    $g('emno').onclick=fermer;$g('emok').onclick=()=>{o.remove();window.__authOpen('migrer')}};
+  $g('alater').onclick=()=>{try{localStorage.setItem('oda_em_later',String(Date.now()))}catch(e){}auth.hidden=true;document.body.style.overflow=''};
+  if(window.__bloque)window.__authOpen();else{initGeo();setTimeout(window.__rappelEmail,2500)}
 })();
 document.addEventListener('click',e=>{const a=e.target.closest('[data-wasvc]');if(a){e.preventDefault();envoyerCommande('Bonjour ODA SHOP, je suis intéressé par : '+a.dataset.wasvc+'\n\nNom : '+(getL('oda_nom')||'-')+'\nVille : '+(getL('oda_ville')||'Agadez'))}});
 if($('pubbtn'))$('pubbtn').onclick=()=>envoyerCommande('Bonjour ODA SHOP, je veux publier un produit.\n\nNom : '+(getL('oda_nom')||'-')+'\nTél : '+(getL('oda_tel')||'non renseigné')+'\nVille : '+(getL('oda_ville')||'Agadez')+'\n\nProduit à publier : ');
@@ -3376,6 +3392,7 @@ document.documentElement.classList.remove('boot');
   const nomTypeV=t=>t==='artiste'?'artiste':'vendeur';
   function choixCompte(){
     if(!tk()){toast('Crée ton compte ou connecte-toi d’abord, puis reviens ici.',3800);$('vsel').hidden=true;setL('oda_acct','simple');show('profil');return}
+    if(!getL('oda_em')){toast('Ajoute d’abord ton e-mail : il sera lié à tes comptes vendeur et artiste.',4200);window.__authOpen&&window.__authOpen('migrer');return}
     const P=PROF.get();let o=$('swb');if(o)o.remove();o=document.createElement('div');o.id='swb';
     const ligne=(k,ic,tit,sous)=>'<button type="button" class="swi" data-cc="'+k+'"><span class="swa">'+ic+'</span><span class="swt"><b>'+tit+'</b><small>'+sous+'</small></span>'+(P[k]?'<span class="swc">Ouvrir</span>':'')+'</button>';
     o.innerHTML='<div class="swx"><div class="swg"></div><h3>Ajouter un compte</h3>'+
@@ -3392,7 +3409,7 @@ document.documentElement.classList.remove('boot');
     VATYPE=nomTypeV(type);const art=VATYPE==='artiste';
     const vl=(typeof VILLES_NE!=='undefined'&&VILLES_NE.length)?VILLES_NE:['Agadez','Arlit','Tchirozérine','Bilma','Aderbissinat','Diffa','Dosso','Maradi','Niamey','Tahoua','Tillabéri','Zinder'];
     ecranFormPro('<div class="vatype">'+(art?'♪ Compte artiste':'Compte vendeur')+'</div>'+
-      '<p class="anote" style="margin:6px 0 10px">Tu es déjà connecté : pas besoin de nouvel e-mail ni de mot de passe.'+(art?' Ton compte sera validé par ODA SHOP.':' Il te restera le paiement à envoyer, puis la validation par ODA SHOP.')+'</p>'+
+      '<p class="anote" style="margin:6px 0 10px">Ce compte sera lié à ton e-mail <b>'+esc(getL('oda_em')||'')+'</b> : pas besoin d’un autre e-mail ni d’un autre mot de passe.'+(art?' Ton compte sera validé par ODA SHOP.':' Il te restera le paiement à envoyer, puis la validation par ODA SHOP.')+'</p>'+
       '<label for="fpn">'+(art?"Nom d'artiste":'Nom de la boutique ou du vendeur')+'</label><input id="fpn" maxlength="60" autocomplete="organization">'+
       '<label for="fpt">Numéro de téléphone</label><input id="fpt" type="tel" inputmode="tel" autocomplete="tel" maxlength="20">'+
       '<label for="fpv">Ville</label><select id="fpv">'+vl.map(v=>'<option>'+esc(v)+'</option>').join('')+'</select>'+
@@ -3873,6 +3890,7 @@ document.documentElement.classList.remove('boot');
     if($('gbtn'))$('gbtn').textContent=log?'Recharger':'Créer un compte';
     if($('pnom'))$('pnom').textContent=nom||'—';
     if($('cout'))$('cout').hidden=!log;
+    if($('remail'))$('remail').hidden=!(log&&getL('oda_ct')&&!getL('oda_em'));
     if($('rsoldetx'))$('rsoldetx').textContent=log?'Voir mon solde et mon historique':'Connecte-toi pour voir ton solde';
     if($('rprofiltx'))$('rprofiltx').textContent=log?(nom||'Modifier mes infos'):'Mes informations';
   }
@@ -4381,6 +4399,7 @@ document.documentElement.classList.remove('boot');
   window.majInbox=majInbox;window.majBadgeMsg=majBadgeMsg;window.inboxGo=async()=>{await chargerMoi();await majInbox();ouvrirInbox()};
   $('v-profil').addEventListener('click',e=>{const t=e.target;let b;
     if(t.closest('#pgear')||t.closest('[data-pedit]')){majPset();document.querySelectorAll('#pset .pssub').forEach(x=>x.hidden=true);$('pset').hidden=false;$('pset').scrollTop=0;return}
+    if(t.closest('#remail')){$('pset').hidden=true;window.__authOpen('migrer');return}
     if(t.closest('#rsolde')){majPset();$('psolde').hidden=false;$('psolde').scrollTop=0;chargerHist();return}
     if(t.closest('#rprofil')){majPset();$('pprofil').hidden=false;$('pprofil').scrollTop=0;return}
     if(t.closest('.pssback')){const sp=t.closest('.pssub');if(sp)sp.hidden=true;return}
