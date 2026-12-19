@@ -1154,6 +1154,7 @@ html[data-theme=dark] .ptop button{background:rgba(255,255,255,.12)}
 #vsel .vpf-tabs{display:flex;margin:calc(22*var(--q)) 0 0;background:rgba(255,255,255,.4);border-bottom:1px solid #f0e6c0}
 #vsel .vpf-tabs button{flex:1;border:0;background:none;padding:calc(12*var(--q)) 4px calc(10*var(--q));font-size:calc(19*var(--q));font-weight:800;color:#8b8b8b;display:flex;align-items:center;justify-content:center;gap:calc(10*var(--q));border-bottom:calc(5*var(--q)) solid transparent}#vsel .vpf-tabs svg{width:calc(26*var(--q));height:calc(26*var(--q))}
 #vsel .vpf-tabs button.on{color:#161616;border-bottom-color:#f0b400}
+#inbp .dmt{display:block;padding:8px 0}.dmb{max-width:78%;padding:8px 12px;border-radius:16px;margin:4px 12px;font-size:15px;line-height:1.35;word-break:break-word;white-space:pre-wrap;width:fit-content}.dmb.me{margin-left:auto;background:#f5b800;color:#161616;border-bottom-right-radius:4px}.dmb.th{background:#f1f1f1;color:#161616;border-bottom-left-radius:4px}.dmb small{display:block;font-size:10.5px;opacity:.6;margin-top:2px}.dmf{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #eee;background:#fff}.dmf input{flex:1;min-width:0;border:1px solid #ddd;border-radius:22px;padding:10px 14px;font-size:16px}.dmf button{border:0;background:#f5b800;border-radius:22px;padding:0 16px;font-weight:800;color:#161616}.dmn{background:#f5b800;color:#161616;border-radius:12px;font-style:normal;font-weight:800;font-size:12px;padding:2px 8px}
 #bgup{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:99999;width:44px;height:44px;border:0;padding:0;border-radius:50%;background:transparent;box-shadow:0 2px 10px rgba(0,0,0,.35)}#bgup[hidden]{display:none}#bgup svg{position:absolute;inset:0}#bgup b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#161616}#bgup.ok b{color:#1a9d4a;font-size:18px}#bgup.err b{color:#d92d20;font-size:20px}
 #vsel .vpf-ph.vid{aspect-ratio:3/4}#vsel .vpf-ph.vid .pl{display:none}#vsel .vpf-ph.vid video{width:100%;height:100%;object-fit:cover;display:block;background:#222}#vsel .vpf-ph .xpin{position:absolute;top:6px;right:42px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;font-size:14px;z-index:2}#vsel .vpf-ph .xpin.on{background:#f5b800}#vsel .vpf-ph .pinb{position:absolute;top:6px;left:6px;z-index:2;background:#f5b800;color:#161616;font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:10px}#vsel .vpf-ph .xdel{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;z-index:2}
 #vsel .vpf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(5*var(--q));padding:calc(46*var(--q)) calc(15*var(--q)) 0}
@@ -1176,6 +1177,10 @@ html[data-theme=dark] .ptop button{background:rgba(255,255,255,.12)}
 #vsel .vpf-ph .att{position:absolute;top:calc(8*var(--q));right:calc(8*var(--q));background:#f5b800;color:#161616;font-size:calc(11*var(--q));font-weight:800;border-radius:8px;padding:2px 6px}
 #vsel .vpl-vid{width:100%;max-height:68vh;border-radius:12px;background:#000;display:block;margin-bottom:8px}
 #vsel .vpf-empty svg{width:34px;height:34px;color:#c9a23a}
+#vsel .vpf-grid{gap:calc(2*var(--q))!important;padding:calc(4*var(--q)) 0 0!important}
+#vsel .vpf-ph{border-radius:0!important;box-shadow:none!important;aspect-ratio:3/4!important}
+#vsel .vpf-ph .t{font-size:calc(19*var(--q))!important;font-weight:800!important;padding:calc(34*var(--q)) calc(100*var(--q)) calc(10*var(--q)) calc(10*var(--q))!important}
+#vsel .vpf-ph .e{background:rgba(0,0,0,.6);border-radius:calc(18*var(--q));padding:calc(5*var(--q)) calc(12*var(--q));font-size:calc(18*var(--q))!important;right:calc(8*var(--q))!important;bottom:calc(8*var(--q))!important}#vsel .vpf-ph .e svg{width:calc(19*var(--q))!important;height:calc(19*var(--q))!important}
 @media (prefers-reduced-motion:reduce){#vsel:not([hidden]){animation:none}}
 #vsel .vpf-nav{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:480px;bottom:0;z-index:6;display:flex;align-items:center;background:linear-gradient(180deg,#fff8e0,#fffdf3);border-top:1px solid #f0e2ac;padding:calc(6*var(--q)) calc(6*var(--q)) calc(8*var(--q) + env(safe-area-inset-bottom));box-sizing:border-box}
 #vsel .vpf-nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(4*var(--q));color:#2a2a2a;padding:0;height:calc(78*var(--q))}#vsel .vpf-nav svg{width:calc(34*var(--q));height:calc(34*var(--q))}#vsel .vpf-nav small{font-size:calc(15*var(--q));font-weight:600}
@@ -2330,7 +2335,7 @@ const httpUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
 const photoUrl=p=>httpUrl((p.imgs&&p.imgs.find(httpUrl))||p.img);
 function commander(k){
   const p=allItems().find(x=>x.i===k);if(!p)return;
-  const msg="Salam ODA SHOP, je veux commander :\n- 1 x "+p.n+(p.resto?" - "+p.resto:"")+" ("+(p.p>0?fmt(p.p):"sur devis")+")"+(p.code?"\nCode : "+p.code:"")+"\nNom : "+getL('oda_nom')+"\nTéléphone : "+getL('oda_tel')+"\nVille : "+(getL('oda_ville')||'Agadez');
+  const msg="Salam ODA SHOP, je veux commander :\n- 1 x "+p.n+(p.resto?" - "+p.resto:"")+" ("+(p.p>0?fmt(p.p):"sur devis")+")"+(p.code?"\nCode : "+p.code:"")+"\nNom : "+ordNom()+"\nTéléphone : "+ordTel()+"\nVille : "+(getL('oda_ville')||'Agadez');
   envoyerCommande(msg);
 }
 // Partager un produit : feuille de partage (APK ou téléphone), sinon WhatsApp, sinon copie du texte
@@ -2492,7 +2497,7 @@ function drawPanier(leger){
   $('cmd').onclick=()=>{
     const g=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
     const lignes=P.map(p=>`- ${p.q} x ${p.n}${p.code?' ['+p.code+']':''} (${p.p>0?fmt(p.p*p.q):'sur devis'})`).join('\n');
-    const msg=`Salam ODA SHOP, je veux commander :\n${lignes}\n\nTotal : ${fmt(total)}${devis?' (+ articles sur devis)':''}\nNom : ${g('oda_nom')}\nTéléphone : ${g('oda_tel')}\nVille : ${g('oda_ville')||'Agadez'}`;
+    const msg=`Salam ODA SHOP, je veux commander :\n${lignes}\n\nTotal : ${fmt(total)}${devis?' (+ articles sur devis)':''}\nNom : ${ordNom()}\nTéléphone : ${ordTel()}\nVille : ${g('oda_ville')||'Agadez'}`;
     envoyerCommande(msg);
   };
 }
@@ -2507,6 +2512,10 @@ document.addEventListener('click',e=>{
 
 // ===== PROFIL =====
 const getL=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+const modeVx=()=>{try{return localStorage.getItem('oda_acct')==='vendeur'&&!!localStorage.getItem('oda_vt')}catch(e){return false}};
+const ordNom=()=>modeVx()?(getL('oda_vn')||''):getL('oda_nom');
+const ordTel=()=>{if(!modeVx())return getL('oda_tel');try{const c=JSON.parse(localStorage.getItem('oda_vpc')||'null');return (c&&c.vendeur&&c.vendeur.phone)||''}catch(e){return ''}};
+const pushTok=()=>modeVx()?getL('oda_vt'):getL('oda_ct');
 function fillProfil(){if(getL('oda_ville'))$('pville').value=getL('oda_ville');$('ptel').value=getL('oda_tel')||'';}
 $('sv').onclick=()=>{
   try{localStorage.setItem('oda_ville',$('pville').value);const t=$('ptel').value.trim();if(t)localStorage.setItem('oda_tel',t);else localStorage.removeItem('oda_tel')}catch(e){}
@@ -2797,8 +2806,8 @@ if(LANG!=='fr')applyLang();
   $g('alater').onclick=()=>{try{localStorage.setItem('oda_em_later',String(Date.now()))}catch(e){}auth.hidden=true;document.body.style.overflow=''};
   if(window.__bloque)window.__authOpen();else{initGeo();setTimeout(window.__rappelEmail,2500)}
 })();
-document.addEventListener('click',e=>{const a=e.target.closest('[data-wasvc]');if(a){e.preventDefault();envoyerCommande('Bonjour ODA SHOP, je suis intéressé par : '+a.dataset.wasvc+'\n\nNom : '+(getL('oda_nom')||'-')+'\nVille : '+(getL('oda_ville')||'Agadez'))}});
-if($('pubbtn'))$('pubbtn').onclick=()=>envoyerCommande('Bonjour ODA SHOP, je veux publier un produit.\n\nNom : '+(getL('oda_nom')||'-')+'\nTél : '+(getL('oda_tel')||'non renseigné')+'\nVille : '+(getL('oda_ville')||'Agadez')+'\n\nProduit à publier : ');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-wasvc]');if(a){e.preventDefault();envoyerCommande('Bonjour ODA SHOP, je suis intéressé par : '+a.dataset.wasvc+'\n\nNom : '+(ordNom()||'-')+'\nVille : '+(getL('oda_ville')||'Agadez'))}});
+if($('pubbtn'))$('pubbtn').onclick=()=>envoyerCommande('Bonjour ODA SHOP, je veux publier un produit.\n\nNom : '+(ordNom()||'-')+'\nTél : '+(ordTel()||'non renseigné')+'\nVille : '+(getL('oda_ville')||'Agadez')+'\n\nProduit à publier : ');
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&getL('oda_session')==='1'&&!document.body.classList.contains('geo-on'))startGeo()});
 $('pin').addEventListener('click',e=>{e.preventDefault();toast('Mise à jour de ta position...',1500);startGeo()});
 
@@ -2815,7 +2824,7 @@ $('phfile').onchange=e=>{const f=e.target.files[0];$('phtxt').innerText=f?''+f.n
 $('phgo').onclick=()=>{
   const f=$('phfile').files[0],l=$('phliste').value.trim();
   if(!f&&!l){toast("Ajoute la photo de l'ordonnance ou écris la liste");return}
-  const corps='Bonjour ODA PHARMACIE 💊\n\nNom : '+(getL('oda_nom')||'-')+'\nTél : '+(getL('oda_tel')||'non renseigné')+'\nVille : '+(getL('oda_ville')||'Agadez')+(l?'\n\n💊 Liste :\n'+l:'');
+  const corps='Bonjour ODA PHARMACIE 💊\n\nNom : '+(ordNom()||'-')+'\nTél : '+(ordTel()||'non renseigné')+'\nVille : '+(getL('oda_ville')||'Agadez')+(l?'\n\n💊 Liste :\n'+l:'');
   if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
     // le téléphone ouvre le partage : le client choisit WhatsApp et la photo part avec le message
     navigator.share({files:[f],title:'Ordonnance ODA',text:corps+'\n📸 Ordonnance en photo jointe\n'+locTxt(pharmaPos)}).catch(()=>{});
@@ -2898,9 +2907,9 @@ function show(v){
 }
 document.addEventListener('click',e=>{
   const io=!e.target.closest('[data-share],[data-cmd]')&&e.target.closest('[data-imm]');if(io){openImm(io.dataset.imm);return}
-  const sa=e.target.closest('[data-sact]');if(sa){e.preventDefault();const [sk,si_]=sa.dataset.sact.split(':'),sv=SERVICES[cur],a=sv&&sv.subs&&sv.subs[sk]&&sv.subs[sk].acts[+si_];if(a)envoyerCommande('Salam ODA SHOP, '+a.m+'.\n\nNom : '+(getL('oda_nom')||'-')+'\nTéléphone : '+(getL('oda_tel')||'-')+'\nVille : '+(getL('oda_ville')||'Agadez'));return}
-  const ac=e.target.closest('[data-act]');if(ac){e.preventDefault();const sv=SERVICES[cur],a=sv&&sv.acts&&sv.acts[+ac.dataset.act];if(a)envoyerCommande('Salam ODA SHOP, '+a.m+'.\n\nNom : '+(getL('oda_nom')||'-')+'\nTéléphone : '+(getL('oda_tel')||'-')+'\nVille : '+(getL('oda_ville')||'Agadez'));return}
-  if(e.target.closest('[data-actwa]')){e.preventDefault();envoyerCommande('Salam ODA SHOP, je suis intéressé par le service '+((SERVICES[cur]&&SERVICES[cur].h)||'')+'.\n\nNom : '+(getL('oda_nom')||'-')+'\nVille : '+(getL('oda_ville')||'Agadez'));return}
+  const sa=e.target.closest('[data-sact]');if(sa){e.preventDefault();const [sk,si_]=sa.dataset.sact.split(':'),sv=SERVICES[cur],a=sv&&sv.subs&&sv.subs[sk]&&sv.subs[sk].acts[+si_];if(a)envoyerCommande('Salam ODA SHOP, '+a.m+'.\n\nNom : '+(ordNom()||'-')+'\nTéléphone : '+(ordTel()||'-')+'\nVille : '+(getL('oda_ville')||'Agadez'));return}
+  const ac=e.target.closest('[data-act]');if(ac){e.preventDefault();const sv=SERVICES[cur],a=sv&&sv.acts&&sv.acts[+ac.dataset.act];if(a)envoyerCommande('Salam ODA SHOP, '+a.m+'.\n\nNom : '+(ordNom()||'-')+'\nTéléphone : '+(ordTel()||'-')+'\nVille : '+(getL('oda_ville')||'Agadez'));return}
+  if(e.target.closest('[data-actwa]')){e.preventDefault();envoyerCommande('Salam ODA SHOP, je suis intéressé par le service '+((SERVICES[cur]&&SERVICES[cur].h)||'')+'.\n\nNom : '+(ordNom()||'-')+'\nVille : '+(getL('oda_ville')||'Agadez'));return}
   const sb=e.target.closest('[data-sub]');if(sb){e.preventDefault();immoSub=sb.dataset.sub;showService(cur);return}
   if(e.target.closest('[data-subback]')){immoSub=null;showService(cur);return}
   const mg=e.target.closest('[data-msg]');if(mg){e.preventDefault();if(window.ouvrirMsg)ouvrirMsg();return}
@@ -2920,14 +2929,14 @@ const ECO=()=>{try{return localStorage.getItem('oda_eco')==='1'}catch(e){return 
 /* ===== Hors ligne façon WhatsApp : file d'attente des j'aime + vidéos gardées ===== */
 const jeton=()=>{try{return localStorage.getItem('oda_ct')||''}catch(e){return''}};
 const OBX={get(){try{return JSON.parse(localStorage.getItem('oda_obx')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('oda_obx',JSON.stringify(o))}catch(e){}}};
-async function postLike(id,on){const r=await fetch(DB_URL+'/functions/v1/client-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'like',t:jeton(),id:id,on:on})});if(r.status>=400&&r.status<500)return true;return r.ok}
-async function envoiLike(id,on){
-  const o=OBX.get();
+async function postLike(key,on){const vm=String(key).startsWith('v:'),id=vm?String(key).slice(2):key;let tok='';try{tok=vm?(localStorage.getItem('oda_vt')||''):jeton()}catch(e){}if(!tok)return true;const r=await fetch(DB_URL+'/functions/v1/'+(vm?'social-api':'client-profile'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'like',t:tok,id:id,on:on})});if(r.status>=400&&r.status<500)return true;return r.ok}
+async function envoiLike(id0,on,vm){
+  const o=OBX.get(),id=(vm?'v:':'')+id0;
   if(navigator.onLine===false){o[id]=on;OBX.set(o);toast('Pas de réseau : ton j’aime sera envoyé dès que tu auras du réseau',2600);return}
   try{if(!(await postLike(id,on))){o[id]=on;OBX.set(o)}}catch(e){o[id]=on;OBX.set(o)}}
 let obxEnCours=false;
 async function viderObx(){
-  if(obxEnCours||!jeton()||navigator.onLine===false)return;const o=OBX.get(),ks=Object.keys(o);if(!ks.length)return;obxEnCours=true;
+  if(obxEnCours||navigator.onLine===false)return;const o=OBX.get(),ks=Object.keys(o);if(!ks.length)return;obxEnCours=true;
   for(const id of ks){try{if(await postLike(id,o[id])){const n=OBX.get();delete n[id];OBX.set(n)}}catch(e){break}}
   obxEnCours=false}
 window.addEventListener('online',()=>setTimeout(viderObx,800));setTimeout(viderObx,4000);
@@ -2958,7 +2967,7 @@ const VAPID='BPdHGZ5vVOq4VDK--ZYYXxznDvWZG_VUl8x-syITWglXCXKnwxWjaAvNFOmSWMwEx1_
 const u8=b=>{const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
 const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&/^https?:/.test(location.protocol);
 async function lierPush(){
-  try{const t=getL('oda_ct');if(!t||!pushOK()||Notification.permission!=='granted')return;
+  try{const t=pushTok();if(!t||!pushOK()||Notification.permission!=='granted')return;
     const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(!sub)return;
     const j=sub.toJSON();
     await fetch(DB_URL+'/functions/v1/push-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'sub',t:t,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth})})}catch(e){}}
@@ -2979,7 +2988,7 @@ async function majNotifBtn(){
 }
 async function enregPush(sub){
   const j=sub.toJSON();if(!j.endpoint||!j.keys)throw new Error('abonnement incomplet');
-  const r=await fetch(DB_URL+'/functions/v1/push-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'sub',t:getL('oda_ct')||'',endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ville:localStorage.getItem('oda_ville')||''})});
+  const r=await fetch(DB_URL+'/functions/v1/push-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'sub',t:pushTok()||'',endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ville:localStorage.getItem('oda_ville')||''})});
   const d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw new Error(d.error||('serveur '+r.status));
   try{localStorage.setItem('oda_push',j.endpoint.slice(-24))}catch(e){}}
 async function abonner(){
@@ -3195,11 +3204,12 @@ document.documentElement.classList.remove('boot');
   let muted=false,io=null,sig='',actif=0,tab='v',cur='',LV=[];
   /* deux comptes séparés : le compte vendeur a ses propres j'aime et abonnements */
   const modeV=()=>getL('oda_acct')==='vendeur'&&!!getL('oda_vt');
-  const kL=()=>modeV()?'oda_vlikes_v':'oda_vlikes',kF=()=>'oda_fol_v';
+  const vendSelfId=()=>{try{const t=getL('oda_vt');if(!t||!modeV())return '';return String(JSON.parse(atob(t.split('.')[0].replace(/-/g,'+').replace(/_/g,'/'))).v||'')}catch(e){return ''}};
+  const kL=()=>modeV()?'oda_vlikes_v_'+vendSelfId():'oda_vlikes',kF=()=>'oda_fol_v_'+vendSelfId();
   const lg=()=>{try{return JSON.parse(localStorage.getItem(kL())||'[]')}catch(e){return[]}};
   let likes=lg();
   /* favoris (marque-page) : propres à chaque compte, gardés ici et envoyés au serveur pour le compte simple */
-  const kV=()=>modeV()?'oda_vfavs_v':'oda_vfavs';
+  const kV=()=>modeV()?'oda_vfavs_v_'+vendSelfId():'oda_vfavs';
   const lgV=()=>{try{return JSON.parse(localStorage.getItem(kV())||'[]')}catch(e){return[]}};
   let favs=lgV();
   const svf=()=>{try{localStorage.setItem(kV(),JSON.stringify(favs))}catch(e){}};
@@ -3219,10 +3229,10 @@ document.documentElement.classList.remove('boot');
   const nbv=n=>{n=Number(n)||0;return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+' M':n>=1e4?Math.round(n/1e3)+' k':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+' k':String(n)};
   const devId=()=>{let d=getL('oda_did');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2));try{localStorage.setItem('oda_did',d)}catch(x){}}return d};
   const keyOf=v=>v.sc||(v.vi?'v:'+v.vi:(v.au?'u:'+v.au:''));
-  const myAv=()=>getL('oda_photo')||(ME&&ME.id&&AV[ME.id])||'';
+  const myAv=()=>modeV()?(AVV[vendSelfId()]||''):(getL('oda_photo')||(ME&&ME.id&&AV[ME.id])||'');
   const avatar=n=>'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f5b800"/><text x="50" y="68" font-size="54" font-family="Arial" font-weight="700" text-anchor="middle" fill="#161616">'+String((n||'?').trim().charAt(0)||'?').toUpperCase().replace(/[<>&]/g,'?')+'</text></svg>');
   const prof=c=>{if(String(c).startsWith('v:')){const id=c.slice(2),x=LV.find(v=>v.vi===id)||VIDEOS.find(v=>v.vi===id)||{},n=AVN[id]||x.au||'Compte';return{n:n,h:slug(n),img:AVV[id]||avatar(n),bio:BIOV[id]||'',vendeur:0,cert:1}}if(String(c).startsWith('u:')){const n=c.slice(2);const o=LV.find(v=>keyOf(v)===c&&v.ai),mien=ME&&ME.id&&LV.find(v=>keyOf(v)===c&&v.cid===ME.id)&&myAv();const xc=(LV.find(v=>keyOf(v)===c&&v.cid)||{}).cid||CIDN[n];return{n:n,h:slug(n),img:mien||(o&&o.ai)||(xc&&AV[xc])||avatar(n),bio:'',vendeur:0,cert:!!LV.find(v=>keyOf(v)===c&&v.cz)}}const v=selr(c);return v?{n:v.n,h:slug(v.n),img:v.img||odaImg(),bio:v.d||'',vendeur:1}:{n:'ODA SHOP',h:'@oda_shop',img:odaImg(),bio:'Achète, vends et commande à Agadez : produits neufs et d’occasion, alimentation, gaz, pharmacie, immobilier et plus encore. 🟡',vendeur:0,cert:1}};
-  let AVV={},BIOV={},AVN={},VPUB={},VPF=new Set(),VPF1=new Set();const vendPub1=id=>{if(VPUB[id]&&VPUB[id].full)return;VPF.delete(id);fetch(DB_URL+'/functions/v1/vendeur-profil',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'pub',ids:[id],full:true})}).then(r=>r.json()).then(j=>{(j.list||[]).forEach(p=>{if(p.avatar)AVV[p.id]=p.avatar;AVN[p.id]=p.nom||AVN[p.id]||'';BIOV[p.id]=p.bio||'';VPUB[p.id]=p;const tt=tokAct();if(tt)fetch(DB_URL+'/functions/v1/client-follows',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'vstate',t:tt,id:p.id})}).then(r=>r.json()).then(q=>{if(q&&!q.error){VPUB[p.id].suivi=q.suivi;VPUB[p.id].followers=q.followers;if(String(cur)==='v:'+p.id&&!$('vacc').hidden)compte()}}).catch(()=>{});const nl=LV.filter(v=>v.vi===p.id).length;if(p.nb_videos>nl&&window.chargerBase&&!VPUB[p.id].rl){VPUB[p.id].rl=1;chargerBase().then(()=>{if(String(cur)==='v:'+p.id&&!$('vacc').hidden)compte()}).catch(()=>{})}});if(String(cur)==='v:'+id&&!$('vacc').hidden){const sc=$('vacc').scrollTop;compte();$('vacc').scrollTop=sc}}).catch(()=>{})};const vendPub=()=>{const ids=[...new Set(VIDEOS.map(v=>v.vi).filter(Boolean))].filter(i=>!VPF.has(i));if(!ids.length)return;ids.forEach(i=>VPF.add(i));fetch(DB_URL+'/functions/v1/vendeur-profil',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'pub',ids:ids})}).then(r=>r.json()).then(j=>{(j.list||[]).forEach(p=>{if(p.avatar)AVV[p.id]=p.avatar;AVN[p.id]=p.nom||'';BIOV[p.id]=p.bio||''});document.querySelectorAll('[data-vacc^="v:"] img').forEach(im=>{const id=im.closest('[data-vacc]').dataset.vacc.slice(2);if(AVV[id])im.src=AVV[id]});const h=document.querySelector('#vacc .vah img');if(h&&String(cur).startsWith('v:')&&AVV[cur.slice(2)])h.src=AVV[cur.slice(2)]}).catch(()=>{ids.forEach(i=>VPF.delete(i))})};let LIKES={},BIO={},AV={},CIDN={},FOL=new Set(),ME={id:'',followers:0,following:0,videos:0},STAT={};
+  let AVV={},BIOV={},AVN={},VPUB={},VPF=new Set(),VPF1=new Set();const vendPub1=id=>{if(VPUB[id]&&VPUB[id].full)return;VPF.delete(id);fetch(DB_URL+'/functions/v1/vendeur-profil',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'pub',ids:[id],full:true})}).then(r=>r.json()).then(j=>{(j.list||[]).forEach(p=>{if(p.avatar)AVV[p.id]=p.avatar;AVN[p.id]=p.nom||AVN[p.id]||'';BIOV[p.id]=p.bio||'';VPUB[p.id]=p;fetch(DB_URL+'/functions/v1/vendeur-photos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:p.id})}).then(r=>r.json()).then(q=>{if(q&&q.n>=0){VPUB[p.id].nb_photos=q.n;if(String(cur)==='v:'+p.id&&!$('vacc').hidden)compte()}}).catch(()=>{});const tt=tokAct();if(tt)fetch(DB_URL+'/functions/v1/client-follows',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'vstate',t:tt,id:p.id})}).then(r=>r.json()).then(q=>{if(q&&!q.error){VPUB[p.id].suivi=q.suivi;VPUB[p.id].followers=q.followers;if(String(cur)==='v:'+p.id&&!$('vacc').hidden)compte()}}).catch(()=>{});const nl=LV.filter(v=>v.vi===p.id).length;if(p.nb_videos>nl&&window.chargerBase&&!VPUB[p.id].rl){VPUB[p.id].rl=1;chargerBase().then(()=>{if(String(cur)==='v:'+p.id&&!$('vacc').hidden)compte()}).catch(()=>{})}});if(String(cur)==='v:'+id&&!$('vacc').hidden){const sc=$('vacc').scrollTop;compte();$('vacc').scrollTop=sc}}).catch(()=>{})};const vendPub=()=>{const ids=[...new Set(VIDEOS.map(v=>v.vi).filter(Boolean))].filter(i=>!VPF.has(i));if(!ids.length)return;ids.forEach(i=>VPF.add(i));fetch(DB_URL+'/functions/v1/vendeur-profil',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'pub',ids:ids})}).then(r=>r.json()).then(j=>{(j.list||[]).forEach(p=>{if(p.avatar)AVV[p.id]=p.avatar;AVN[p.id]=p.nom||'';BIOV[p.id]=p.bio||''});document.querySelectorAll('[data-vacc^="v:"] img').forEach(im=>{const id=im.closest('[data-vacc]').dataset.vacc.slice(2);if(AVV[id])im.src=AVV[id]});const h=document.querySelector('#vacc .vah img');if(h&&String(cur).startsWith('v:')&&AVV[cur.slice(2)])h.src=AVV[cur.slice(2)]}).catch(()=>{ids.forEach(i=>VPF.delete(i))})};let LIKES={},BIO={},AV={},CIDN={},FOL=new Set(),ME={id:'',followers:0,following:0,videos:0},STAT={};
   let RANK=null;const maj=()=>{vendPub();LV=VIDEOS.filter(v=>!v.sc||selActif(v.sc));if(RANK)LV.sort((a,b)=>(RANK[a.i]===undefined?-1:RANK[a.i])-(RANK[b.i]===undefined?-1:RANK[b.i]))};
   function ordreNeuf(){const seen=[...VUS],base=VIDEOS.filter(v=>!v.sc||selActif(v.sc)),nw=base.filter(v=>!VUS.has(v.i)).map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]),old=base.filter(v=>VUS.has(v.i)).sort((a,b)=>seen.indexOf(a.i)-seen.indexOf(b.i));RANK={};nw.concat(old).forEach((v,k)=>{RANK[v.i]=k})}
   const BADGE='<svg class="cert" viewBox="0 0 24 24" width="15" height="15" aria-label="Compte certifié"><path fill="#20a4f3" d="M12 1.8l2.4 1.8 3-.2 1 2.8 2.6 1.6-.9 2.9 1 2.9-2.5 1.7-.9 2.9-3 .1L12 20.2l-2.5-1.8-3-.1-.9-2.9-2.500-1.700 1-2.900-.9-2.900 2.600-1.600 1-2.800 3 .2z"/><path d="M8 12.200l2.800 2.800 5.200-5.600" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -3307,7 +3317,7 @@ document.documentElement.classList.remove('boot');
   let PFILT=null,PFONCE=false,PFBACK='',PFSC=0;
   const retrouver=(box,sel)=>{if(!box)return;box.scrollTop=PFSC;const t=box.querySelector('['+sel+'="'+actif+'"]');if(t){const r=t.getBoundingClientRect(),q=box.getBoundingClientRect();if(r.top<q.top+60||r.bottom>q.bottom-20)t.scrollIntoView({block:'center'})}};
   let PFLIST=null;
-  const estMienne=v=>{try{if(!v)return false;if(ME&&ME.id&&v.cid&&v.cid===ME.id)return true;const n=(getL('oda_vn')||'').trim().toLowerCase();return !!(n&&v.au&&String(v.au).trim().toLowerCase()===n&&VTK&&VTK.get&&VTK.get())}catch(e){return false}};
+  const estMienne=v=>{try{if(!v)return false;if(modeV())return vendMien(v);return !!(ME&&ME.id&&v.cid&&v.cid===ME.id)}catch(e){return false}};
   function appliquerPF(){const f=$('vf');if(!f)return;[...f.children].forEach(sl=>{const v=LV[+sl.dataset.i],id=v&&v.i;sl.style.display=(PFILT?PFILT.has(id):!estMienne(v))?'':'none';const ix=PFILT&&PFLIST?PFLIST.indexOf(id):-1;sl.style.order=ix>=0?ix:''});document.body.classList.toggle('pfmode',!!PFILT)}
   window.ouvrirFeedProfil=(liste,debut,retour)=>{
     PFSC=retour==='profil'?($('pfeed')?$('pfeed').scrollTop:0):retour==='vendeur'?$('vsel').scrollTop:$('vacc').scrollTop;if(retour==='vendeur')$('vsel').hidden=true;PFLIST=liste.map(k=>LV[k]&&LV[k].i).filter(Boolean);PFILT=new Set(PFLIST);const IDD=LV[debut]&&LV[debut].i;PFBACK=retour;PFONCE=true;$('vacc').hidden=true;
@@ -3327,6 +3337,8 @@ document.documentElement.classList.remove('boot');
     const cid=String(cur).startsWith('u:')?((own.find(v=>v.cid)||{}).cid||CIDN[String(cur).slice(2)]||''):'',S=cid?(cid===ME.id?ME:(STAT[cid]||{})):null;
     const grid=G.length?G.map(v=>'<button type="button" data-vgo="'+LV.indexOf(v)+'">'+(v.img?'<img src="'+esc(v.img)+'" alt="" loading="lazy">':'<video muted playsinline preload="none" data-lz="'+esc(v.vid)+'#t=0.2"></video>')+(v.ep?'<b class="pinb">'+IC.pin(12)+' Épinglée</b>':'')+'<em>'+IC.eye(13)+' '+nbv(v.vw)+'</em><span>'+esc(v.n)+'</span></button>').join('')
       :'<div class="vgn">'+'Aucune vidéo pour le moment.'+'</div>';
+    const dmId=isV?(vendSelf(VI)?'':VI):((cid&&cid!==ME.id)?cid:''),dmBtn=dmId?'<button class="pb2" type="button" data-vdm="'+(isV?'vendeur':'client')+':'+esc(dmId)+'" data-vdn="'+esc(pf.n)+'">'+'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-4.7 0-8.5 3.3-8.5 7.5 0 2.1 1 4 2.6 5.3L5.5 20.5l4-2c.8.2 1.6.3 2.5.3 4.7 0 8.5-3.3 8.5-7.5S16.7 3.5 12 3.5z"/></svg>Message</button>':'';
+    const VT=isV?(VP.tab||'v'):'v',gridV=(isV&&VT==='p')?(VP.photos?VP.photos.map((x,k)=>'<button type="button" data-vpphv="'+k+'"><img src="'+esc(x.img)+'" alt="" loading="lazy">'+(x.titre?'<span>'+esc(x.titre)+'</span>':'')+'</button>').join(''):'<div class="vgn">Chargement…</div>'):grid;
     const ic1='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.600"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/></svg>',ic2='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7.500 7.500 12 3l4.500 4.500"/><path d="M5 12v8h14v-8"/></svg>';
     $('vacc').innerHTML='<div class="vabar"><button type="button" data-vback aria-label="Retour">‹</button><b>'+esc(pf.n)+'</b></div><div class="vpp">'+
       '<div class="vah"><img src="'+esc(pf.img)+'" data-f="'+esc(avatar(pf.n))+'" onerror="this.onerror=null;this.src=this.dataset.f" alt="">'+
@@ -3334,9 +3346,9 @@ document.documentElement.classList.remove('boot');
       '<small class="hd">'+esc(isV&&VP.handle?'@'+VP.handle:slug(pf.n))+'</small><small class="ct">'+esc(isV&&VP.ville?VP.ville:'Agadez')+'</small>'+
       '<div class="vst">'+(S?'<div data-fl="following" data-flid="'+esc(cid)+'"><b>'+(S.following||0)+'</b><small>Suivis</small></div><div data-fl="followers" data-flid="'+esc(cid)+'"><b>'+(S.followers||0)+'</b><small>Followers</small></div><div><b>'+nbv(LIKES[cid]||0)+'</b><small>J’aime</small></div>':(isV&&VP.full?'<div><b>'+nbv(VP.suivis||0)+'</b><small>Suivis</small></div><div><b>'+nbv(VP.followers||0)+'</b><small>Followers</small></div><div><b>'+nbv(VP.jaime||0)+'</b><small>J’aime</small></div>':''))+'</div><div class="vline"></div>'+
       ((cid&&BIO[cid])?'<p class="bio">'+esc(BIO[cid])+'</p>':(isV&&BIOV[VI]?'<p class="bio">'+esc(BIOV[VI])+'</p>':''))+
-      '<div class="vpbtn">'+(cid?(cid===ME.id?'':'<button class="pb1" type="button" data-vfol="'+esc(cid)+'">'+ic1+(FOL.has(cid)?'Suivi':'Suivre')+'</button>'):(isV?(vendSelf(VI)?'':'<button class="pb1" type="button" data-vfolv="'+esc(VI)+'">'+ic1+(VP.suivi?'Suivi':'Suivre')+'</button>'):'<button class="pb1" type="button" data-vwa="-1">Écrire à ODA SHOP</button>'))+'<button class="pb2" type="button" data-vshare="-1">'+ic2+'Partager</button></div></div>'+
-      '<div class="vtabs"><button type="button" data-vtab="v" class="on"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" style="vertical-align:-3px;margin-right:5px"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M16.5 10.2 22 7v10l-5.5-3.2z"/></svg>Vidéos</button></div>'+
-      '<div class="pgs"><div class="vgrid">'+grid+'</div></div></div>';
+      '<div class="vpbtn">'+(cid?(cid===ME.id?'':'<button class="pb1" type="button" data-vfol="'+esc(cid)+'">'+ic1+(FOL.has(cid)?'Suivi':'Suivre')+'</button>'):(isV?(vendSelf(VI)?'':'<button class="pb1" type="button" data-vfolv="'+esc(VI)+'">'+ic1+(VP.suivi?'Suivi':'Suivre')+'</button>'):'<button class="pb1" type="button" data-vwa="-1">Écrire à ODA SHOP</button>'))+'<button class="pb2" type="button" data-vshare="-1">'+ic2+'Partager</button>'+dmBtn+'</div></div>'+
+      '<div class="vtabs"><button type="button" '+(isV?'data-vptab="v"':'data-vtab="v"')+' class="'+(VT==='v'?'on':'')+'"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" style="vertical-align:-3px;margin-right:5px"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M16.5 10.2 22 7v10l-5.5-3.2z"/></svg>Vidéos</button>'+(isV&&VP.nb_photos>0?'<button type="button" data-vptab="p" class="'+(VT==='p'?'on':'')+'"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Photos</button>':'')+'</div>'+
+      '<div class="pgs"><div class="vgrid">'+gridV+'</div></div></div>';
   }
   const VAPI=DB_URL+'/functions/v1/vendeur-api',VPRO=DB_URL+'/functions/v1/vendeur-profil';
   const VTK={get:()=>getL('oda_vt'),set:t=>{try{if(t)localStorage.setItem('oda_vt',t);else{localStorage.removeItem('oda_vt');localStorage.removeItem('oda_vn');localStorage.removeItem('oda_vpc');localStorage.removeItem('oda_vtype')}}catch(e){}}};
@@ -3743,23 +3755,23 @@ document.documentElement.classList.remove('boot');
     $('vsel').hidden=true;majPV();if(!$('vacc').hidden)compte();
   }
   function ouvrirCom(v){
-    if(!v)return;let o=$('vcm');if(o)o.remove();o=document.createElement('div');o.id='vcm';const pid=String(v.i).slice(2);let moi='';
+    if(!v)return;let o=$('vcm');if(o)o.remove();o=document.createElement('div');o.id='vcm';const pid=String(v.i).slice(2);let moi='',moiV='';const VM=modeV(),TOK=()=>VM?VTK.get():tk(),API=b=>VM?vapi(b,DB_URL+'/functions/v1/social-api'):capi(b);
     o.innerHTML='<div class="cs"><div class="ch"><span>Commentaires</span><button type="button" data-x="1" aria-label="Fermer">'+IC.x(22)+'</button></div><div class="cl"><div class="cv">Chargement…</div></div><form class="cf"><input maxlength="300" placeholder="Ajouter un commentaire…" autocomplete="off"><button type="submit">Envoyer</button></form></div>';
     document.body.appendChild(o);
     const L=o.querySelector('.cl'),F=o.querySelector('form'),I=F.querySelector('input');
     const nb=n=>{v.nc=Math.max(0,n);document.querySelectorAll('[data-nc="'+v.i+'"]').forEach(x=>x.textContent=nbv(v.nc));o.querySelector('.ch span').textContent='Commentaires'+(v.nc?' ('+v.nc+')':'')};
-    const ligne=c=>'<div class="ci" data-id="'+esc(c.id)+'"><b>'+esc(c.author)+' · '+new Date(c.created_at).toLocaleDateString('fr-FR')+(moi&&c.client_id===moi?' <i data-del="'+esc(c.id)+'">Supprimer</i>':'')+'</b>'+esc(c.body)+'</div>';
+    const ligne=c=>'<div class="ci" data-id="'+esc(c.id)+'"><b>'+esc(c.author)+' · '+new Date(c.created_at).toLocaleDateString('fr-FR')+((moi&&c.client_id===moi)||(moiV&&c.vendeur_id===moiV)?' <i data-del="'+esc(c.id)+'">Supprimer</i>':'')+'</b>'+esc(c.body)+'</div>';
     const vide=()=>{if(!L.querySelector('.ci'))L.innerHTML='<div class="cv">Aucun commentaire. Sois le premier.</div>'};
-    capi({a:'comments',id:pid,t:tk()}).then(j=>{if(j.error){L.innerHTML='<div class="cv">'+esc(j.error)+'</div>';return}moi=j.moi||'';L.innerHTML=(j.comments||[]).map(ligne).join('');nb((j.comments||[]).length>v.nc?(j.comments||[]).length:v.nc);vide()});
+    API({a:'comments',id:pid,t:TOK()}).then(j=>{if(j.error){L.innerHTML='<div class="cv">'+esc(j.error)+'</div>';return}moi=j.moi||'';moiV=j.moiV||'';L.innerHTML=(j.comments||[]).map(ligne).join('');nb((j.comments||[]).length>v.nc?(j.comments||[]).length:v.nc);vide()});
     o.onclick=async e=>{if(e.target===o||e.target.closest('[data-x]')){o.remove();return}
-      const d=e.target.closest('[data-del]');if(d){const j=await capi({a:'comment_del',t:tk(),id:d.dataset.del});if(j.error){toast(j.error,2200);return}d.closest('.ci').remove();nb(v.nc-1);vide()}};
+      const d=e.target.closest('[data-del]');if(d){const j=await API({a:'comment_del',t:TOK(),id:d.dataset.del});if(j.error){toast(j.error,2200);return}d.closest('.ci').remove();nb(v.nc-1);vide()}};
     F.onsubmit=async e=>{e.preventDefault();const t=I.value.trim();if(!t)return;
-      if(!tk()){o.remove();toast('Crée un compte ou connecte-toi pour commenter.',2600);pmode='login';ouvrirPub();return}
+      if(!TOK()){o.remove();toast('Crée un compte ou connecte-toi pour commenter.',2600);pmode='login';ouvrirPub();return}
       const sb=F.querySelector('button');I.disabled=true;if(sb)sb.disabled=true;let j;
-      try{j=await capi({a:'comment',t:tk(),id:pid,body:t})}catch(x){j={error:'Erreur, réessaie.'}}
+      try{j=await API({a:'comment',t:TOK(),id:pid,body:t})}catch(x){j={error:'Erreur, réessaie.'}}
       I.disabled=false;if(sb)sb.disabled=false;
       if(!j||j.error||!j.comment){toast((j&&j.error)||'Erreur, réessaie.',2600);if(j&&j.code==='auth')o.remove();return}
-      moi=j.comment.client_id;I.value='';const cv=L.querySelector('.cv');if(cv)cv.remove();L.insertAdjacentHTML('afterbegin',ligne(j.comment));nb(v.nc+1);L.scrollTop=0;try{I.blur()}catch(x){}}}
+      moi=j.comment.client_id||'';moiV=j.comment.vendeur_id||'';I.value='';const cv=L.querySelector('.cv');if(cv)cv.remove();L.insertAdjacentHTML('afterbegin',ligne(j.comment));nb(v.nc+1);L.scrollTop=0;try{I.blur()}catch(x){}}}
   async function listeFol(kind,id){
     if(!id)return;let o=$('vcm');if(o)o.remove();o=document.createElement('div');o.id='vcm';
     o.innerHTML='<div class="cs"><div class="ch"><span>'+(kind==='followers'?'Followers':'Suivis')+'</span><button type="button" data-x="1" aria-label="Fermer">'+IC.x(22)+'</button></div><div class="cl"><div class="cv">Chargement…</div></div></div>';
@@ -3778,8 +3790,7 @@ document.documentElement.classList.remove('boot');
       a.href=URL.createObjectURL(b);a.download='ODA-'+String(v.n||'video').replace(/[^\w\-]+/g,'_').slice(0,30)+'.'+ext;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000)}
     catch(e){window.open(v.vid,'_blank')}}
   const tokAct=()=>modeV()?VTK.get():tk();
-  const vendSelfId=()=>{try{const t=VTK.get();if(!t||!modeV())return '';return String(JSON.parse(atob(t.split('.')[0].replace(/-/g,'+').replace(/_/g,'/'))).v||'')}catch(e){return ''}};
-  const vendSelf=id=>!!id&&vendSelfId()===id;
+    const vendSelf=id=>!!id&&vendSelfId()===id;
   async function suivreV(id){const t=tokAct();if(!t){toast('Connecte-toi pour suivre ce compte.',2200);pmode='login';ouvrirPub();return}
     try{const r=await fetch(DB_URL+'/functions/v1/client-follows',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'vfollow',t:t,id:id})});const j=await r.json();if(j.error){toast(j.error,2600);return}
       VPUB[id]=Object.assign(VPUB[id]||{},{suivi:j.suivi,followers:j.followers});toast(j.suivi?'Tu suis ce compte':'Tu ne suis plus ce compte',1600);if(String(cur)==='v:'+id&&!$('vacc').hidden){const sc=$('vacc').scrollTop;compte();$('vacc').scrollTop=sc}}catch(e){toast('Pas de connexion.',2200)}}
@@ -3829,7 +3840,7 @@ document.documentElement.classList.remove('boot');
     window.open('https://wa.me/?text='+encodeURIComponent(t+(u?'\n'+u:'')),'_blank');
   }
   function wa(v){
-    envoyerCommande('Bonjour ODA SHOP, '+(v?'je suis intéressé par votre vidéo : '+v.n+(v.code?' (Réf : '+v.code+')':''):'j’ai une question')+'\n\nNom : '+(getL('oda_nom')||'-')+'\nTéléphone : '+(getL('oda_tel')||'-')+'\nVille : '+(getL('oda_ville')||'-'));
+    envoyerCommande('Bonjour ODA SHOP, '+(v?'je suis intéressé par votre vidéo : '+v.n+(v.code?' (Réf : '+v.code+')':''):'j’ai une question')+'\n\nNom : '+(ordNom()||'-')+'\nTéléphone : '+(ordTel()||'-')+'\nVille : '+(getL('oda_ville')||'-'));
   }
   $('vsel').addEventListener('input',okForm);$('vsel').addEventListener('change',async e=>{const t=e.target;
     if(t.id==='vp-addfile'&&t.files[0]){const f=t.files[0];t.value='';ajouterPhotoV(f);return}
@@ -3916,7 +3927,9 @@ document.documentElement.classList.remove('boot');
       const dt=d.toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'})+' · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
       return '<div class="hrow"><div class="hd"><b>'+(pos?'Recharge de coins':'Coins utilisés')+'</b><small>'+dt+(r.solde!=null&&COINSHOW?' · Solde '+nbv0(r.solde):'')+'</small></div><div class="hm '+(pos?'p':'n')+'">'+(pos?'+':'−')+nbv0(Math.abs(r.delta))+'</div></div>'}).join('')}
   async function chargerMoi(){
-    if(modeV()){FOL=new Set(lgF());ME={id:'',followers:0,following:FOL.size,videos:0};majBadges();return}
+    if(modeV()){FOL=new Set();ME={id:'',followers:0,following:0,videos:0};majBadges();
+      try{const r=await fetch(DB_URL+'/functions/v1/client-follows',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'vlist',t:VTK.get()})});const j=await r.json();FOL=new Set(r.ok&&j.ids?j.ids:lgF())}catch(e){FOL=new Set(lgF())}
+      ME.following=FOL.size;majBadges();return}
     if(!tk()){FOL=new Set();ME={id:'',followers:0,following:0,videos:0};majBadges();return}
     const j=await capi({a:'me',t:tk()});if(j.error)return;ME=j;chargerProfils();bioDe(j.id);try{appliquerPF()}catch(e){}{const ph=getL('oda_photo');if(ph&&getL('oda_avup')!==ph.length+'')window.__avUp(ph)}FOL=new Set(j.ids||[]);majBadges();if(window.lierPush)lierPush();if(window.proposerNotif)proposerNotif();if(!$('v-profil').hidden)profilVue();majPset()}
   let VT='all';
@@ -3939,7 +3952,8 @@ document.documentElement.classList.remove('boot');
     document.addEventListener('timeupdate',e=>{const v=e.target;if(!v||v.tagName!=='VIDEO')return;const sl=v.closest&&v.closest('.vs');if(!sl||sl.classList.contains('seek'))return;const bar=sl.querySelector('.vprog i');if(bar&&v.duration>0&&isFinite(v.duration))bar.style.width=(v.currentTime/v.duration*100)+'%'},true)})();
   function majBadges(){appliquerVT();document.querySelectorAll('i[data-vfol]').forEach(i=>{const id=i.dataset.vfol,on=FOL.has(id);i.textContent=on?'✓':'+';i.classList.toggle('ok',on);i.hidden=(on||id===ME.id)})}
   async function suivre(id){
-    if(modeV()){const on=!FOL.has(id);if(on)FOL.add(id);else FOL.delete(id);try{localStorage.setItem(kF(),JSON.stringify([...FOL]))}catch(e){}ME.following=FOL.size;majBadges();toast(on?'Tu suis ce compte':'Tu ne suis plus ce compte',1600);return}
+    if(modeV()){try{const r=await fetch(DB_URL+'/functions/v1/client-follows',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'vfollow',t:VTK.get(),id:id})});const j=await r.json();if(!r.ok||j.error){toast(j.error||'Erreur, réessaie.',2600);return}
+        if(j.suivi)FOL.add(id);else FOL.delete(id);try{localStorage.setItem(kF(),JSON.stringify([...FOL]))}catch(e){}ME.following=FOL.size;majBadges();toast(j.suivi?'Tu suis ce compte':'Tu ne suis plus ce compte',1600)}catch(e){toast('Pas de connexion.',2200)}return}
     if(!tk()){toast('Connecte-toi pour suivre ce compte.',2200);pmode='login';ouvrirPub();return}
     const j=await capi({a:'follow',t:tk(),id:id});if(j.error){toast(j.error,2600);return}
     if(j.suivi)FOL.add(id);else FOL.delete(id);
@@ -4347,18 +4361,20 @@ document.documentElement.classList.remove('boot');
       if(activerProfil(w)){setL('oda_acct','vendeur');ouvrirVendeur()}};
     document.body.appendChild(o)}
   window.switcherComptes=switcherComptes;
-  window.__acctChange=()=>{likes=lg();favs=lgV();favSync=0;document.querySelectorAll('.vfv').forEach(b=>{const v=LV[+b.dataset.vfav];if(v)b.classList.toggle('on',favs.includes(v.i))});document.querySelectorAll('.vlk').forEach(b=>{const v=LV[+b.dataset.vlike];if(v)b.classList.toggle('on',likes.includes(v.i))});
+  window.__acctChange=()=>{try{lierPush()}catch(e){}NOT={abo:[],lik:[],sys:[],dm:0};INB=[];['inbp','vcm','vsig','swb'].forEach(i=>{const e=$(i);if(e)e.remove()});document.body.classList.remove('msgopen');try{$('vacc').hidden=true;PFILT=null;appliquerPF()}catch(e){}try{majBadgeMsg();majInbox().catch(()=>{})}catch(e){}likes=lg();favs=lgV();favSync=0;document.querySelectorAll('.vfv').forEach(b=>{const v=LV[+b.dataset.vfav];if(v)b.classList.toggle('on',favs.includes(v.i))});document.querySelectorAll('.vlk').forEach(b=>{const v=LV[+b.dataset.vlike];if(v)b.classList.toggle('on',likes.includes(v.i))});
     VT='all';chargerMoi().then(()=>{try{majBadges()}catch(e){}});if(!$('v-profil').hidden)profilVue()};
   window.majProfil=()=>{maj();$('pset').hidden=true;profilVue();chargerMyV();chargerMoi().then(()=>majInbox())};
   // ===== Boîte de réception : commentaires reçus sur mes vidéos =====
-  let INB=[],NOT={abo:[],lik:[],sys:[]};
+  let INB=[],NOT={abo:[],lik:[],sys:[],dm:0};
   const agoN=d=>{const m=Math.max(0,Math.round((Date.now()-new Date(d).getTime())/60000));return m<1?'à l’instant':m<60?m+' min':m<1440?Math.floor(m/60)+' h':Math.floor(m/1440)+' j'};
-  async function chargerNotifs(){if(!tokAct())return;const j=await capi({a:'n',t:tokAct()},'client-notifs');if(j&&!j.error){NOT={abo:j.abo||[],lik:j.lik||[],sys:j.sys||[]}}}
-  const sfx=()=>modeV()?'_v':'';
+  async function chargerNotifs(){if(!tokAct())return;const j=await capi({a:'n',t:tokAct()},'client-notifs');if(j&&!j.error){NOT={abo:j.abo||[],lik:j.lik||[],sys:j.sys||[],dm:NOT.dm||0}}
+    try{const u=await dmapi({a:'unread'});if(u&&!u.error)NOT.dm=u.n||0}catch(e){}}
+  const dmapi=b=>vapi(Object.assign({t:tokAct()},b),DB_URL+'/functions/v1/dm-api');
+  const sfx=()=>modeV()?'_v'+vendSelfId():'';
   const inbSeen=()=>Number(getL('oda_inbseen'+sfx())||0);
   const seenOf=k=>Number(getL('oda_seen_'+k+sfx())||0),seenSet=k=>{setL('oda_seen_'+k+sfx(),String(Date.now()));majBadgeMsg()};
   const nAfter=(a,f,t)=>a.filter(x=>new Date(x[f]).getTime()>t).length;
-  function cnt(){const abo=nAfter(NOT.abo,'at',seenOf('abo')),lik=nAfter(INB,'created_at',inbSeen())+nAfter(NOT.lik,'at',inbSeen()),sys=nAfter(NOT.sys,'created_at',seenOf('sys'));return{abo,lik,sys,total:abo+lik+sys}}
+  function cnt(){const abo=nAfter(NOT.abo,'at',seenOf('abo')),lik=nAfter(INB,'created_at',inbSeen())+nAfter(NOT.lik,'at',inbSeen()),sys=nAfter(NOT.sys,'created_at',seenOf('sys')),dm=NOT.dm||0;return{abo,lik,sys,dm,total:abo+lik+sys+dm}}
   function majBadgeMsg(){const c=cnt(),n=c.total,nb=$('nbmsg');if(nb){nb.textContent=n>99?'99+':n;nb.hidden=!n}const b=$('inbx');if(b){const i=b.querySelector('i');if(i){i.textContent=n>99?'99+':n;i.hidden=!n}}}
   const bdg=n=>n?'<em>'+(n>99?'99+':n)+'</em>':'';
   function inbBtn(){let b=$('inbx');if(!b){b=document.createElement('button');b.id='inbx';b.type='button';b.setAttribute('aria-label','Messages reçus');
@@ -4379,6 +4395,7 @@ document.documentElement.classList.remove('boot');
     const f=modeV()?(AVV[vendSelfId()]||''):myAv(),CN=cnt();
     const dernier=INB[0]&&(!NOT.lik[0]||new Date(INB[0].created_at)>new Date(NOT.lik[0].at))?esc(INB[0].author)+' a commenté : '+esc(INB[0].body):NOT.lik[0]?esc(NOT.lik[0].name)+' a aimé votre vidéo':'Aucun like ni commentaire';
     o.innerHTML='<div class="ihl"></div><h1>Boîte de réception</h1><div class="ihc">'+
+      '<button type="button" data-ih="dm"><span class="ia g"><svg viewBox="0 0 24 24" fill="#111"><path d="M12 3.500c-4.700 0-8.500 3.300-8.500 7.500 0 2.100 1 4 2.600 5.300L5.500 20.500l4-2c.8.200 1.600.300 2.500.300 4.700 0 8.500-3.300 8.500-7.500S16.700 3.500 12 3.500z"/></svg><i class="bd o">'+SVGB.plus+'</i></span><span class="it"><b>Messages privés</b><small>Discute avec les autres comptes</small></span>'+bdg(CN.dm)+'</button>'+
       '<button type="button" data-ih="abo"><span class="ia g">'+(NOT.abo[0]?'<img src="'+esc(NOT.abo[0].avatar?cdn(NOT.abo[0].avatar):avatar(NOT.abo[0].name))+'" alt="">':'<svg viewBox="0 0 24 24" fill="#111"><circle cx="12" cy="8" r="4.500"/><path d="M3.500 21a8.500 8.500 0 0 1 17 0z"/></svg>')+'<i class="bd o">'+SVGB.plus+'</i></span><span class="it"><b>Tes nouveaux abonnés</b>'+(NOT.abo[0]?'<small>'+esc(NOT.abo[0].name)+' a commencé à vous suivre</small>':'')+'</span>'+bdg(CN.abo)+'</button>'+
       '<button type="button" data-ih="lik"><span class="ia">'+(NOT.lik[0]?'<img src="'+esc(NOT.lik[0].avatar?cdn(NOT.lik[0].avatar):avatar(NOT.lik[0].name))+'" alt="">':f?'<img src="'+esc(f)+'" alt="">':'<span class="g2">'+DEFP+'</span>')+'<i class="bd r">'+SVGB.heart+'</i></span><span class="it"><b>Likes et commentaires</b><small>'+dernier+'</small></span>'+bdg(CN.lik)+'</button>'+
       '<button type="button" data-ih="sys"><span class="ia k"><img src="logo-oda.png" alt=""><i class="bd o">'+SVGB.bell+'</i></span><span class="it"><b>Notifications du système</b><small>'+(NOT.sys[0]?esc(NOT.sys[0].corps.slice(0,60)):'Aucun message')+'</small></span>'+bdg(CN.sys)+'</button></div>';
@@ -4386,6 +4403,7 @@ document.documentElement.classList.remove('boot');
     if(Date.now()-_ir>15000){_ir=Date.now();chargerNotifs().then(()=>{if($('inbp')===o&&o.classList.contains('inbhub'))ouvrirInbox()}).catch(()=>{})}
     document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.hasAttribute('data-msg')));
     o.onclick=e=>{const b=e.target.closest('[data-ih]');if(!b)return;const k=b.dataset.ih;
+      if(k==='dm'){ouvrirDMListe();return}
       if(k==='abo'){ouvrirAbos();return}
       if(k==='lik'){ouvrirInboxListe();return}
       if(k==='sys'){ouvrirSysMsg();return}}}
@@ -4394,12 +4412,38 @@ document.documentElement.classList.remove('boot');
     if($('v-video').hidden){show('video');setTimeout(go,300)}else go()}
   window.allerProfilNom=allerProfilNom;
   function ouvrirAbos(){let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';seenSet('abo');
-    o.innerHTML='<div class="ibh"><button type="button" data-back aria-label="Retour">‹</button><b>Tes nouveaux abonnés</b><span></span></div><div class="ibl">'+(NOT.abo.length?NOT.abo.map(a=>'<div class="ibi" data-un="'+esc(a.name)+'" style="cursor:pointer"><img class="iba" src="'+esc(a.avatar?cdn(a.avatar):avatar(a.name))+'" alt="" style="object-fit:cover"><div class="ibt"><b>'+esc(a.name)+'</b><span>a commencé à vous suivre</span><small>'+agoN(a.at)+'</small></div></div>').join(''):'<div class="ibe">Aucun nouvel abonné pour le moment.<br><small>Quand quelqu’un s’abonne à toi, il apparaît ici.</small></div>')+'</div>';
+    o.innerHTML='<div class="ibh"><button type="button" data-back aria-label="Retour">‹</button><b>Tes nouveaux abonnés</b><span></span></div><div class="ibl">'+(NOT.abo.length?NOT.abo.map(a=>'<div class="ibi" data-un="'+(a.vid?'v:'+esc(a.vid):esc(a.name))+'" style="cursor:pointer"><img class="iba" src="'+esc(a.avatar?cdn(a.avatar):avatar(a.name))+'" alt="" style="object-fit:cover"><div class="ibt"><b>'+esc(a.name)+'</b><span>a commencé à vous suivre</span><small>'+agoN(a.at)+'</small></div></div>').join(''):'<div class="ibe">Aucun nouvel abonné pour le moment.<br><small>Quand quelqu’un s’abonne à toi, il apparaît ici.</small></div>')+'</div>';
     document.body.appendChild(o);o.onclick=e=>{if(e.target.closest('[data-back]')){ouvrirInbox();return}
       const r=e.target.closest('[data-un]');if(!r)return;allerProfilNom(r.dataset.un)}}
   function ouvrirSysMsg(){let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';seenSet('sys');
     o.innerHTML='<div class="ibh"><button type="button" data-back aria-label="Retour">‹</button><b>Notifications du système</b><span></span></div><div class="ibl">'+(NOT.sys.length?NOT.sys.map(m=>'<div class="ibi"><div class="iba" style="background:#fff;border:1px solid #eee;padding:6px"><img src="logo-oda.png" alt="" style="width:100%;height:100%;object-fit:contain"></div><div class="ibt"><b>'+esc(m.titre||'ODA SHOP')+'</b><span>'+esc(m.corps)+'</span><small>'+agoN(m.created_at)+'</small></div></div>').join(''):'<div class="ibe">Aucun message pour le moment.</div>')+'</div>';
     document.body.appendChild(o);o.onclick=e=>{if(e.target.closest('[data-back]')){ouvrirInbox()}}}
+  function dmAv(c){const a=c.kind==='vendeur'?(AVV[c.id]||''):(c.avatar?cdn(c.avatar):'');return a||avatar(c.name)}
+  function ouvrirDMListe(){let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';
+    o.innerHTML='<div class="ibh"><button type="button" data-back aria-label="Retour">‹</button><b>Messages privés</b><span></span></div><div class="ibl"><div class="ibe">Chargement…</div></div>';
+    document.body.appendChild(o);document.body.classList.add('msgopen');const L=o.querySelector('.ibl');let LST=[];
+    const draw=()=>{L.innerHTML=LST.length?LST.map((c,k)=>'<div class="ibi" data-dm="'+k+'" style="cursor:pointer"><img class="iba" src="'+esc(dmAv(c))+'" data-f="'+esc(avatar(c.name))+'" onerror="this.onerror=null;this.src=this.dataset.f" alt="" style="object-fit:cover"><div class="ibt"><b>'+esc(c.name)+(c.kind==='vendeur'?' ✓':'')+'</b><span>'+(c.mine?'Toi : ':'')+esc(String(c.last).slice(0,60))+'</span><small>'+agoN(c.at)+'</small></div>'+(c.unread?'<em class="dmn">'+c.unread+'</em>':'')+'</div>').join(''):'<div class="ibe">Aucun message pour le moment.<br><small>Ouvre le profil d’un compte et touche « Message » pour lui écrire.</small></div>'};
+    o.onclick=e=>{if(e.target.closest('[data-back]')){ouvrirInbox();return}const r=e.target.closest('[data-dm]');if(!r)return;const c=LST[+r.dataset.dm];if(c)ouvrirDM(c.id,c.name,c.kind,false)};
+    dmapi({a:'convs'}).then(j=>{if($('inbp')!==o)return;if(!j||j.error){L.innerHTML='<div class="ibe">'+esc((j&&j.error)||'Erreur')+'</div>';return}LST=j.list||[];draw();
+      const vi=LST.filter(c=>c.kind==='vendeur'&&!AVV[c.id]).map(c=>c.id);if(vi.length)fetch(DB_URL+'/functions/v1/vendeur-profil',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'pub',ids:vi})}).then(r=>r.json()).then(q=>{(q.list||[]).forEach(p=>{if(p.avatar)AVV[p.id]=p.avatar});if($('inbp')===o)draw()}).catch(()=>{})}).catch(()=>{})}
+  function ouvrirDM(id,name,kind,depuisProfil){
+    if(!tokAct()){toast('Connecte-toi pour envoyer un message.',2400);pmode='login';ouvrirPub();return}
+    let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';o.style.zIndex='99998';
+    o.innerHTML='<div class="ibh"><button type="button" data-back aria-label="Retour">‹</button><b data-prof style="cursor:pointer">'+esc(name)+'</b><span></span></div><div class="ibl dmt"><div class="ibe">Chargement…</div></div><form class="dmf"><input maxlength="500" placeholder="Écris un message…" autocomplete="off"><button type="submit">Envoyer</button></form>';
+    document.body.appendChild(o);document.body.classList.add('msgopen');
+    const L=o.querySelector('.dmt'),F=o.querySelector('form'),I=F.querySelector('input');let moi='',dernier='';
+    const bul=m=>'<div class="dmb '+(m.de_id===moi?'me':'th')+'">'+esc(m.body)+'<small>'+agoN(m.created_at)+'</small></div>';
+    const rendre=(list,bas)=>{const nb=L.scrollHeight-L.scrollTop-L.clientHeight<80;L.innerHTML=list.length?list.map(bul).join(''):'<div class="ibe">Aucun message.<br><small>Écris le premier message à '+esc(name)+'.</small></div>';if(bas||nb)L.scrollTop=L.scrollHeight};
+    const charger=(bas)=>dmapi({a:'thread',id:id}).then(j=>{if($('inbp')!==o)return;if(!j||j.error){if(bas)L.innerHTML='<div class="ibe">'+esc((j&&j.error)||'Erreur')+'</div>';return}moi=j.moi;const k=JSON.stringify((j.list||[]).map(m=>m.id));if(k!==dernier){dernier=k;rendre(j.list||[],bas)}}).catch(()=>{});
+    charger(true).then(()=>chargerNotifs().then(majBadgeMsg).catch(()=>{}));
+    const tm=setInterval(()=>{if($('inbp')!==o){clearInterval(tm);return}charger(false)},6000);
+    o.onclick=e=>{if(e.target.closest('[data-back]')){clearInterval(tm);if(depuisProfil){o.remove();document.body.classList.remove('msgopen')}else ouvrirDMListe();return}
+      if(e.target.closest('[data-prof]')){clearInterval(tm);o.remove();document.body.classList.remove('msgopen');allerProfilNom(kind==='vendeur'?'v:'+id:name)}};
+    F.onsubmit=async e=>{e.preventDefault();const t=I.value.trim();if(!t)return;const sb=F.querySelector('button');I.disabled=true;sb.disabled=true;
+      const j=await dmapi({a:'send',id:id,body:t});I.disabled=false;sb.disabled=false;
+      if(!j||j.error||!j.message){toast((j&&j.error)||'Envoi impossible, réessaie.',2600);return}
+      I.value='';dernier='';charger(true);try{I.focus()}catch(x){}}}
+  window.ouvrirDM=ouvrirDM;
   function ouvrirInboxListe(){
     let o=$('inbp');if(o)o.remove();o=document.createElement('div');o.id='inbp';
     const thumb=v=>v?(v.img?'<img src="'+esc(v.img)+'" alt="">':'<video muted playsinline preload="none" data-lz="'+esc(v.vid)+'#t=0.3"></video>'):'';
@@ -4409,7 +4453,7 @@ document.documentElement.classList.remove('boot');
       if(Notification.permission==='denied')return '<div class="ibn">'+IC.bell(18)+' Notifications bloquées : autorise-les dans les réglages du navigateur.</div>';
       if(Notification.permission!=='granted')return '<div class="ibn"><span>Active les notifications pour être prévenu des commentaires, j’aime et nouveaux followers.</span><button type="button" data-notif>Activer</button></div>';return ''};
     o.innerHTML='<div class="ibh"><button type="button" data-back aria-label="Retour">‹</button><b>Boîte de réception</b><span></span></div><div class="ibl"><div id="ibn">'+ban()+'</div>'+
-      (MG.length?MG.map(it=>{if(it.t==='l'){const l=it.l;return '<div class="ibi" data-un="'+esc(l.name)+'" style="cursor:pointer"><img class="iba" src="'+esc(l.avatar?cdn(l.avatar):avatar(l.name))+'" alt="" style="object-fit:cover"><div class="ibt"><b>'+esc(l.name)+'</b><span>a aimé votre vidéo'+(l.titre?' « '+esc(l.titre.slice(0,40))+' »':'')+'</span><small>'+agoN(l.at)+'</small></div></div>'}const c=it.c,n=it.n;const v=LV.find(x=>x.i===c.vi),nw=new Date(c.created_at).getTime()>vu;
+      (MG.length?MG.map(it=>{if(it.t==='l'){const l=it.l;return '<div class="ibi" data-un="'+(l.vid?'v:'+esc(l.vid):esc(l.name))+'" style="cursor:pointer"><img class="iba" src="'+esc(l.avatar?cdn(l.avatar):avatar(l.name))+'" alt="" style="object-fit:cover"><div class="ibt"><b>'+esc(l.name)+'</b><span>a aimé votre vidéo'+(l.titre?' « '+esc(l.titre.slice(0,40))+' »':'')+'</span><small>'+agoN(l.at)+'</small></div></div>'}const c=it.c,n=it.n;const v=LV.find(x=>x.i===c.vi),nw=new Date(c.created_at).getTime()>vu;
         return '<div class="ibi'+(nw?' nw':'')+'" data-n="'+n+'"><div class="iba">'+esc((c.author||'?')[0].toUpperCase())+'</div><div class="ibt" data-go="'+n+'"><b>'+esc(c.author)+'</b><span>a commenté : '+esc(c.body)+'</span><small>'+ago(c.created_at)+(modeV()?'':' · <u data-rep="'+n+'">Répondre</u>')+'</small></div><div class="ibv" data-go="'+n+'">'+thumb(v)+'</div><form class="ibr" hidden data-f="'+n+'"><input maxlength="300" placeholder="Répondre à '+esc(c.author)+'…" autocomplete="off"><button type="submit">Envoyer</button></form></div>'}).join(''):'<div class="ibe">Aucun message pour le moment.<br><small>Les likes et commentaires sur tes vidéos apparaissent ici.</small></div>')+'</div>';
     document.body.appendChild(o);
     setL('oda_inbseen'+sfx(),String(Date.now()));const b=$('inbx');if(b){const i=b.querySelector('i');if(i)i.hidden=true}majBadgeMsg();
@@ -4435,7 +4479,7 @@ document.documentElement.classList.remove('boot');
     if(t.closest('#rprofil')){majPset();$('pprofil').hidden=false;$('pprofil').scrollTop=0;return}
     if(t.closest('.pssback')){const sp=t.closest('.pssub');if(sp)sp.hidden=true;return}
     if(t.closest('#gbig')){if(tk()){COINSHOW=!COINSHOW;majPset()}return}
-    if(t.closest('#gbtn')){if(tk()){envoyerCommande('Bonjour ODA SHOP, je veux recharger mes coins.\n\nCompte : '+slug(getL('oda_cn')||'')+'\nTéléphone : '+(getL('oda_tel')||'-'))}else{$('pset').hidden=true;pmode='reg';ouvrirPub()}return}
+    if(t.closest('#gbtn')){if(tk()){envoyerCommande('Bonjour ODA SHOP, je veux recharger mes coins.\n\nCompte : '+slug(getL('oda_cn')||'')+'\nTéléphone : '+(ordTel()||'-'))}else{$('pset').hidden=true;pmode='reg';ouvrirPub()}return}
     if(t.closest('#cout')){if(confirm('Se déconnecter de ton compte ?')){$('out').click()}return}
     if(t.closest('#psback')){$('pset').hidden=true;return}
     if(t.closest('[data-pbio]')){e.stopPropagation();modifierBio();return}
@@ -4467,9 +4511,13 @@ document.documentElement.classList.remove('boot');
     if(b=t.closest('[data-fl]')){listeFol(b.dataset.fl,b.dataset.flid);return}
     if(b=t.closest('[data-vson]')){const v=LV[+b.dataset.vson];if(v&&v.so)pageSon(v.so);return}
     if(b=t.closest('[data-vfav]')){const v=LV[+b.dataset.vfav];if(!v)return;const i=favs.indexOf(v.i);if(i<0)favs.push(v.i);else favs.splice(i,1);svf();if(tk()&&!modeV()&&String(v.i).startsWith('db'))postFav(String(v.i).slice(2),i<0);b.classList.toggle('on',i<0);toast(i<0?'Ajoutée à tes favoris':'Retirée de tes favoris',1400);return}
-    if(b=t.closest('[data-vlike]')){const v=LV[+b.dataset.vlike];if(!v)return;const i=likes.indexOf(v.i);if(i<0)likes.push(v.i);else likes.splice(i,1);svl();if(tk()&&!modeV()&&String(v.i).startsWith('db'))envoiLike(String(v.i).slice(2),i<0);v.nl=Math.max(0,(v.nl||0)+(i<0?1:-1));const sm=b.querySelector('small');if(sm)sm.textContent=nbv(v.nl);b.classList.toggle('on',i<0);return}
+    if(b=t.closest('[data-vlike]')){const v=LV[+b.dataset.vlike];if(!v)return;const i=likes.indexOf(v.i);if(i<0)likes.push(v.i);else likes.splice(i,1);svl();if(tokAct()&&String(v.i).startsWith('db'))envoiLike(String(v.i).slice(2),i<0,modeV());v.nl=Math.max(0,(v.nl||0)+(i<0?1:-1));const sm=b.querySelector('small');if(sm)sm.textContent=nbv(v.nl);b.classList.toggle('on',i<0);return}
     if(t.closest('[data-vmute]')){muted=!muted;vids().forEach(v=>v.muted=muted);SA.muted=muted;majSon();document.querySelectorAll('[data-vmute]').forEach(x=>x.innerHTML=(muted?ICO.mut:ICO.snd)+'<small>Son</small>');
       const sl=$('vf').children[actif],v=sl&&sl.querySelector('video');if(v&&!muted)v.play().catch(()=>{});return}
+    if(b=t.closest('[data-vdm]')){const [k,i]=b.dataset.vdm.split(':');ouvrirDM(i,b.dataset.vdn||'Compte',k,true);return}
+    if(b=t.closest('[data-vptab]')){const id=String(cur).slice(2),P=VPUB[id]=VPUB[id]||{};P.tab=b.dataset.vptab;compte();
+      if(P.tab==='p'&&!P.photos)fetch(DB_URL+'/functions/v1/vendeur-photos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id,img:true})}).then(r=>r.json()).then(j=>{P.photos=j.list||[];if(String(cur)==='v:'+id)compte()}).catch(()=>{P.photos=[];compte()});return}
+    if(b=t.closest('[data-vpphv]')){const P=VPUB[String(cur).slice(2)],x=P&&P.photos&&P.photos[+b.dataset.vpphv];if(!x)return;const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;color:#fff;font-weight:700';o.innerHTML='<img src="'+esc(x.img)+'" alt="" style="max-width:100%;max-height:80vh;object-fit:contain;border-radius:10px">'+(x.titre?'<p style="margin:12px 0 0">'+esc(x.titre)+'</p>':'');o.onclick=()=>o.remove();document.body.appendChild(o);return}
     if(b=t.closest('[data-vfolv]')){e.stopPropagation();suivreV(b.dataset.vfolv);return}
     if(b=t.closest('[data-vfol]')){e.stopPropagation();suivre(b.dataset.vfol);return}
     if(b=t.closest('[data-vacc]')){cur=b.dataset.vacc||'';tab='v';compte();$('vacc').hidden=false;$('vacc').scrollTop=0;vids().forEach(v=>v.pause());const o=LV.find(v=>keyOf(v)===cur&&v.cid);if(o&&o.cid!==ME.id)statsDe(o.cid);return}
@@ -4479,7 +4527,7 @@ document.documentElement.classList.remove('boot');
     if(b=t.closest('[data-vshare]')){partager(LV[+b.dataset.vshare]);return}
     if(b=t.closest('[data-vcom]')){ouvrirCom(LV[+b.dataset.vcom]);return}
     if(b=t.closest('[data-vmore]')){menuVideo(LV[+b.dataset.vmore]);return}
-    if(b=t.closest('[data-vbuy]')){const v=LV[+b.dataset.vbuy];if(v)envoyerCommande('Bonjour ODA SHOP, je veux acheter ce produit vu dans une vidéo :\n\n🛍️ '+v.n+'\n💰 '+fmt(v.p)+'\n👤 Vendu par '+prof(keyOf(v)).h+(v.code?'\n🔖 Réf : '+v.code:'')+'\n\nNom : '+(getL('oda_nom')||'-')+'\nTéléphone : '+(getL('oda_tel')||'-')+'\nVille : '+(getL('oda_ville')||'-'));return}
+    if(b=t.closest('[data-vbuy]')){const v=LV[+b.dataset.vbuy];if(v)envoyerCommande('Bonjour ODA SHOP, je veux acheter ce produit vu dans une vidéo :\n\n🛍️ '+v.n+'\n💰 '+fmt(v.p)+'\n👤 Vendu par '+prof(keyOf(v)).h+(v.code?'\n🔖 Réf : '+v.code:'')+'\n\nNom : '+(ordNom()||'-')+'\nTéléphone : '+(ordTel()||'-')+'\nVille : '+(getL('oda_ville')||'-'));return}
     if(b=t.closest('[data-vwa]')){wa(LV[+b.dataset.vwa]);return}
     const sl=t.closest('.vs');if(sl&&!t.closest('button,a,input,form')){const v=sl.querySelector('video'),now=Date.now();
       if(now-TAP.t<320&&Math.hypot(e.clientX-TAP.x,e.clientY-TAP.y)<70){clearTimeout(TAP.h);TAP.t=0;const lb=sl.querySelector('[data-vlike]');if(lb){lb.click();coeur(sl,e.clientX,e.clientY,lb.classList.contains('on'))}return}
