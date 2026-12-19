@@ -3397,8 +3397,7 @@ document.documentElement.classList.remove('boot');
     const ligne=(k,ic,tit,sous)=>'<button type="button" class="swi" data-cc="'+k+'"><span class="swa">'+ic+'</span><span class="swt"><b>'+tit+'</b><small>'+sous+'</small></span>'+(P[k]?'<span class="swc">Ouvrir</span>':'')+'</button>';
     o.innerHTML='<div class="swx"><div class="swg"></div><h3>Ajouter un compte</h3>'+
       ligne('vendeur',IC.store(22),P.vendeur?esc(P.vendeur.n||'Compte vendeur'):'Compte vendeur',P.vendeur?'Ton compte vendeur':'Vendre des produits et publier des vidéos')+
-      ligne('artiste','♪',P.artiste?esc(P.artiste.n||'Compte artiste'):'Compte artiste',P.artiste?'Ton compte artiste':'Publier des vidéos et tes chansons (sons)')+
-      '<button type="button" class="swi swd" data-cc="lier"><span class="swa">↻</span><span class="swt"><b>J’ai un ancien compte</b><small>Récupérer un compte créé avec e-mail et mot de passe</small></span></button></div>';
+      ligne('artiste','♪',P.artiste?esc(P.artiste.n||'Compte artiste'):'Compte artiste',P.artiste?'Ton compte artiste':'Publier des vidéos et tes chansons (sons)')+'</div>';
     o.onclick=e=>{const b=e.target.closest('[data-cc]');if(!b){if(e.target===o)o.remove();return}o.remove();const w=b.dataset.cc;
       if(w==='lier'){formLier();return}
       if(P[w]&&activerProfil(w)){setL('oda_acct','vendeur');ouvrirVendeur();return}
