@@ -1102,7 +1102,7 @@ html[data-theme=dark] #pset .hcard{background:#1b1b1b;box-shadow:none;color:#eee
 #pset .wrow2{display:flex;gap:14px;align-items:flex-start;margin-top:8px}
 #pset .wf{flex:1;min-width:0}
 #pset .wf label{display:block;font-size:13px;color:#555;margin:10px 0 3px}
-#pset .wv{font-size:20px;font-weight:900}
+#pset .wv{font-size:20px;font-weight:900}#pset .wfull{margin-top:6px}#pset .wmail{font-size:16px;font-weight:800;color:#555;word-break:break-all}#pset .wbio{height:auto;min-height:56px;padding:6px 0;resize:none;line-height:1.35;font-family:inherit}html[data-theme=dark] #pset .wmail{color:#ccc}
 #pset .wi{width:100%;height:42px;border:0;border-bottom:1.5px solid #e6e6e6;background:none;font-size:16px;font-weight:800;color:#161616;padding:0;border-radius:0;box-sizing:border-box;margin:0}
 #pset .pav{flex:none;width:132px;margin:6px 0 0}
 #pset .pimg{width:118px;height:118px;border-radius:50%;overflow:hidden;border:4px solid #f0cf6a;box-shadow:0 0 0 4px #fbf0cc}
@@ -1879,8 +1879,7 @@ img{-webkit-user-drag:none}
   <button class="prow" id="notif" type="button" hidden><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span><b>Notifications</b><i class="sw"></i></button>
   <div id="notifmsg" style="font-size:12px;color:#888;text-align:center;margin:-4px 0 8px"></div>
   <button class="prow" id="pnomset" type="button" hidden><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.500-6 8-6s6.500 2 8 6"/></svg></span><b>Mon nom<small id="pnomtx" style="display:block;font-weight:600;color:#888;font-size:12px;margin-top:2px"></small></b><i class="chev">›</i></button>
-  <button class="prow" id="pbioset" type="button" hidden><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg></span><b>Ma bio<small id="pbiotx" style="display:block;font-weight:600;color:#888;font-size:12px;margin-top:2px"></small></b><i class="chev">›</i></button>
-  <button class="prow" id="pvend" type="button"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M5 12v8h14v-8"/></svg></span><b>Ajouter un compte</b><i class="chev">›</i></button>
+    <button class="prow" id="pvend" type="button"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M5 12v8h14v-8"/></svg></span><b>Ajouter un compte</b><i class="chev">›</i></button>
   <div id="pvmsg"></div>
   <button class="prow" id="cout" type="button" hidden><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v16h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg></span><b>Me déconnecter du compte vidéo</b><i class="chev">›</i></button>
   <button class="out" id="out" type="button">Se déconnecter</button>
@@ -1910,6 +1909,10 @@ img{-webkit-user-drag:none}
         <select id="pville" class="wi"><option>Agadez</option><option>Diffa</option><option>Dosso</option><option>Maradi</option><option>Niamey</option><option>Tahoua</option><option>Tillabéri</option><option>Zinder</option><option>Tchirozérine</option></select>
       </div>
       <div class="pav"><div class="pimg" id="pimg"></div><button class="chg" id="pbtn" type="button">Changer la photo</button><input type="file" id="pfile" accept="image/*" hidden></div>
+    </div>
+    <div class="wf wfull">
+      <label>E-mail</label><div class="wv wmail" id="pmail">—</div>
+      <div id="pbiow"><label for="pbio">Bio</label><textarea id="pbio" class="wi wbio" maxlength="150" rows="2" placeholder="Parle un peu de toi…"></textarea></div>
     </div>
     <button class="btn" id="sv">Enregistrer</button>
     <div id="ok">Profil enregistré</div>
@@ -1994,9 +1997,9 @@ img{-webkit-user-drag:none}
       <label for="aville">Dans quelle ville es-tu ?</label>
       <div class="avw"><span><svg viewBox="0 0 24 24" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><input id="aville" placeholder="Dans quelle ville es-tu ?" autocomplete="off" value="Agadez"></div>
       <label for="anom">Nom et prénom</label>
-      <input id="anom" placeholder="Ex: Ibrahim Zakarie" autocomplete="name" maxlength="40">
+      <input id="anom" autocomplete="name" maxlength="40">
       <label for="afphone">Numéro de téléphone (facultatif)</label>
-      <input id="afphone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Ex: 97 47 08 31">
+      <input id="afphone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20">
       <div id="afe" role="alert"></div>
       <button class="btn" id="afgo" type="button">COMMENCER</button>
       <button class="alink" id="afacc" type="button">J’ai déjà un compte</button>
@@ -2529,11 +2532,15 @@ const modeVx=()=>{try{return localStorage.getItem('oda_acct')==='vendeur'&&!!loc
 const ordNom=()=>modeVx()?(getL('oda_vn')||''):getL('oda_nom');
 const ordTel=()=>{if(!modeVx())return getL('oda_tel');try{const c=JSON.parse(localStorage.getItem('oda_vpc')||'null');return (c&&c.vendeur&&c.vendeur.phone)||''}catch(e){return ''}};
 const pushTok=()=>modeVx()?getL('oda_vt'):getL('oda_ct');
-function fillProfil(){if(getL('oda_ville'))$('pville').value=getL('oda_ville');$('ptel').value=getL('oda_tel')||'';}
+const maskMail=e=>{e=String(e||'');const i=e.indexOf('@');if(i<1)return '';const l=e.slice(0,i),d=e.slice(i);return (l.length<=2?l[0]:l[0]+'***'+(l.length>2?l[l.length-1]:''))+d};
+function fillProfil(){if(getL('oda_ville'))$('pville').value=getL('oda_ville');$('ptel').value=getL('oda_tel')||'';
+  const m=maskMail(getL('oda_em'));$('pmail').textContent=m||'Aucun e-mail ajouté';
+  const log=!!getL('oda_ct');$('pbiow').hidden=!log;if(log&&window.__bioMoi)$('pbio').value=window.__bioMoi()||''}
 $('sv').onclick=()=>{
   try{localStorage.setItem('oda_ville',$('pville').value);const t=$('ptel').value.trim();if(t)localStorage.setItem('oda_tel',t);else localStorage.removeItem('oda_tel')}catch(e){}
   if(changerRegion($('pville').value))return;
   $('ville').innerText=$('pville').value;$('villeBar').innerText=$('pville').value;
+  if(window.__bioSave)window.__bioSave($('pbio').value);
   $('ok').style.display='block';setTimeout(()=>$('ok').style.display='none',2000);
 };
 
@@ -4512,7 +4519,7 @@ document.documentElement.classList.remove('boot');
     if(t.closest('#pgear')||t.closest('[data-pedit]')){majPset();document.querySelectorAll('#pset .pssub').forEach(x=>x.hidden=true);$('pset').hidden=false;$('pset').scrollTop=0;return}
     if(t.closest('#remail')){$('pset').hidden=true;window.__authOpen('migrer');return}
     if(t.closest('#rsolde')){majPset();$('psolde').hidden=false;$('psolde').scrollTop=0;chargerHist();return}
-    if(t.closest('#rprofil')){majPset();$('pprofil').hidden=false;$('pprofil').scrollTop=0;return}
+    if(t.closest('#rprofil')){majPset();try{fillProfil()}catch(x){}$('pprofil').hidden=false;$('pprofil').scrollTop=0;return}
     if(t.closest('.pssback')){const sp=t.closest('.pssub');if(sp)sp.hidden=true;return}
     if(t.closest('#gbig')){if(tk()){COINSHOW=!COINSHOW;majPset()}return}
     if(t.closest('#gbtn')){if(tk()){envoyerCommande('Bonjour ODA SHOP, je veux recharger mes coins.\n\nCompte : '+slug(getL('oda_cn')||'')+'\nTéléphone : '+(ordTel()||'-'))}else{$('pset').hidden=true;pmode='reg';ouvrirPub()}return}
@@ -4533,6 +4540,9 @@ document.documentElement.classList.remove('boot');
 
   window.majPV=majPV;majPV();
   if(tk())chargerMoi();
+  window.__bioMoi=()=>(ME&&ME.id&&BIO[ME.id])||'';
+  window.__bioSave=v=>{if(!tk()||!ME||!ME.id)return;v=String(v||'').trim().slice(0,150);if(v===(BIO[ME.id]||''))return;
+    fetch(DB_URL+'/functions/v1/client-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'set_bio',t:tk(),bio:v})}).then(r=>r.json()).then(j=>{if(j.error){toast(j.error,2600);return}BIO[ME.id]=j.bio;profilVue()}).catch(()=>toast('Pas de connexion.',2200))};
   function modifierBio(){const v=prompt('Ta bio (150 caractères max) :',BIO[ME.id]||'');if(v===null)return;fetch(DB_URL+'/functions/v1/client-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'set_bio',t:tk(),bio:v})}).then(r=>r.json()).then(j=>{if(j.error){toast(j.error,2600);return}BIO[ME.id]=j.bio;profilVue();majPset();toast('Bio enregistrée',1800)}).catch(()=>toast('Pas de connexion.',2200))}
   if($('pbioset'))$('pbioset').onclick=modifierBio;
   if($('pnomset'))$('pnomset').onclick=async()=>{const v=prompt('Ton nom (2 à 40 lettres) :',getL('oda_cn')||getL('oda_nom')||'');if(v===null)return;const j=await capi({a:'nom',ct:tk(),nom:v},'compte-api');if(j.error){toast(j.error,2600);return}sTk(j.token,j.name);setL('oda_nom',j.name);majPset();try{profilVue()}catch(e){}toast('Nom enregistré',1800)};
