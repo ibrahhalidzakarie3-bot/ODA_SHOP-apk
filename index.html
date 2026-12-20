@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover, interactive-widget=overlays-content">
 <title>ODA SHOP</title>
-<meta name="theme-color" content="#F7F5EF">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
 <script>document.documentElement.className+=" boot";setTimeout(function(){document.documentElement.setAttribute("data-slow","1")},12000);setTimeout(function(){document.documentElement.classList.remove("boot")},120000);window.ODA_GATE=true;try{window.__bloque=!(localStorage.getItem("oda_session")==="1"||localStorage.getItem("oda_em")||localStorage.getItem("oda_ct"));if(window.__bloque)document.documentElement.className+=" noauth"}catch(e){window.__bloque=true;if(window.__bloque)document.documentElement.className+=" noauth"}</script>
 <style>html.noauth body{background:#000}html.noauth body>*:not(#auth):not(script):not(style){visibility:hidden!important}html.noauth #auth[hidden]{display:flex!important}#pscroll{display:flex!important;flex-direction:column;overflow:hidden!important;padding-bottom:0!important;transform:none!important}
@@ -2874,7 +2874,7 @@ $('phgo').onclick=()=>{
 function themeAppliquer(m){
   const d=m==='sombre'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme=d?'dark':'light';
-  const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=d?'#0b0b0b':'#F7F5EF';
+  const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=d?'#0b0b0b':'#ffffff';
   
 }
 const themeMode=()=>{try{return localStorage.getItem('oda_theme')||'clair'}catch(e){return 'auto'}};
