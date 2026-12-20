@@ -3,12 +3,12 @@
 <head>
 <link rel="preconnect" href="https://vfokqijavfordwrdhnfd.supabase.co" crossorigin><link rel="preconnect" href="https://oda-video.ibrahhalidzakarie3.workers.dev" crossorigin><link rel="preconnect" href="https://oda-photos.ibrahhalidzakarie3.workers.dev" crossorigin>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover, interactive-widget=overlays-content">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover, interactive-widget=resizes-content">
 <title>ODA SHOP</title>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
 <script>document.documentElement.className+=" boot";setTimeout(function(){document.documentElement.setAttribute("data-slow","1")},12000);setTimeout(function(){document.documentElement.classList.remove("boot")},120000);window.ODA_GATE=true;try{window.__bloque=!(localStorage.getItem("oda_session")==="1"||localStorage.getItem("oda_em")||localStorage.getItem("oda_ct"));if(window.__bloque)document.documentElement.className+=" noauth"}catch(e){window.__bloque=true;if(window.__bloque)document.documentElement.className+=" noauth"}</script>
-<style>html.noauth body{background:#000}html.noauth body>*:not(#auth):not(script):not(style){visibility:hidden!important}html.noauth #auth[hidden]{display:flex!important}#pscroll{display:flex!important;flex-direction:column;overflow:hidden!important;padding-bottom:0!important;transform:none!important}
+<style>html.kb .nav,html.kb #tifa{display:none!important}html.kb body{padding-bottom:12px!important}html.noauth body{background:#000}html.noauth body>*:not(#auth):not(script):not(style){visibility:hidden!important}html.noauth #auth[hidden]{display:flex!important}#pscroll{display:flex!important;flex-direction:column;overflow:hidden!important;padding-bottom:0!important;transform:none!important}
 #pscroll>*{flex:none}
 #pscroll>#pprod{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:120px}
 #pprod::-webkit-scrollbar{display:none}
@@ -517,7 +517,7 @@ html[data-theme=dark] .slide{border-color:#333}
 #auth .asub{text-align:left;color:#aaa;font-size:15px;line-height:1.5;margin:0 0 26px}
 #auth label{display:block;color:#E3AE3C;font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 9px}
 #auth input{width:100%;height:56px;border-radius:30px;border:1px solid #333;background:rgba(255,255,255,.06);color:#fff;padding:0 22px;font-size:16px;margin-bottom:22px;box-sizing:border-box}
-.avw{position:relative}.avw span{position:absolute;left:20px;top:16px;font-size:18px;opacity:.7}#auth .avw input{padding-left:52px}
+.avw{position:relative}.avw span{position:absolute;left:20px;top:16px;font-size:18px;opacity:.7}#auth .avw input{padding-left:52px;}#ag-first .avw span{cursor:pointer;padding:10px;margin:-10px;z-index:2}
 #auth .btn{width:100%;height:56px;border-radius:30px;background:#E3AE3C;color:#111;font-weight:900;letter-spacing:2px;font-size:16px;border:0;box-shadow:none}
 
 /* === COPIE EXACTE DU SITE DE RÉFÉRENCE (tailles, espaces, formes) === */
@@ -987,7 +987,7 @@ body.onvid .nav{z-index:60;background:rgba(20,20,20,.72);border-color:rgba(255,2
 body.onvid .nav a{color:#bbb}body.onvid .nav a.on{color:#161616}
 .vf{position:fixed;inset:0;z-index:20;background:#000;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
 .vf::-webkit-scrollbar{display:none}.vf[hidden]{display:none}
-.vs{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000;color:#fff}
+.vs{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000;color:#fff}.vs{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .vs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
 .vs .vsh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 48%,rgba(0,0,0,.78) 100%);pointer-events:none}
 .vs .vplay{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.8);width:84px;height:84px;border-radius:50%;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-size:38px;opacity:0;transition:.18s;pointer-events:none}
@@ -1995,7 +1995,7 @@ img{-webkit-user-drag:none}
     <p class="asub" id="ag-sub">Crée ton compte avec ton e-mail : ça prend une minute.</p>
     <div id="ag-first" hidden>
       <label for="aville">Dans quelle ville es-tu ?</label>
-      <div class="avw"><span><svg viewBox="0 0 24 24" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><input id="aville" placeholder="Dans quelle ville es-tu ?" autocomplete="off" value="Agadez"></div>
+      <div class="avw"><span><svg viewBox="0 0 24 24" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><input id="aville" placeholder="Écris ta ville ou choisis-la" autocomplete="off" autocapitalize="words" value="Agadez"></div>
       <label for="anom">Nom et prénom</label>
       <input id="anom" autocomplete="name" maxlength="40">
       <label for="afphone">Numéro de téléphone (facultatif)</label>
@@ -2533,7 +2533,7 @@ const ordNom=()=>modeVx()?(getL('oda_vn')||''):getL('oda_nom');
 const ordTel=()=>{if(!modeVx())return getL('oda_tel');try{const c=JSON.parse(localStorage.getItem('oda_vpc')||'null');return (c&&c.vendeur&&c.vendeur.phone)||''}catch(e){return ''}};
 const pushTok=()=>modeVx()?getL('oda_vt'):getL('oda_ct');
 const maskMail=e=>{e=String(e||'');const i=e.indexOf('@');if(i<1)return '';const l=e.slice(0,i),d=e.slice(i);return (l.length<=2?l[0]:l[0]+'***'+(l.length>2?l[l.length-1]:''))+d};
-function fillProfil(){if(getL('oda_ville'))$('pville').value=getL('oda_ville');$('ptel').value=getL('oda_tel')||'';
+function fillProfil(){const vv=getL('oda_ville');if(vv){const sel=$('pville');if(![...sel.options].some(o=>o.value===vv)){const o=document.createElement('option');o.textContent=vv;sel.appendChild(o)}sel.value=vv}$('ptel').value=getL('oda_tel')||'';
   const m=maskMail(getL('oda_em'));$('pmail').textContent=m||'Aucun e-mail ajouté';
   const log=!!getL('oda_ct');$('pbiow').hidden=!log;if(log&&window.__bioMoi)$('pbio').value=window.__bioMoi()||''}
 $('sv').onclick=()=>{
@@ -2734,10 +2734,10 @@ const d=document.createElement('div');d.id='rgs';document.body.appendChild(d);
 function sheet(title,items,cur,cb){d.innerHTML='<div class="bx"><h3>'+title+'</h3>'+items.map(i=>'<button type="button" data-v="'+i[0]+'" class="'+(i[0]===cur?'on':'')+'">'+i[1]+'</button>').join('')+'</div>';d.classList.add('on');d.onclick=e=>{if(e.target===d){d.classList.remove('on');return}const b=e.target.closest('button');if(b){d.classList.remove('on');cb(b.dataset.v)}}}
 const ttl=k=>{const e=TR[k];return LANG==='fr'?k:e[LI[LANG]]};
 $('alang').onclick=()=>sheet(ttl('Choisis ta langue'),LANGS,LANG,l=>{setLang(l)});
-const av=$('aville');if(av){av.readOnly=true;av.removeAttribute('list');av.style.cursor='pointer';
+const av=$('aville');if(av){ // on peut écrire sa ville / région, ou la choisir dans la liste (flèche)
+const dl=document.createElement('datalist');dl.id='avl2';REGIONS.concat([].concat(...Object.values(REG_VILLES))).filter((x,i,a)=>a.indexOf(x)===i).forEach(x=>{const o=document.createElement('option');o.value=x;dl.appendChild(o)});document.body.appendChild(dl);av.setAttribute('list','avl2');av.removeAttribute('readonly');
 const openV=()=>{av.blur();sheet(ttl('Choisis ta ville'),REGIONS.map(r=>[r,r]),av.value,v=>{av.value=v})};
-av.onclick=av.onfocus=openV;
-const avw=av.closest('.avw');if(avw)avw.onclick=openV;}
+const lp=av.closest('.avw')&&av.closest('.avw').querySelector('span');if(lp)lp.onclick=e=>{e.preventDefault();e.stopPropagation();openV()}}
 const pv=document.getElementById('pville');
 document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('Appel : +227 77 17 49 50');try{location.href='tel:+22777174950'}catch(x){}}));
 if(LANG!=='fr')applyLang();
@@ -2772,7 +2772,8 @@ if(LANG!=='fr')applyLang();
   $g('afacc').onclick=()=>gmode('login');
   $g('afback').onclick=premier;
   $g('afgo').onclick=()=>{
-    const nomv=$g('anom').value.trim(),villev=$g('aville').value.trim(),tl=$g('afphone').value.replace(/\D/g,''),err=t=>{$g('afe').textContent=t};
+    const nrm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),tousV=['Agadez','Diffa','Dosso','Maradi','Niamey','Tahoua','Tillabéri','Zinder','Tchirozérine'].concat([].concat(...Object.values(REG_VILLES))),rawV=$g('aville').value.trim(),canon=tousV.find(x=>nrm(x)===nrm(rawV))||rawV.replace(/^./,c=>c.toUpperCase());
+    const nomv=$g('anom').value.trim(),villev=canon,tl=$g('afphone').value.replace(/\D/g,''),err=t=>{$g('afe').textContent=t};
     if(nomv.length<2){err('Entre ton nom (2 lettres minimum).');return}
     if(tl&&(tl.length<8||tl.length>15)){err('Numéro de téléphone invalide.');return}
     const ancien=getL('oda_nom');
@@ -2870,6 +2871,22 @@ $('phgo').onclick=()=>{
   envoyerCommande(corps+(f?"\n\n(J'envoie la photo de l'ordonnance juste après)":''),NUM_PHARMA);
 };
 
+// ===== Clavier : la page se redimensionne, la barre du bas se cache, le champ reste visible =====
+(function(){const de=document.documentElement;let max=window.innerHeight;
+  const maj=()=>{const h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;if(h>max)max=h;de.classList.toggle('kb',h<max-140)};
+  window.addEventListener('resize',maj);if(window.visualViewport)window.visualViewport.addEventListener('resize',maj);
+  window.addEventListener('orientationchange',()=>{setTimeout(()=>{max=window.innerHeight;maj()},400)});
+  document.addEventListener('focusin',e=>{const t=e.target;if(!t||!/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.type==='file'||t.type==='checkbox'||t.type==='radio')return;
+    [250,600].forEach(ms=>setTimeout(()=>{if(document.activeElement===t){try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}}},ms))})})();
+// ===== Barre d'état du téléphone : elle prend la couleur de ce qui est affiché tout en haut de chaque page =====
+(function(){const m=document.querySelector('meta[name=theme-color]');if(!m)return;let t=0,last='';
+  const hex=c=>{const r=String(c).match(/[\d.]+/g);if(!r||r.length<3)return null;const al=r.length>3?+r[3]:1;if(al<.9)return null;return '#'+[0,1,2].map(i=>(Math.round(+r[i])).toString(16).padStart(2,'0')).join('')};
+  const col=()=>{let e=document.elementFromPoint(Math.max(2,Math.round(innerWidth/2)),2);while(e){const h=hex(getComputedStyle(e).backgroundColor);if(h)return h;e=e.parentElement}return document.documentElement.dataset.theme==='dark'?'#0b0b0b':'#ffffff'};
+  const run=()=>{t=0;try{const c=col();if(c!==last){last=c;m.setAttribute('content',c)}}catch(x){}};
+  const sch=()=>{if(!t)t=setTimeout(run,90)};
+  new MutationObserver(sch).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class','hidden','style','data-theme']});
+  window.addEventListener('scroll',sch,{passive:true,capture:true});window.addEventListener('hashchange',sch);window.addEventListener('resize',sch);
+  setTimeout(run,300);setInterval(run,2000)})();
 // ===== Thème clair / sombre =====
 function themeAppliquer(m){
   const d=m==='sombre'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
@@ -3290,7 +3307,6 @@ document.documentElement.classList.remove('boot');
       (String(v.i).startsWith('db')?'<button type="button" data-vcom="'+k+'" aria-label="Commentaires">'+ICO.chat+'<small data-nc="'+esc(v.i)+'">'+nbv(v.nc)+'</small></button>':'')+
       '<button class="vfv'+(favs.includes(v.i)?' on':'')+'" type="button" data-vfav="'+k+'" aria-label="Favoris">'+ICO.fav+'<small>Favoris</small></button>'+
       '<button type="button" data-vshare="'+k+'">'+ICO.share+'<small>Partager</small></button>'+
-      (String(v.i).startsWith('db')?'<button type="button" data-vmore="'+k+'" aria-label="Plus d’options">'+ICO.dots+'<small>Plus</small></button>':'')+
       ''+'</div>'+
       '<div class="vinfo"><b>'+esc(pf.n)+(pf.cert?BADGE:'')+'</b>'+(v.d&&String(v.i).startsWith('db')&&v.d.startsWith(String(v.n).replace(/…$/,''))?'':'<h3>'+esc(v.n)+'</h3>')+(v.d?'<p>'+esc(v.d)+'</p>':'')+(v.so?'<button type="button" class="vson" data-vson="'+k+'"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="6.5" cy="18" r="3"/><circle cx="17.5" cy="16" r="3"/></svg><span>'+esc(v.so.t)+' · '+esc(v.so.a)+'</span></button>':'')+'</div>'+
       (solo?'':btn)+'</section>';
@@ -3837,6 +3853,17 @@ document.documentElement.classList.remove('boot');
     try{const r=await fetch(DB_URL+'/functions/v1/client-follows',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'vfollow',t:t,id:id})});const j=await r.json();if(j.error){toast(j.error,2600);return}
       VPUB[id]=Object.assign(VPUB[id]||{},{suivi:j.suivi,followers:j.followers});toast(j.suivi?'Tu suis ce compte':'Tu ne suis plus ce compte',1600);if(String(cur)==='v:'+id&&!$('vacc').hidden){const sc=$('vacc').scrollTop;compte();$('vacc').scrollTop=sc}}catch(e){toast('Pas de connexion.',2200)}}
   const vendMien=v=>{try{if(!v||!v.vi||getL('oda_acct')!=='vendeur'||!VTK.get())return false;const p=JSON.parse(atob(VTK.get().split('.')[0].replace(/-/g,'+').replace(/_/g,'/')));return String(p.v)===v.vi}catch(e){return false}};
+  // appui long sur la vidéo = menu des options (remplace le bouton « Plus »)
+  (function(){let tm=0,sx=0,sy=0,sup=0;
+    const stop=()=>{clearTimeout(tm);tm=0};
+    document.addEventListener('touchstart',e=>{stop();if(e.touches.length!==1)return;const el=e.target;if(!el||!el.closest||el.closest('button,a,input,textarea,select,.vrail,.vtop,.vprog,#vplus,#vtabs'))return;const sl=el.closest('.vs');if(!sl)return;
+      sx=e.touches[0].clientX;sy=e.touches[0].clientY;
+      tm=setTimeout(()=>{tm=0;const v=LV[+sl.dataset.i];if(!v||!String(v.i).startsWith('db'))return;sup=Date.now()+900;try{navigator.vibrate&&navigator.vibrate(18)}catch(x){}menuVideo(v)},480)},{passive:true});
+    document.addEventListener('touchmove',e=>{if(!tm)return;const t=e.touches[0];if(Math.abs(t.clientX-sx)>10||Math.abs(t.clientY-sy)>10)stop()},{passive:true});
+    ['touchend','touchcancel'].forEach(n=>document.addEventListener(n,stop,{passive:true}));
+    document.addEventListener('click',e=>{if(Date.now()<sup&&e.target.closest&&e.target.closest('.vs')){e.stopPropagation();e.preventDefault()}},true);
+    document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.vs'))e.preventDefault()});
+  })();
   function menuVideo(v){
     if(!v)return;let o=$('vsig');if(o)o.remove();o=document.createElement('div');o.id='vsig';
     const mien=!!(tk()&&v.cid&&ME&&v.cid===ME.id),vmien=vendMien(v);
