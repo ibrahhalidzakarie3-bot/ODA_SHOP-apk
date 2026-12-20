@@ -7,7 +7,7 @@
 <title>ODA SHOP</title>
 <meta name="theme-color" content="#F7F5EF">
 <link rel="manifest" href="manifest.json">
-<script>document.documentElement.className+=" boot";setTimeout(function(){document.documentElement.setAttribute("data-slow","1")},12000);setTimeout(function(){document.documentElement.classList.remove("boot")},120000);window.ODA_GATE=true;try{window.__bloque=window.ODA_GATE&&!(localStorage.getItem("oda_em")||localStorage.getItem("oda_ct"));if(window.__bloque)document.documentElement.className+=" noauth"}catch(e){window.__bloque=!!window.ODA_GATE;if(window.__bloque)document.documentElement.className+=" noauth"}</script>
+<script>document.documentElement.className+=" boot";setTimeout(function(){document.documentElement.setAttribute("data-slow","1")},12000);setTimeout(function(){document.documentElement.classList.remove("boot")},120000);window.ODA_GATE=true;try{window.__bloque=!(localStorage.getItem("oda_session")==="1"||localStorage.getItem("oda_em")||localStorage.getItem("oda_ct"));if(window.__bloque)document.documentElement.className+=" noauth"}catch(e){window.__bloque=true;if(window.__bloque)document.documentElement.className+=" noauth"}</script>
 <style>html.noauth body{background:#000}html.noauth body>*:not(#auth):not(script):not(style){visibility:hidden!important}html.noauth #auth[hidden]{display:flex!important}#pscroll{display:flex!important;flex-direction:column;overflow:hidden!important;padding-bottom:0!important;transform:none!important}
 #pscroll>*{flex:none}
 #pscroll>#pprod{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:120px}
@@ -1155,6 +1155,7 @@ html[data-theme=dark] .ptop button{background:rgba(255,255,255,.12)}
 #vsel .vpf-tabs button{flex:1;border:0;background:none;padding:calc(12*var(--q)) 4px calc(10*var(--q));font-size:calc(19*var(--q));font-weight:800;color:#8b8b8b;display:flex;align-items:center;justify-content:center;gap:calc(10*var(--q));border-bottom:calc(5*var(--q)) solid transparent}#vsel .vpf-tabs svg{width:calc(26*var(--q));height:calc(26*var(--q))}
 #vsel .vpf-tabs button.on{color:#161616;border-bottom-color:#f0b400}
 #inbp .dmt{display:block;padding:8px 0}.dmb{max-width:78%;padding:8px 12px;border-radius:16px;margin:4px 12px;font-size:15px;line-height:1.35;word-break:break-word;white-space:pre-wrap;width:fit-content}.dmb.me{margin-left:auto;background:#f5b800;color:#161616;border-bottom-right-radius:4px}.dmb.th{background:#f1f1f1;color:#161616;border-bottom-left-radius:4px}.dmb small{display:block;font-size:10.5px;opacity:.6;margin-top:2px}.dmf{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #eee;background:#fff}.dmf input{flex:1;min-width:0;border:1px solid #ddd;border-radius:22px;padding:10px 14px;font-size:16px}.dmf button{border:0;background:#f5b800;border-radius:22px;padding:0 16px;font-weight:800;color:#161616}.dmn{background:#f5b800;color:#161616;border-radius:12px;font-style:normal;font-weight:800;font-size:12px;padding:2px 8px}
+#vpub .pbson{display:flex;align-items:flex-start;gap:8px;margin:8px 2px;font-size:13.5px;font-weight:700;color:#161616;line-height:1.3}#vpub .pbson input{width:20px;height:20px;margin-top:1px;accent-color:#f5b800;flex:none}
 #bgup{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:99999;width:44px;height:44px;border:0;padding:0;border-radius:50%;background:transparent;box-shadow:0 2px 10px rgba(0,0,0,.35)}#bgup[hidden]{display:none}#bgup svg{position:absolute;inset:0}#bgup b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#161616}#bgup.ok b{color:#1a9d4a;font-size:18px}#bgup.err b{color:#d92d20;font-size:20px}
 #vsel .vpf-ph.vid{aspect-ratio:3/4}#vsel .vpf-ph.vid .pl{display:none}#vsel .vpf-ph.vid video{width:100%;height:100%;object-fit:cover;display:block;background:#222}#vsel .vpf-ph .xpin{position:absolute;top:6px;right:42px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;font-size:14px;z-index:2}#vsel .vpf-ph .xpin.on{background:#f5b800}#vsel .vpf-ph .pinb{position:absolute;top:6px;left:6px;z-index:2;background:#f5b800;color:#161616;font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:10px}#vsel .vpf-ph .xdel{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;z-index:2}
 #vsel .vpf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(5*var(--q));padding:calc(46*var(--q)) calc(15*var(--q)) 0}
@@ -1989,7 +1990,18 @@ img{-webkit-user-drag:none}
     <div class="atop"><img class="alogo" src="oda-p02.jpg" alt="ODA SHOP"><div class="atit"><span>ODA SHOP</span><b>Agadez · Niger</b></div><button type="button" class="alang" id="alang"><i><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16.5 0 19M12 2.5c-3 3-3 16.5 0 19"/></svg></i>Langue</button></div>
     <h2 id="ag-h">Bienvenue sur <em>ODA SHOP</em></h2>
     <p class="asub" id="ag-sub">Crée ton compte avec ton e-mail : ça prend une minute.</p>
-    <div id="ag-main">
+    <div id="ag-first" hidden>
+      <label for="aville">Dans quelle ville es-tu ?</label>
+      <div class="avw"><span><svg viewBox="0 0 24 24" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><input id="aville" placeholder="Dans quelle ville es-tu ?" autocomplete="off" value="Agadez"></div>
+      <label for="anom">Nom et prénom</label>
+      <input id="anom" placeholder="Ex: Ibrahim Zakarie" autocomplete="name" maxlength="40">
+      <label for="afphone">Numéro de téléphone (facultatif)</label>
+      <input id="afphone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Ex: 97 47 08 31">
+      <div id="afe" role="alert"></div>
+      <button class="btn" id="afgo" type="button">COMMENCER</button>
+      <button class="alink" id="afacc" type="button">J’ai déjà un compte</button>
+    </div>
+    <div id="ag-main" hidden>
       <div class="aseg" id="ag-seg"><button type="button" data-gm="login">Connexion</button><button type="button" data-gm="reg">Créer un compte</button></div>
       <div class="aupd" id="ag-note" hidden></div>
       <div id="ag-reg" hidden>
@@ -2007,6 +2019,7 @@ img{-webkit-user-drag:none}
       <button class="alink" id="ag-forgot" type="button">Mot de passe oublié ?</button>
       <button class="alink" id="ag-old" type="button" hidden>J’avais un compte avec mon numéro</button>
       <button class="alink" id="alater" type="button" hidden>Plus tard</button>
+      <button class="alink" id="afback" type="button" hidden>‹ Retour</button>
     </div>
     <div id="ag-code" hidden>
       <label for="acode">Code reçu par e-mail</label>
@@ -2730,25 +2743,42 @@ if(LANG!=='fr')applyLang();
     try{const r=await fetch(u||GURL,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});clearTimeout(to);
       const j=await r.json().catch(()=>({}));return r.ok?j:{error:j.error||'Erreur, réessaie.',code:j.code}}
     catch(e){clearTimeout(to);return{error:navigator.onLine===false?'Pas de réseau. Réessaie.':'Connexion trop lente. Réessaie.'}}};
-  const vue=n=>{['ag-main','ag-code','ag-oldbox'].forEach(i=>$g(i).hidden=i!==n)};
+  const vue=n=>{['ag-first','ag-main','ag-code','ag-oldbox'].forEach(i=>$g(i).hidden=i!==n)};
   const heritage=()=>getL('oda_session')==='1'&&!getL('oda_em');   // ancien utilisateur, pas encore d'e-mail
   const ancienToken=()=>!!getL('oda_ct')&&!getL('oda_em');         // encore connecté avec l'ancien compte (numéro)
   function gmode(m){GM=m;vue('ag-main');$g('aerr').textContent='';
-    const sg=$g('ag-seg'),lr=m==='login'||m==='reg';sg.hidden=!lr;
+    const sg=$g('ag-seg'),lr=m==='login'||m==='reg';sg.hidden=!lr||!!window.__bloque;
     sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.gm===m));
     $g('aok').textContent={login:'SE CONNECTER',reg:'CRÉER MON COMPTE',reset:'ENVOYER LE CODE',migrer:'CONTINUER'}[m];
     $g('ag-pl').textContent=m==='login'?'Mot de passe':m==='reset'?'Nouveau mot de passe':'Choisis un mot de passe (6 caractères minimum)';
     $g('apass').autocomplete=m==='login'?'current-password':'new-password';
-    $g('ag-forgot').hidden=m!=='login';$g('ag-reg').hidden=m!=='reg';$g('alater').hidden=!(m==='migrer'&&!window.__bloque);
-    if(m==='reg'&&!$g('anom2').value&&getL('oda_nom'))$g('anom2').value=getL('oda_nom');
-    $g('ag-old').hidden=!(lr&&!ancienToken());
+    $g('ag-forgot').hidden=m!=='login';$g('ag-reg').hidden=m!=='reg';$g('alater').hidden=!!window.__bloque;$g('afback').hidden=!window.__bloque;
+    if(m==='reg'&&!$g('anom2').value&&getL('oda_nom'))$g('anom2').value=getL('oda_nom');if(m==='reg'&&!$g('atel').value&&getL('oda_tel'))$g('atel').value=getL('oda_tel');
+    $g('ag-old').hidden=!(lr&&!ancienToken())||!!window.__bloque;
     $g('ag-h').innerHTML=m==='reset'?'Mot de passe <em>oublié</em>':m==='migrer'?'Mise à jour <em>importante</em>':'Bienvenue sur <em>ODA SHOP</em>';
     $g('ag-sub').textContent=m==='login'?'Connecte-toi avec ton e-mail. Un compte vendeur ou artiste existant marche tel quel.':m==='reset'?'Écris ton e-mail et ton nouveau mot de passe : nous t’envoyons un code.':m==='migrer'?'ODA SHOP fonctionne maintenant avec un e-mail.':'Crée ton compte : nom, e-mail, mot de passe et numéro.';
     const n=$g('ag-note');
     if(m==='migrer'){n.hidden=false;n.textContent='Ajoute ton e-mail et un mot de passe pour ne pas perdre ton compte. Tu gardes tes vidéos, tes j’aime et tes abonnés.'}
     else if(m==='reg'&&heritage()){n.hidden=false;n.textContent='Pour continuer, crée ton compte avec ton e-mail (obligatoire maintenant).'}
     else n.hidden=true}
+  function premier(){vue('ag-first');$g('afe').textContent='';$g('ag-h').innerHTML='Bienvenue sur <em>ODA SHOP</em>';$g('ag-sub').textContent='Dites-nous qui vous êtes et où vous êtes, pour voir les produits livrables dans votre ville.';if(!$g('anom').value&&getL('oda_nom'))$g('anom').value=getL('oda_nom');if(!$g('afphone').value&&getL('oda_tel'))$g('afphone').value=getL('oda_tel')}
+  $g('afacc').onclick=()=>gmode('login');
+  $g('afback').onclick=premier;
+  $g('afgo').onclick=()=>{
+    const nomv=$g('anom').value.trim(),villev=$g('aville').value.trim(),tl=$g('afphone').value.replace(/\D/g,''),err=t=>{$g('afe').textContent=t};
+    if(nomv.length<2){err('Entre ton nom (2 lettres minimum).');return}
+    if(tl&&(tl.length<8||tl.length>15)){err('Numéro de téléphone invalide.');return}
+    const ancien=getL('oda_nom');
+    if(ancien&&ancien.toLowerCase()!==nomv.toLowerCase())['oda_tel','oda_photo','oda_panier'].forEach(delL);
+    setL('oda_nom',nomv);setL('oda_ville',villev||'Agadez');if(tl)setL('oda_tel',tl);
+    setL('oda_session','1');window.__bloque=false;
+    if(changerRegion(villev||'Agadez'))return;
+    auth.hidden=true;document.documentElement.classList.remove('noauth');document.body.style.overflow='';
+    appliquer();drawAv();show('accueil');
+    try{history.replaceState(null,'','#accueil')}catch(x){}
+    initGeo();setTimeout(window.__rappelEmail,2500)};
   window.__authOpen=m=>{auth.hidden=false;document.body.style.overflow='hidden';
+    if(!m&&window.__bloque){premier();return}
     const dejaVu=getL('oda_vu')==='1';
     gmode(m||(ancienToken()?'migrer':heritage()?'reg':dejaVu?'login':'reg'))};
   function ouvrirSession(j){
@@ -2790,7 +2820,7 @@ if(LANG!=='fr')applyLang();
     try{localStorage.setItem('oda_ct',j.token);localStorage.setItem('oda_cn',j.name||'');localStorage.setItem('oda_nom',j.name||getL('oda_nom')||'')}catch(x){}
     gmode('migrer')};
   $('out').onclick=()=>{['oda_session','oda_em','oda_ct','oda_cn','oda_vts','oda_vt','oda_vn','oda_vtype','oda_vpc','oda_acct'].forEach(delL);location.reload()};
-  window.__gateKick=()=>{if(!window.ODA_GATE)return;['oda_session','oda_em'].forEach(delL);window.__authOpen('login')};
+  window.__gateKick=()=>{delL('oda_em');window.__authOpen('login')};
   window.__rappelEmail=()=>{ // ancien compte (numéro) sans e-mail : on propose, sans bloquer
     if(!ancienToken()||window.__bloque)return;
     if(document.body.classList.contains('geo-on')){window.__rapN=(window.__rapN||0)+1;if(window.__rapN<8)setTimeout(window.__rappelEmail,4000);return}
@@ -3585,11 +3615,11 @@ document.documentElement.classList.remove('boot');
     document.body.appendChild(o)}
   /* compression : mono, 32 kHz, MP3 64 kb/s (≈ 0,5 Mo par minute) */
   async function lameLib(){if(window.lamejs)return window.lamejs;await new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js';s.onload=ok;s.onerror=()=>ko(new Error('lib'));document.head.appendChild(s)});return window.lamejs}
-  async function compresserSon(file,prog){
+  async function compresserSon(file,prog,max){
     const SR=32000,AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('audio');
     const ab=await file.arrayBuffer(),ctx=new AC();let buf;
     try{buf=await new Promise((ok,ko)=>{const p=ctx.decodeAudioData(ab,ok,ko);if(p&&p.catch)p.catch(ko)})}finally{try{ctx.close()}catch(e){}}
-    const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext,off=new OAC(1,Math.max(1,Math.ceil(buf.duration*SR)),SR),src=off.createBufferSource();
+    const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext,dur0=Math.min(buf.duration,max||1e9),off=new OAC(1,Math.max(1,Math.ceil(dur0*SR)),SR),src=off.createBufferSource();
     src.buffer=buf;src.connect(off.destination);src.start();
     const r=await new Promise((ok,ko)=>{const p=off.startRendering();if(p&&p.then)p.then(ok,ko);else off.oncomplete=e=>ok(e.renderedBuffer)});
     const f=r.getChannelData(0),pcm=new Int16Array(f.length);
@@ -3597,12 +3627,17 @@ document.documentElement.classList.remove('boot');
     const L=await lameLib(),enc=new L.Mp3Encoder(1,SR,64),out=[],B=1152*16;
     for(let i=0,k=0;i<pcm.length;i+=B,k++){const d=enc.encodeBuffer(pcm.subarray(i,i+B));if(d.length)out.push(new Int8Array(d));if(k%25===0){prog&&prog(Math.round(i/pcm.length*100));await new Promise(r=>setTimeout(r,0))}}
     const e=enc.flush();if(e.length)out.push(new Int8Array(e));
-    return {blob:new Blob(out,{type:'audio/mpeg'}),duree:Math.round(buf.duration)}}
-  function envoyerSonXHR(blob,titre,duree,prog){return new Promise((ok,ko)=>{const x=new XMLHttpRequest();x.open('POST',SAPI);
-    x.setRequestHeader('Content-Type','audio/mpeg');x.setRequestHeader('apikey',DB_KEY);x.setRequestHeader('Authorization','Bearer '+DB_KEY);
-    x.setRequestHeader('x-vt',VTK.get());x.setRequestHeader('x-titre',encodeURIComponent(titre));x.setRequestHeader('x-duree',String(duree||0));
+    return {blob:new Blob(out,{type:'audio/mpeg'}),duree:Math.round(dur0)}}
+  async function extraireSon(f,titre){try{const r=await compresserSon(f,null,60);if(!r.blob||r.blob.size<2000||r.blob.size>8*1024*1024)return;const j=await envoyerSonXHR(r.blob,('Son original · '+titre).slice(0,80),r.duree,null);if(j&&j.chanson){VPS=[j.chanson].concat(VPS||[]);toast('Son original ajouté ♪ Les autres peuvent l’utiliser.',3400)}}catch(e){}}
+  // le fichier audio part sur Cloudflare (Worker oda-photos /son), Supabase ne garde que la fiche de la chanson
+  function envoyerSonXHR(blob,titre,duree,prog){return new Promise((ok,ko)=>{const x=new XMLHttpRequest();x.open('POST',WORKER+'/son');
+    x.setRequestHeader('Content-Type','audio/mpeg');x.setRequestHeader('x-vt',VTK.get());
     x.upload.onprogress=e=>{if(e.lengthComputable)prog&&prog(Math.round(e.loaded/e.total*100))};
-    x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}if(x.status===200&&j.ok)ok(j);else{const er=new Error(j.error||'Envoi impossible, réessaie.');er.code=j.code;ko(er)}};
+    x.onload=async()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}
+      if(!(x.status===200&&j.ok&&j.chemin)){const er=new Error(j.error||'Envoi impossible, réessaie.');er.code=j.code;ko(er);return}
+      const r=await vapi({a:'add',t:VTK.get(),titre,duree:duree||0,chemin:j.chemin,taille:j.taille},SAPI);
+      if(r&&r.ok)ok(r);else{try{fetch(WORKER+'/son?key='+encodeURIComponent(j.chemin),{method:'DELETE',headers:{'x-vt':VTK.get()}})}catch(e){}
+        const er=new Error((r&&r.error)||'Enregistrement impossible, réessaie.');er.code=r&&r.code;ko(er)}};
     x.onerror=()=>ko(new Error('Connexion coupée. Réessaie.'));x.send(blob)})}
   let VPS=null;
   async function chargerMesSons(){const j=await vapi({a:'mes',t:VTK.get()},SAPI);if(j.code==='auth'){reauthPro();return}if(!j.error){VPS=j.list||[];if(!$('vsel').hidden&&VPT==='chansons'&&$('vsel').querySelector('.vpf')&&!$('vsel').querySelector('.vpf-sheet'))rendreProfilV()}else toast(j.error,2400)}
@@ -3625,7 +3660,7 @@ document.documentElement.classList.remove('boot');
     }catch(e){if(e.code==='auth'){reauthPro()}else alert(e.message||'Erreur')}
     finally{const x=$('sonprog');if(x)x.remove();VPT='chansons';if(VPJ&&!$('vsel').hidden)rendreProfilV()}}
   async function supprimerSon(id){if(!confirm('Supprimer cette chanson ? Les vidéos qui l’utilisent garderont leur son d’origine.'))return;
-    const j=await vapi({a:'del',t:VTK.get(),id},SAPI);if(j.error){toast(j.error,2400);return}VPS=(VPS||[]).filter(x=>x.id!==id);if(PAid===id)stopPA();rendreProfilV()}
+    const j=await vapi({a:'del',t:VTK.get(),id},SAPI);if(j.error){toast(j.error,2400);return}if(j.chemin&&String(j.chemin).startsWith('son-')){try{fetch(WORKER+'/son?key='+encodeURIComponent(j.chemin),{method:'DELETE',headers:{'x-vt':VTK.get()}})}catch(e){}}VPS=(VPS||[]).filter(x=>x.id!==id);if(PAid===id)stopPA();rendreProfilV()}
   function corpsSons(){
     if(VPS===null){chargerMesSons();return '<div class="vpf-empty"><b>Chargement…</b></div>'}
     return (VPS.length?'<div class="vps">'+VPS.map((x,i)=>'<div class="vpsr"><span class="vpsc">'+SIC.note+'</span><div class="vpst"><b>'+esc(x.titre)+'</b><small>'+dur(x.duree)+' · utilisée dans '+nbs(x.utilisations)+' vidéo'+(nbs(x.utilisations)>1?'s':'')+'</small></div><button type="button" class="sonp" data-vpsp="'+i+'" aria-label="Écouter">'+SIC.play+'</button><button type="button" class="vpsd" data-vpsdel="'+esc(x.id)+'" aria-label="Supprimer">✕</button></div>').join('')+'</div>'
@@ -3996,6 +4031,7 @@ document.documentElement.classList.remove('boot');
     if(pst==='edit')return '<div class="ved"><video src="'+esc(PU)+'" autoplay muted loop playsinline'+(ED&&ED.f!=='n'?' style="filter:'+esc(edFilt(ED.f))+'"':'')+'></video><div class="vsh"></div><button type="button" class="cx" data-vpback aria-label="Retour">‹</button>'+
       '<div class="ebot"><textarea id="pb-d" maxlength="200" rows="3" placeholder="Décris ta vidéo… ajoute des #hashtags">'+esc(PD)+'</textarea>'+
       '<div class="tags">'+['#agadez','#niger','#oda','#mode','#food','#humour','#musique','#sport','#beauté','#voyage'].map(t=>'<button type="button" data-tag="'+t+'">'+t+'</button>').join('')+'</div>'+m+
+      (VMODE&&getL('oda_vtype')==='artiste'?'<label class="pbson"><input type="checkbox" id="pb-son-ext" checked> <span>Rendre le son de cette vidéo disponible pour les autres utilisateurs</span></label>':'')+
       '<div class="erow"><button class="chg2" type="button" data-pchange>↺ Changer</button><button class="go" type="button" id="pb-go">Publier</button></div></div></div>';
     if(pst==='send')return '<div class="vsf pctr">'+dots(3)+'<div class="pbig-ico">⏳</div><h2>Publication en cours…</h2><p>Ne ferme pas cette page, l’allègement peut prendre un moment.</p><div class="pbar"><i id="pb-bi"></i></div><div class="vmsg" id="pb-msg" style="color:#555"></div></div>';
     if(pst==='done')return PPH?'<div class="vsf pctr">'+dots(3)+'<div class="pbig-ico">'+IC.check(40)+'</div><h2>Photo publiée !</h2><p>Elle est maintenant dans l’onglet Photos de ton profil vendeur.</p><button class="go" type="button" id="pb-see">Voir mon profil</button><button class="lnk" type="button" data-pagain>Publier autre chose</button></div>':'<div class="vsf pctr">'+dots(3)+'<div class="pbig-ico">'+IC.check(40)+'</div><h2>Vidéo publiée !</h2><p>Elle est maintenant visible par tout le monde dans l’onglet Vidéos.</p><button class="go" type="button" id="pb-see">'+(VMODE?'Voir mon profil':'▶ Voir dans Vidéos')+'</button><button class="lnk" type="button" data-pagain>Publier une autre vidéo</button></div>';
@@ -4062,7 +4098,7 @@ document.documentElement.classList.remove('boot');
     REC.start(1000);if(SON){try{PAid=SON.id;PA.src=SON.u;PA.currentTime=0;PA.play().catch(()=>{})}catch(_){}}CT=0;const t=$('cam-t'),r=$('cam-rec');if(t){t.hidden=false;t.textContent='0:00'}if(r)r.classList.add('on');
     CTM=setInterval(()=>{CT++;const t=$('cam-t');if(t)t.textContent=Math.floor(CT/60)+':'+String(CT%60).padStart(2,'0');if(CT>=Math.min(CMAX,MAXS)&&REC&&REC.state==='recording')REC.stop()},1000)}
   window.ouvrirPubV=()=>{VMODE=true;resetPub();formPub();$('vpub').hidden=false;$('vpub').scrollTop=0};
-  window.ouvrirPub=()=>{VMODE=false;resetPub();formPub();$('vpub').hidden=false;$('vpub').scrollTop=0};
+  window.ouvrirPub=()=>{VMODE=false;resetPub();if(!tk()&&!getL('oda_vt')&&window.__authOpen){window.__authOpen(pmode==='reg'?'reg':'login');return}formPub();$('vpub').hidden=false;$('vpub').scrollTop=0};
   (function(){const nz=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),q=$('vsq'),R=$('vres');
     const maj=()=>{const t=nz(q.value).trim();if(!t){R.hidden=true;R.innerHTML='';return}
       const L=LV.map((v,i)=>({v:v,i:i})).filter(x=>nz(x.v.n+' '+(x.v.au||'')+' '+(x.v.d||'')).includes(t)).slice(0,20);
@@ -4304,7 +4340,7 @@ document.documentElement.classList.remove('boot');
     lireChamps();const desc=PD.trim(),titre=desc.split('\n')[0].slice(0,80).trim();PT=titre;PD=desc;
     if(!PF)return msg('Choisis une vidéo.');if(desc.length<3)return msg('Ajoute une description (3 lettres minimum).');
     if(BGUP){toast('Une vidéo est déjà en cours d’envoi…',2600);return}
-    const vm=VMODE,pf=PF,ed=ED,mod=edModif(),sonS=SON;
+    const vm=VMODE,pf=PF,ed=ED,mod=edModif(),sonS=SON,extra=!!(vm&&getL('oda_vtype')==='artiste'&&$('pb-son-ext')&&$('pb-son-ext').checked);
     const job=async()=>{
       const info=bgSet;UPM=vm;UPS=sonS;BGUP=true;bgShow(0);
       try{let fic=pf;
@@ -4316,7 +4352,7 @@ document.documentElement.classList.remove('boot');
         if(fic.size>20*1024*1024)throw new Error('Vidéo trop lourde (20 Mo maximum). Choisis une vidéo plus courte.');
         info(0);
         const r=await envoyerVideo(fic,titre,desc,0,'');
-        BGJOB=null;bgDone(true);
+        BGJOB=null;bgDone(true);if(extra)setTimeout(()=>extraireSon(fic,titre),800);
         if(vm){if(!$('vsel').hidden&&$('vsel').querySelector('.vpf')&&!$('vsel').querySelector('.vpf-sheet')&&VPJ&&VPJ.profil){VPT='videos';rendreProfilV()}}
         else{MYV=null;chargerMyV();chargerMoi()}
         if(window.chargerBase)chargerBase();
