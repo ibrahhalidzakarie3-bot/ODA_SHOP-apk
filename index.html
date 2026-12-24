@@ -1981,21 +1981,6 @@ img{-webkit-user-drag:none}
   </div>
 </div>
 
-<div id="v-pharma" hidden>
-  <h1><a class="back" href="#accueil" data-v="accueil" aria-label="Retour">←</a>ODA Pharmacie</h1>
-  <div class="card g">
-    <div class="ptit">Marre de faire la queue ?</div>
-    <p class="sub2">Envoie ton ordonnance : on achète tes médicaments et on livre discrètement à Agadez.</p>
-    <label class="upl" for="phfile"><span>📷</span><b id="phtxt">Ajouter la photo de l'ordonnance</b><small>Choisis dans ta galerie ou prends-la en photo</small></label>
-    <input type="file" id="phfile" accept="image/*" hidden>
-    <label for="phliste">Pas d'ordonnance ? Écris la liste ici</label>
-    <textarea id="phliste" placeholder="Ex : Doliprane 1000, Amoxicilline, Vitamine C Longrich..."></textarea>
-    <button class="btn" id="phgo" type="button">Commander</button>
-    <a class="lk g" href="tel:+22793849012">Appeler la pharmacie</a>
-    <div class="note">Photo de l'ordonnance ou liste obligatoire</div>
-  </div>
-</div>
-
 <div id="pwv" hidden>
   <div class="gbox">
     <div class="gico">🔕</div>
@@ -2114,7 +2099,7 @@ const TRAVAUX=[{n:"Électricien",d:"Dépannage et installation électrique.",img
 {n:"Peintre",d:"Peinture et décoration maison.",img:'oda-p15.jpg',i:'tv5',e:'🔧',code:'ODA-T05',devis:1,sec:'travaux'},
 {n:"Maçon",d:"Construction et carrelage.",img:'oda-p16.jpg',i:'tv6',e:'🔧',code:'ODA-T06',devis:1,sec:'travaux'}];
 // Service colis et Transport : exemples à compléter, prix sur devis
-const COLIS=[],LONGRICH=[],GAZ=[],PATIS=[],PHARMA_ITEMS=[],ANNONCES=[],VIDEOS=[],VENDEURS=[];
+const COLIS=[],LONGRICH=[],GAZ=[],PATIS=[],ANNONCES=[],VIDEOS=[],VENDEURS=[];
 const TRANSP=[{n:"Citerne d'eau",d:"Livraison d'eau en citerne pour maison, chantier ou jardin.",img:'oda-p17.jpg',i:'tr1',e:'🚚',code:'ODA-C01',devis:1,sec:'transport',sub:'camion'},
 {n:"Camion de sable",d:"Sable de construction livré directement sur votre chantier.",img:'oda-p18.jpg',i:'tr2',e:'🚚',code:'ODA-C02',devis:1,sec:'transport',sub:'camion'},
 {n:"Camion d'argile",d:"Argile et terre rouge pour banco, briques et remblai.",img:'oda-p19.jpg',i:'tr3',e:'🚚',code:'ODA-C03',devis:1,sec:'transport',sub:'camion'},
@@ -2148,16 +2133,12 @@ const BT={'PRODUITS NEUFS':'Habits, chaussures, accessoires, meubles - tout neuf
 const bientot=sv=>'<div class="bt-box"><h3>BIENTÔT 🚀</h3><p>'+esc(BT[sv.t]||sv.h)+'</p><a class="bt-wa" data-wasvc="'+esc(sv.t)+'">Demander sur WhatsApp →</a></div>';
 const SOON='Aucun produit pour le moment.';
 // Pour mettre une photo à un service : remplace photo:'' par photo:'nom-du-fichier.jpg' (fichier déposé à côté de index.html)
-PHARMA_ITEMS.push(...LONGRICH);
 const SERVICES=[
  {t:'PRODUITS NEUFS',h:'Boutique neuve',b:'NEUF',items:NEUFS,e:'🛍️',photo:'oda-p27.jpg'},
  {t:"PRODUITS D'OCCASION",h:'Marché occasion',b:'OCCASION',items:OCCAS,e:'♻️',photo:'oda-p28.jpg'},
  {t:'AUTOMOBILE',h:'Automobile',b:'AUTO',items:AUTOS,e:'🚗',photo:'oda-p29.jpg'},
  {t:'ALIMENTATION',h:'Alimentation',b:'VIVRIER',items:VIVRIERS,e:'🌾',photo:'oda-p30.jpg'},
  {t:'LIVRAISON NOURRITURE',h:'Livraison nourriture',cta:{e:'🍽️',t:'Commande ton repas',d:"Dis-nous ton restaurant et tes plats : ODA achète et te livre chez toi à Agadez.",b:'Commander un repas',view:'food'},e:'🍔',photo:'oda-p31.jpg'},
- {t:'PHARMACIE',h:'Pharmacie',b:'LONGRICH',items:PHARMA_ITEMS,e:'💊',photo:'oda-p32.jpg',places:[
-   {n:'Pharmacie Agadez',d:'Envoie ton ordonnance, on livre discrètement',e:'💊',view:'pharma',photo:'oda-p45.jpg',lab:1},
-   {n:'Maison Longrich',d:'Produits Longrich · Toutes les régions',e:'🌿',sub:'longrich',photo:'oda-p33.jpg'}]},
  {t:'IMMOBILIER',h:'Immobilier',immo:1,places:[{n:'Maisons à vendre',d:'Acheter une maison à Agadez.',e:'🏠',sub:'vente',photo:'oda-p47.jpg',lab:1},{n:'Maisons à louer',d:'Trouver une maison à louer.',e:'🏠',sub:'location',photo:'oda-p48.jpg',lab:1},{n:'Boutiques à vendre',d:'Acheter un local commercial.',e:'🏪',sub:'boutique_vente',photo:'oda-p49.jpg',lab:1},{n:'Boutiques à louer',d:'Louer un local commercial.',e:'🏪',sub:'boutique_location',photo:'oda-p50.jpg',lab:1},{n:'Acheter un terrain',d:'Terrains à vendre à Agadez.',e:'🏞️',sub:'terrain',photo:'oda-p51.jpg',lab:1}],items:IMMO,e:'🏢',photo:'oda-p34.jpg'},
  {t:'TRANSPORT',h:'Transport',b:'SERVICE',immo:1,noun:'véhicule',places:[{n:'Gros camions',d:"Citerne d'eau, sable, argile, engrais, ciment, vidange, benne.",e:'🚚',sub:'camion',photo:'oda-p52.jpg'},{n:'Motos à 3 roues avec caisse',d:"Eau, engrais, ramassage de déchets, petits colis et ciment.",e:'🛺',sub:'moto',photo:'oda-p53.jpg'}],items:TRANSP,e:'🚚',photo:'oda-p35.jpg'},
  {t:'TRAVAUX À DOMICILE',h:'Travaux à domicile',b:'SERVICE',items:TRAVAUX,e:'🔧',photo:'oda-p36.jpg'},
@@ -2285,7 +2266,7 @@ function appliquerBase(rows,info){
   REG_ETAT=indispo?'non':'ok';document.body.classList.toggle('indispo',indispo);
   if(REGION!=='agadez'){TRAVAUX.length=0;TRANSP.length=0}
   const par={};
-  rows.forEach(r=>{if(!DB_SEC[r.section])return;if(r.status&&r.status!=='En stock')return;
+  rows.forEach(r=>{if(!DB_SEC[r.section]||r.section==='longrich')return;if(r.status&&r.status!=='En stock')return;
     const im=(Array.isArray(r.photos)&&r.photos.length?r.photos:[r.photo||r.image_url]).filter(Boolean).map(cdn);
     (par[r.section]=par[r.section]||[]).push({n:r.name,p:Number(r.sell_price||r.price)||0,img:im[0]||'',imgs:im,d:r.description||'',
       au:r.auteur||'',cid:r.client_id||'',vi:r.vendeur_id||'',vw:Number(r.vues)||0,nc:Number(r.nb_comm)||0,nl:Number(r.nb_likes)||0,ai:cdn(r.auteur_img||''),cz:r.auteur_cert?1:0,ep:r.epingle?1:0,so:(r.son_id&&r.chansons)?{id:r.son_id,t:r.chansons.titre,a:r.chansons.artiste,u:r.chansons.url}:null,i:'db'+r.id,e:DB_SEC[r.section][1],code:r.code||'',sc:r.seller_code||'',abo:r.abonnement_fin||'',sec:r.section,sub:r.sous_categorie||(r.section==='transport'?'camion':(r.section==='longrich'?'longrich':(r.section==='gaz'||r.section==='patisserie'?r.section:''))),vid:cdn(r.video_url||''),devis:(Number(r.sell_price||r.price)||0)>0?0:1,v:(r.section==='vivrier'||r.section==='longrich'||r.section==='gaz'||r.section==='patisserie')?1:0})});
@@ -2297,7 +2278,6 @@ function appliquerBase(rows,info){
       const m=DEFB[k].map(d=>{const r=byC[d.code];if(!r)return d;used[d.code]=1;return Object.assign({},d,r,{img:r.img||d.img,imgs:r.imgs&&r.imgs.length?r.imgs:[],sub:r.sub||d.sub})});
       a.length=0;a.push(...m,...par[k].filter(r=>!used[r.code]))}
     else{a.length=0;a.push(...par[k])}});  // une section qui a de vrais produits remplace les exemples
-  PHARMA_ITEMS.length=0;PHARMA_ITEMS.push(...LONGRICH);
   showService(cur);bnames(si);if($('q').value.trim())chercher();
   if(window.majVideos)majVideos();
 }
@@ -2526,7 +2506,7 @@ function drawPub(){
   const sc=$('pub').querySelector('.pubs');if(sc&&l.length>1)sc.onscroll=()=>{const i=Math.round(sc.scrollLeft/sc.clientWidth);$('pub').querySelectorAll('.pubd i').forEach((d,k)=>d.classList.toggle('on',k===i))};
 }
 let catF='';
-const CATS=[['','Tout'],['vivrier','Vivriers'],['gaz','Gaz'],['patisserie','Pâtisserie'],['longrich','Longrich']];
+const CATS=[['','Tout'],['vivrier','Vivriers'],['gaz','Gaz'],['patisserie','Pâtisserie']];
 function drawCatalogue(){
   const l=CONSO(),el=$('cat');if(!el)return;
   if(!l.length){el.innerHTML='';return}
@@ -2893,22 +2873,6 @@ $('fgo').onclick=()=>{
   if(!r||!pl||!n||!tl){toast('Remplis le restaurant, les plats, ton nom et ton téléphone');return}
   envoyerCommande('*ODA SHOP - COMMANDE NOURRITURE*\n\n🍔 Restaurant : '+r+'\n🍽️ Plats : '+pl+'\n\n👤 Nom : '+n+'\n📞 Tél : '+tl+'\n📍 Adresse : '+$('fadr').value.trim()+'\n📝 Note : '+$('fnote').value.trim(),NUM);
 };
-// ===== PHARMACIE : ordonnance (photo) ou liste, envoyée sur WhatsApp avec la position du client =====
-const NUM_PHARMA='22777174950'; // numéro ODA SHOP
-let pharmaPos=null;             // position lue à l'ouverture de l'écran (le partage de photo doit partir tout de suite)
-$('phfile').onchange=e=>{const f=e.target.files[0];$('phtxt').innerText=f?''+f.name:"Ajouter la photo de l'ordonnance"};
-$('phgo').onclick=()=>{
-  const f=$('phfile').files[0],l=$('phliste').value.trim();
-  if(!f&&!l){toast("Ajoute la photo de l'ordonnance ou écris la liste");return}
-  const corps='Bonjour ODA SHOP, je veux commander à la pharmacie 💊\n\nNom : '+(ordNom()||'-')+'\nTél : '+(ordTel()||'non renseigné')+'\nVille : '+(getL('oda_ville')||'Agadez')+(l?'\n\n💊 Liste :\n'+l:'');
-  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
-    // le téléphone ouvre le partage : le client choisit WhatsApp et la photo part avec le message
-    navigator.share({files:[f],title:'Ordonnance ODA',text:corps+'\n📸 Ordonnance en photo jointe\n'+locTxt(pharmaPos)}).catch(()=>{});
-    return;
-  }
-  envoyerCommande(corps+(f?"\n\n(J'envoie la photo de l'ordonnance juste après)":''),NUM_PHARMA);
-};
-
 // ===== Clavier : la page se redimensionne, la barre du bas se cache, le champ reste visible =====
 (function(){const de=document.documentElement;let max=window.innerHeight;
   const maj=()=>{const h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;if(h>max)max=h;de.classList.toggle('kb',h<max-140)};
@@ -2989,7 +2953,7 @@ document.addEventListener('click',e=>{
 });
 
 // ===== NAVIGATION ENTRE LES 3 VUES (Accueil / Panier / Profil) =====
-const VUES=['accueil','panier','video','profil','food','pharma','ville'];
+const VUES=['accueil','panier','video','profil','food','ville'];
 const VILLES_NE=['Agadez','Aguié','Abalak','Aderbissinat','Arlit','Ayorou','Balleyara','Bilma','Birni N\'Konni','Dakoro','Diffa','Dogondoutchi','Dosso','Filingué','Gaya','Gouré','Guidan Roumdji','Illéla','Keita','Loga','Madaoua','Madarounfa','Magaria','Maradi','Mayahi','Mirriah','N\'Guigmi','Niamey','Ouallam','Say','Tahoua','Tanout','Téra','Tchirozérine','Tessaoua','Tillabéri','Zinder'];
 function drawVilles(){const q=norm($('vq').value.trim());const cur=getL('oda_ville')||'Agadez';
   $('vls').innerHTML=VILLES_NE.slice().sort((a,b)=>a==='Agadez'?-1:b==='Agadez'?1:a.localeCompare(b,'fr')).filter(v=>norm(v).includes(q)).map(v=>'<button type="button" class="vit'+(v===cur?' on':'')+'" data-vil="'+esc(v)+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#D9A21A" stroke-width="2" stroke-linecap="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>'+esc(v)+'</button>').join('')||'<div class="vide" style="padding:24px">🔍<br>Aucune ville trouvée</div>'}
@@ -3011,7 +2975,6 @@ function show(v){
   if(v==='ville'){$('vq').value='';drawVilles()}
   if(v==='panier')drawPanier();
   if(v==='profil')fillProfil();
-  if(v==='pharma')position().then(p=>{pharmaPos=p});
   if(v==='food'){if(!$('fnom').value)$('fnom').value=getL('oda_nom')||'';if(!$('ftel').value)$('ftel').value=getL('oda_tel')||'';position()}
   document.body.classList.toggle('lock',v==='accueil');
   if(v==='profil'&&window.majPV)majPV();
@@ -3158,13 +3121,12 @@ document.documentElement.classList.remove('boot');
   const SYN={tel:'telephone',phone:'telephone',portable:'telephone',smartphone:'telephone',mobile:'telephone',
     moto:'moto motos',motos:'moto',scooter:'moto',voiture:'automobile',auto:'automobile',vehicule:'automobile',
     manger:'vivrier alimentation riz',nourriture:'vivrier alimentation',aliment:'vivrier alimentation',alimentation:'vivrier riz',repas:'vivrier',
-    medicament:'pharmacie longrich',medicaments:'pharmacie longrich',medecine:'pharmacie',sirop:'pharmacie',paracetamol:'pharmacie',sante:'pharmacie longrich',
     maison:'immobilier',villa:'immobilier',louer:'immobilier location',location:'immobilier',terrain:'immobilier',chambre:'immobilier',appartement:'immobilier',
     bouteille:'gaz',gateau:'patisserie',gateaux:'patisserie',pain:'patisserie',
     envoi:'colis',envoyer:'colis',livraison:'colis',
     plombier:'travaux',electricien:'travaux',macon:'travaux',artisan:'travaux',menuisier:'travaux',peintre:'travaux',
     camion:'transport',taxi:'transport',habit:'boutique neuf',habits:'boutique neuf',chaussure:'boutique neuf',chaussures:'boutique neuf',vetement:'boutique neuf',vetements:'boutique neuf',neuf:'boutique neuve',neuve:'boutique neuve',occasion:'marketplace occasion'};
-  const SECX={boutique:'boutique neuf neuve',marketplace:'occasion marketplace',automobile:'automobile voiture auto',vivrier:'vivrier alimentation manger',longrich:'longrich sante pharmacie',gaz:'gaz bouteille',patisserie:'patisserie gateau',immobilier:'immobilier maison location',transport:'transport camion moto',travaux:'travaux artisan domicile',colis:'colis envoi'};
+  const SECX={boutique:'boutique neuf neuve',marketplace:'occasion marketplace',automobile:'automobile voiture auto',vivrier:'vivrier alimentation manger',gaz:'gaz bouteille',patisserie:'patisserie gateau',immobilier:'immobilier maison location',transport:'transport camion moto',travaux:'travaux artisan domicile',colis:'colis envoi'};
   const stem=w=>w.length>3&&w.endsWith('s')?w.slice(0,-1):w;
   const toks=q=>{const out=[];norm(q).split(' ').forEach(w=>{if(!w||STOP.has(w)||/^\d+$/.test(w))return;out.push(stem(w));(SYN[w]||SYN[stem(w)]||'').split(' ').forEach(x=>{if(x)out.push(stem(x))})});return [...new Set(out)]};
   function budget(q){
@@ -3193,7 +3155,7 @@ document.documentElement.classList.remove('boot');
   const bot=t=>{const d=document.createElement('div');d.className='tfm bot';d.textContent=t;body().appendChild(d);scroll();return d};
   const me=t=>{const d=document.createElement('div');d.className='tfm me';d.textContent=t;body().appendChild(d);scroll()};
   const chips=(arr,cls)=>{const d=document.createElement('div');d.className='tfq';d.innerHTML=arr.map(a=>'<button type="button" data-tq="'+esc(a[1])+'">'+esc(a[0])+'</button>').join('');body().appendChild(d);scroll()};
-  const SUG=[['🌾 Riz','riz'],['🔥 Gaz','gaz'],['💊 Pharmacie','pharmacie'],['🏍️ Moto','moto'],['🏠 Immobilier','immobilier'],['🥐 Pâtisserie','patisserie']];
+  const SUG=[['🌾 Riz','riz'],['🔥 Gaz','gaz'],['🏍️ Moto','moto'],['🏠 Immobilier','immobilier'],['🥐 Pâtisserie','patisserie']];
   function cards(list){
     const d=document.createElement('div');d.className='tfl';
     d.innerHTML=list.map(p=>{const im=imgOf(p);
