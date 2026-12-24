@@ -71,7 +71,7 @@ jobs:
           python3 - <<'PY'
           import json
           m=json.load(open('twa-manifest.json'))
-          m.update({"splashScreenFadeOutDuration":300,"enableSiteSettingsShortcut":True,"shortcuts":[],"additionalTrustedOrigins":[],"retainedBundles":[],"fullScopeUrl":"https://ibrahhalidzakarie3-bot.github.io/ODA_SHOP-apk/","useBrowserOnChromeOS":True,"display":"fullscreen"})
+          m.update({"splashScreenFadeOutDuration":300,"enableSiteSettingsShortcut":True,"shortcuts":[],"additionalTrustedOrigins":[],"retainedBundles":[],"fullScopeUrl":"https://ibrahhalidzakarie3-bot.github.io/ODA_SHOP-apk/","useBrowserOnChromeOS":True,"display":"fullscreen","appVersionCode":3,"appVersion":"3"})
           json.dump(m,open('twa-manifest.json','w'),indent=2)
           PY
           # 1) génère le projet Android à partir de twa-manifest.json (réponses automatiques aux questions)
