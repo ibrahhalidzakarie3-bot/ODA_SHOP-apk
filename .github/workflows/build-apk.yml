@@ -11,7 +11,7 @@ jobs:
       - name: Vérifier que le site et les icônes existent
         run: |
           B=https://ibrahhalidzakarie3-bot.github.io/ODA_SHOP-apk
-          for f in manifest.json icon-192.png icon-512.png icon-maskable-512.png; do
+          for f in manifest.json icon-192.png icon-512.png icon-maskable-512.png icon-splash.png; do
             code=$(curl -s -o /tmp/$f -w '%{http_code}' -L "$B/$f")
             echo "$f -> $code"
             [ "$code" = "200" ] || { echo "ERREUR : $B/$f introuvable."; exit 1; }
@@ -71,7 +71,7 @@ jobs:
           python3 - <<'PY'
           import json
           m=json.load(open('twa-manifest.json'))
-          m.update({"splashScreenFadeOutDuration":300,"enableSiteSettingsShortcut":True,"shortcuts":[],"additionalTrustedOrigins":[],"retainedBundles":[],"fullScopeUrl":"https://ibrahhalidzakarie3-bot.github.io/ODA_SHOP-apk/","useBrowserOnChromeOS":True,"display":"fullscreen","appVersionCode":3,"appVersion":"3"})
+          m.update({"splashScreenFadeOutDuration":300,"enableSiteSettingsShortcut":True,"shortcuts":[],"additionalTrustedOrigins":[],"retainedBundles":[],"fullScopeUrl":"https://ibrahhalidzakarie3-bot.github.io/ODA_SHOP-apk/","useBrowserOnChromeOS":True,"display":"fullscreen","appVersionCode":4,"appVersion":"4","iconUrl":"https://ibrahhalidzakarie3-bot.github.io/ODA_SHOP-apk/icon-splash.png"})
           json.dump(m,open('twa-manifest.json','w'),indent=2)
           PY
           # 1) génère le projet Android à partir de twa-manifest.json (réponses automatiques aux questions)
